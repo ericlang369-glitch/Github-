@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Frank Bistro — Global Culinary Collage &amp; F Rank</title>
+  <title>Frank Bistro · Nanjing — Jiangnan Exclusives &amp; Culinary Atlas</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,400;1,700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
@@ -56,14 +56,15 @@
       height: 100vh;
     }
 
-    /* Tactile archival paper grain (GPU-light, no full-screen mix-blend-mode) */
+    /* Tactile archival paper grain */
     .paper-grain {
       position: fixed;
       inset: 0;
       pointer-events: none;
       z-index: 950;
-      opacity: 0.07;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E");
+      opacity: 0.25;
+      mix-blend-mode: multiply;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E");
     }
 
     /* Warm sunlit portal wash during doorway fly-through */
@@ -1270,9 +1271,10 @@
       transform: scale(1);
     }
 
-    /* Archival Broadsheet Top Bar (static at top of page) */
+    /* Sticky Archival Broadsheet Top Bar */
     .broadsheet-nav {
-      position: relative;
+      position: sticky;
+      top: 12px;
       z-index: 120;
       background: rgba(243, 236, 224, 0.94);
       backdrop-filter: blur(6px);
@@ -4154,22 +4156,8 @@
     }
 
     /* 60FPS GPU Map Rendering Overrides (No SVG or CSS Filters!) */
-    #atlasStage {
-      contain: layout paint style;
-    }
-
-    #atlasStage.is-zooming #atlasLandLayer,
-    #atlasStage.is-zooming #atlasGraticuleLayer {
-      shape-rendering: optimizeSpeed;
-    }
-
     #atlasSvg {
       --pin-inv: 1;
-    }
-
-    #atlasViewport {
-      transform-origin: 0px 0px;
-      will-change: transform;
     }
 
     #atlasPinsLayer .atlas-pin-inner {
@@ -5152,6 +5140,1436 @@
     #facade-stage.entering .refined-doorway .door-interior-glow small {
       opacity: 1;
     }
+
+    /* ============================================================
+       NANJING REPUBLIC-ERA MANSION FACADE & 70/30 JIANGNAN INK-WASH
+       ============================================================ */
+    .skyline-silhouette.jiangnan-mountains {
+      height: 250px;
+      opacity: 1;
+    }
+
+    #facade-stage.evening .skyline-silhouette.jiangnan-mountains path {
+      fill: rgba(14, 18, 24, 0.45);
+    }
+
+    /* Republic-Era Nanjing Mansion (Qingzhuan Blue-Grey Brick + White Lime + Daiwa Roof) */
+    .bistro-building.nanjing-mansion {
+      background:
+        radial-gradient(ellipse at 18% 28%, rgba(45, 52, 54, 0.05) 0%, transparent 55%),
+        radial-gradient(ellipse at 84% 68%, rgba(45, 52, 54, 0.06) 0%, transparent 52%),
+        linear-gradient(180deg, #f5f2ea 0%, #ede8dc 58%, #e2dcd0 100%);
+      border: 2px solid #222526;
+      box-shadow:
+        0 26px 52px rgba(20, 22, 24, 0.24),
+        14px 18px 0 rgba(25, 28, 30, 0.13),
+        inset 0 0 44px rgba(95, 102, 104, 0.14);
+    }
+
+    /* Stepped Jiangnan Matouqiang (Horse-Head Firewalls) on Left & Right */
+    .matou-gable {
+      position: absolute;
+      top: -68px;
+      width: 26px;
+      height: 72px;
+      background: linear-gradient(180deg, #e9e4d8 0%, #dcd5c7 100%);
+      border: 2px solid #222526;
+      border-top: 6px solid #26292c;
+      z-index: 6;
+      pointer-events: none;
+    }
+    .matou-gable::before {
+      content: '';
+      position: absolute;
+      top: 16px;
+      width: 14px;
+      height: 54px;
+      background: #e2dcd0;
+      border: 2px solid #222526;
+      border-top: 5px solid #26292c;
+    }
+    .matou-gable.left { left: -10px; }
+    .matou-gable.left::before { left: -14px; }
+    .matou-gable.right { right: -10px; }
+    .matou-gable.right::before { right: -14px; }
+
+    /* Qingzhuan (Nanjing Blue-Grey Brick) Corner Pilasters */
+    .qingzhuan-pilaster {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 26px;
+      background:
+        repeating-linear-gradient(
+          180deg,
+          #596164 0px,
+          #596164 11px,
+          #3c4245 11px,
+          #3c4245 13px
+        );
+      border-right: 1.5px solid #222526;
+      z-index: 2;
+      pointer-events: none;
+    }
+    .qingzhuan-pilaster.left { left: 0; }
+    .qingzhuan-pilaster.right {
+      right: 0;
+      border-right: none;
+      border-left: 1.5px solid #222526;
+    }
+
+    /* Dark Clay-Tile Jiangnan Roof (Daiwa) with Upturned Flying Eaves */
+    .mansard-roof.daiwa-roof {
+      top: -54px;
+      left: -14px;
+      right: -14px;
+      height: 56px;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.08) 0%, rgba(0,0,0,0.32) 100%),
+        repeating-linear-gradient(
+          90deg,
+          #26292c 0px,
+          #26292c 13px,
+          #181a1c 13px,
+          #181a1c 16px,
+          #373c40 16px,
+          #373c40 18px
+        );
+      border-top: 3px solid #181a1c;
+      border-bottom: 3px solid #181a1c;
+      position: relative;
+      overflow: visible;
+    }
+
+    .ridge-spine {
+      position: absolute;
+      top: -8px;
+      left: 2%;
+      right: 2%;
+      height: 8px;
+      background: repeating-linear-gradient(90deg, #2d3134 0px, #2d3134 14px, #181a1c 14px, #181a1c 16px);
+      border: 1.5px solid #181a1c;
+    }
+
+    .eave-corner {
+      position: absolute;
+      bottom: -3px;
+      width: 28px;
+      height: 16px;
+      background: #232629;
+      pointer-events: none;
+    }
+    .eave-corner.left {
+      left: -14px;
+      clip-path: polygon(100% 100%, 0 0, 100% 35%);
+    }
+    .eave-corner.right {
+      right: -14px;
+      clip-path: polygon(0 100%, 100% 0, 0 35%);
+    }
+
+    .republic-dormer {
+      width: 56px;
+      height: 36px;
+      background: #4e5558;
+      border: 1.8px solid #181a1c;
+      border-top: 4px solid #181a1c;
+      padding: 4px 5px 0;
+      margin-top: 12px;
+    }
+
+    .dormer-lattice {
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 50% 50%, #fff2be 0%, #d89b38 85%);
+      border: 1.4px solid #191715;
+      border-bottom: none;
+      background-image:
+        linear-gradient(90deg, transparent 47%, #23201d 47%, #23201d 53%, transparent 53%),
+        radial-gradient(circle at 50% 50%, #fff2be 0%, #d89b38 85%);
+    }
+
+    .paper-chimney.qingzhuan-chimney {
+      top: -90px;
+      right: 76px;
+      background:
+        repeating-linear-gradient(
+          0deg,
+          #586063 0px,
+          #586063 8px,
+          #383e40 8px,
+          #383e40 9.5px
+        );
+      box-shadow: 6px 0 0 #3d4346;
+    }
+
+    .daiwa-cornice {
+      height: 9px;
+      margin: 0 -2px;
+      background: repeating-linear-gradient(90deg, #323639 0px, #323639 10px, #1d1f21 10px, #1d1f21 14px);
+      border-bottom: 2px solid #191715;
+    }
+
+    /* Upper Veranda with Republic-Era Carved Timber Lattice & Nanjing Plaque */
+    .upper-balcony.nanjing-veranda {
+      height: 58px;
+      margin: 0 26px;
+      border-bottom: 2.5px solid #222526;
+      background: rgba(245, 240, 230, 0.55);
+    }
+
+    .upper-casement.lattice-win {
+      background:
+        linear-gradient(90deg, transparent 31%, #3b281c 31%, #3b281c 34%, transparent 34%, transparent 66%, #3b281c 66%, #3b281c 69%, transparent 69%),
+        linear-gradient(0deg, transparent 48%, #3b281c 48%, #3b281c 52%, transparent 52%),
+        linear-gradient(180deg, #dce3e4 0%, #a5b2b5 100%);
+      border: 2px solid #3b281c;
+      border-bottom: none;
+    }
+
+    .balcony-motto.nanjing-plaque {
+      background: #232729;
+      color: #f6efe2;
+      border: 1.4px solid #c99738;
+      letter-spacing: 0.18em;
+    }
+
+    .wood-balustrade {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 20px;
+      background:
+        repeating-linear-gradient(90deg, transparent 0px, transparent 12px, #3b281c 12px, #3b281c 15px);
+      border-top: 2.5px solid #3b281c;
+      z-index: 3;
+    }
+
+    .nanjing-fascia .sign-city-seal {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      color: #fffaf0;
+      background: var(--vermilion);
+      border: 1px solid #f3d27a;
+      padding: 3px 7px;
+      margin-left: 6px;
+      transform: translateY(-6px);
+    }
+
+    /* Ink-Charcoal & Xuan-Cream Awning */
+    .paper-awning.nanjing-awning {
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.12) 0%, rgba(0,0,0,0.22) 100%),
+        repeating-linear-gradient(
+          90deg,
+          #282b2d 0px,
+          #282b2d 34px,
+          #f4eee1 34px,
+          #f4eee1 68px
+        );
+    }
+    .paper-awning.nanjing-awning::after {
+      background:
+        radial-gradient(circle at 17px 0, #222527 12px, transparent 13px) 0 0 / 68px 12px repeat-x,
+        radial-gradient(circle at 51px 0, #eae2d2 12px, transparent 13px) 0 0 / 68px 12px repeat-x;
+    }
+
+    /* Walnut Timber Mansion Ground Storefront & Hanging Xuan Lanterns */
+    .storefront-lower.nanjing-storefront {
+      background: linear-gradient(180deg, #3a261b 0%, #261810 100%);
+      margin: 0 20px;
+    }
+
+    .eave-lantern {
+      position: absolute;
+      top: 14px;
+      width: 20px;
+      height: 28px;
+      background: radial-gradient(circle at 50% 45%, #fffbe0 0%, #f5be58 65%, #c43627 100%);
+      border: 1.6px solid #191715;
+      border-radius: 7px;
+      box-shadow: 0 0 16px rgba(255, 210, 110, 0.6);
+      z-index: 9;
+      pointer-events: none;
+    }
+    .eave-lantern::before {
+      content: '';
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      width: 1.5px;
+      height: 14px;
+      background: #191715;
+      transform: translateX(-50%);
+    }
+    .eave-lantern span {
+      position: absolute;
+      bottom: -9px;
+      left: 50%;
+      width: 2px;
+      height: 8px;
+      background: #c43627;
+      transform: translateX(-50%);
+    }
+    .eave-lantern.left { left: 8px; }
+    .eave-lantern.right { right: 8px; }
+
+    /* Traditional Jiangnan Corner Fretwork inside Bistro Windows */
+    .jiangnan-lattice-window .lattice-corner {
+      position: absolute;
+      top: 5px;
+      width: 18px;
+      height: 18px;
+      border-top: 2px solid #3a261b;
+      z-index: 6;
+      pointer-events: none;
+    }
+    .jiangnan-lattice-window .lattice-corner.tl {
+      left: 5px;
+      border-left: 2px solid #3a261b;
+    }
+    .jiangnan-lattice-window .lattice-corner.tr {
+      right: 5px;
+      border-right: 2px solid #3a261b;
+    }
+
+    .wood-wainscot.nanjing-dado {
+      background: linear-gradient(180deg, #362217 0%, #24160e 100%);
+    }
+
+    .nanjing-doorway .door-panel {
+      background: linear-gradient(180deg, #4b2c1d 0%, #321b11 100%);
+    }
+
+    /* Blue-and-White Jingdezhen Porcelain Planters */
+    .porcelain-planter .pine-canopy {
+      border-radius: 55% 45% 50% 50%;
+      background: radial-gradient(circle at 38% 32%, #4f6b50 0%, #2e4431 75%, #1d2d20 100%);
+    }
+    .porcelain-pot {
+      width: 28px;
+      height: 23px;
+      background:
+        radial-gradient(circle at 8px 12px, #2b4c7e 3px, transparent 3.5px),
+        radial-gradient(circle at 19px 11px, #2b4c7e 3.5px, transparent 4px),
+        linear-gradient(90deg, #f8f6f0, #e3e0d6);
+      border: 1.6px solid #191715;
+      border-top: 3px solid #2b4c7e;
+      clip-path: polygon(0 0, 100% 0, 84% 100%, 16% 100%);
+    }
+
+    /* Qinhuai Bluestone Slab Courtyard Walk */
+    .paper-sidewalk.bluestone-walk {
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.22) 0px, transparent 6px, transparent 64px, #858c8e 64px, #6c7375 76px),
+        repeating-linear-gradient(
+          90deg,
+          #c9cbc6 0px,
+          #c9cbc6 52px,
+          rgba(32, 36, 38, 0.25) 52px,
+          rgba(32, 36, 38, 0.25) 54px
+        );
+    }
+
+    /* ============================================================
+       INTERIOR 70/30 XUAN-PAPER & JIANGNAN INK-WASH STYLING
+       ============================================================ */
+    #bistro-interior.jiangnan-editorial {
+      position: relative;
+    }
+
+    .interior-ink-wash {
+      position: absolute;
+      top: 0;
+      left: -24px;
+      right: -24px;
+      width: calc(100% + 48px);
+      height: 155px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .nanjing-seal-pill {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: var(--vermilion);
+      border: 1.2px solid var(--vermilion);
+      padding: 2px 7px;
+      margin-left: 8px;
+    }
+
+    .avant-nav .nav-pill.check-nav-pill {
+      border: 1.2px solid var(--ink);
+      background: var(--paper-card);
+    }
+
+    .location-dateline {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      color: var(--vermilion);
+      margin-bottom: 10px;
+    }
+
+    .avant-editorial-lead {
+      position: relative;
+      border-left: 2px solid var(--ink);
+      padding-left: 22px;
+    }
+
+    /* Pure-English Vermilion Square Seal Chop (Cinnabar Stamp) */
+    .vermilion-chop {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 8.5px;
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: 0.12em;
+      color: var(--vermilion);
+      border: 2px solid var(--vermilion);
+      padding: 4px 7px;
+      margin-bottom: 10px;
+      box-shadow: inset 0 0 0 1px rgba(196, 54, 39, 0.28);
+      transform: rotate(-3deg);
+    }
+
+    /* Ink-Wash Gradient Section Rule */
+    .section-header-bar.ink-brush-head {
+      border-top: none;
+      border-bottom: 1px solid rgba(25, 23, 21, 0.22);
+      position: relative;
+      padding-top: 22px;
+    }
+    .section-header-bar.ink-brush-head::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #191715 0%, rgba(25, 23, 21, 0.65) 45%, rgba(25, 23, 21, 0.08) 92%, transparent 100%);
+    }
+
+    /* ============================================================
+       SECTION 01: FRONT-PAGE NANJING HOUSE EXCLUSIVES TRIPTYCH
+       ============================================================ */
+    .exclusives-section {
+      margin-bottom: 72px;
+      scroll-margin-top: 76px;
+    }
+
+    .exclusives-subnote {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.14em;
+      color: var(--ink-soft);
+      text-transform: uppercase;
+    }
+
+    .exclusives-triptych {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      margin-bottom: 22px;
+    }
+
+    .exclusive-card {
+      background: #fffdf9;
+      border: 1.5px solid rgba(25, 23, 21, 0.45);
+      padding: 11px 11px 14px;
+      cursor: pointer;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, border-color 0.2s ease;
+      position: relative;
+    }
+
+    .exclusive-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--ink);
+      box-shadow: 0 14px 28px rgba(25, 23, 21, 0.12);
+    }
+
+    .exclusive-card.active {
+      border: 2px solid var(--vermilion);
+      background: var(--paper-card);
+      box-shadow: 6px 6px 0 var(--ink);
+    }
+
+    .ex-card-photo {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      border: 1px solid var(--ink);
+      background: var(--paper-aged);
+    }
+
+    .ex-card-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+
+    .exclusive-card:hover .ex-card-photo img {
+      transform: scale(1.04);
+    }
+
+    .ex-card-seal {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: var(--vermilion);
+      color: #fffaf0;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      padding: 3px 7px;
+    }
+
+    .ex-card-price {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: rgba(255, 253, 249, 0.94);
+      color: var(--ink);
+      border: 1px solid var(--ink);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+    }
+
+    .ex-card-body {
+      padding-top: 11px;
+    }
+
+    .ex-card-origin {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      margin-bottom: 3px;
+    }
+
+    .ex-card-title {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--ink);
+      line-height: 1.18;
+      margin: 0 0 8px;
+    }
+
+    .ex-card-cta {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--vermilion);
+    }
+
+    /* Detailed 4-Step Craft & Method Scroll Card */
+    .exclusive-craft-scroll {
+      background:
+        radial-gradient(ellipse at 92% 12%, rgba(35, 42, 44, 0.055) 0%, transparent 48%),
+        linear-gradient(180deg, #fcf9f2 0%, #f6efe2 100%);
+      border: 1.5px solid var(--ink);
+      border-left: 5px solid var(--vermilion);
+      padding: 24px 28px 26px;
+      box-shadow: 0 16px 36px rgba(25, 23, 21, 0.08);
+    }
+
+    .craft-scroll-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 20px;
+      padding-bottom: 18px;
+      border-bottom: 1px dashed rgba(25, 23, 21, 0.28);
+    }
+
+    .craft-identity {
+      max-width: 780px;
+    }
+
+    .craft-seal-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .vermilion-inline-seal {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: #fffaf0;
+      background: var(--vermilion);
+      padding: 2px 8px;
+    }
+
+    .craft-origin {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.14em;
+      color: var(--ink-soft);
+    }
+
+    .craft-dish-title {
+      font-family: var(--font-serif);
+      font-size: clamp(26px, 3vw, 36px);
+      font-weight: 900;
+      color: var(--ink);
+      margin: 0 0 8px;
+      line-height: 1.1;
+    }
+
+    .craft-flavor-lead {
+      font-family: var(--font-serif);
+      font-size: 16px;
+      line-height: 1.56;
+      color: var(--ink-soft);
+      margin: 0;
+    }
+
+    .craft-order-box {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+    }
+
+    .craft-price {
+      font-family: var(--font-display);
+      font-size: 28px;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+      line-height: 1;
+    }
+
+    .craft-order-mount {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .craft-steps-header {
+      margin: 16px 0 12px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: var(--ink);
+      text-transform: uppercase;
+    }
+
+    .craft-steps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .craft-step-card {
+      background: rgba(255, 253, 249, 0.86);
+      border: 1px solid rgba(25, 23, 21, 0.24);
+      padding: 14px 15px;
+      position: relative;
+    }
+
+    .craft-step-num {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--vermilion);
+      margin-bottom: 5px;
+    }
+
+    .craft-step-title {
+      font-family: var(--font-serif);
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0 0 6px;
+      line-height: 1.25;
+    }
+
+    .craft-step-desc {
+      font-family: var(--font-serif);
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--ink-soft);
+      margin: 0;
+    }
+
+    /* Streamlined Curated Brief Clipping */
+    .dish-brief-clipping.concise-brief {
+      grid-template-columns: 0.95fr 1.45fr;
+      padding: 20px 24px;
+    }
+
+    .brief-concise-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    /* Subtle Xuan-Paper Ink-Wash Tint on World Map */
+    .atlas-stage.ink-atlas-stage {
+      background:
+        radial-gradient(ellipse at 72% 28%, rgba(44, 52, 54, 0.07) 0%, transparent 52%),
+        radial-gradient(ellipse at 50% 45%, #f7f3e8 0%, #eae2d0 100%);
+    }
+
+    .atlas-hq-tag {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--vermilion);
+      border: 1px solid var(--vermilion);
+      padding: 1px 6px;
+    }
+
+    @media (max-width: 980px) {
+      .exclusives-triptych {
+        grid-template-columns: 1fr;
+      }
+      .craft-steps-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .dish-brief-clipping.concise-brief,
+      .brief-concise-cols {
+        grid-template-columns: 1fr;
+      }
+      .craft-order-box {
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .craft-steps-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ============================================================
+       1. STATIC TOP NAVIGATION BAR (STAYS AT VERY TOP OF PAGE ONLY)
+       ============================================================ */
+    .broadsheet-nav,
+    .broadsheet-nav.avant-nav {
+      position: relative !important;
+      top: auto !important;
+      backdrop-filter: none;
+      background: transparent;
+    }
+
+    /* ============================================================
+       2. DEEPER JIANGNAN SHUIMO INK-WASH TEXTURE & DIE-CUT STICKERS
+       ============================================================ */
+    body.inside {
+      background-color: #f1ede4;
+      background-image:
+        radial-gradient(ellipse at 12% 16%, rgba(36, 44, 46, 0.085) 0%, transparent 46%),
+        radial-gradient(ellipse at 88% 34%, rgba(42, 50, 52, 0.075) 0%, transparent 48%),
+        radial-gradient(ellipse at 18% 74%, rgba(38, 46, 48, 0.08) 0%, transparent 50%),
+        radial-gradient(ellipse at 86% 90%, rgba(36, 44, 46, 0.07) 0%, transparent 46%),
+        repeating-linear-gradient(
+          0deg,
+          rgba(30, 34, 35, 0.014) 0px,
+          rgba(30, 34, 35, 0.014) 1px,
+          transparent 1px,
+          transparent 5px
+        );
+    }
+
+    .shuimo-mist-band {
+      width: 100%;
+      height: 58px;
+      margin: -24px 0 38px;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .shuimo-mist-band svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Die-Cut Xuan-Paper Jiangnan Ink-Wash Collage Stickers */
+    .jiangnan-sticker {
+      pointer-events: none;
+      user-select: none;
+      filter: drop-shadow(3px 5px 8px rgba(25, 28, 30, 0.16));
+      transition: transform 0.35s ease;
+    }
+
+    .avant-editorial-lead {
+      position: relative;
+    }
+
+    .hero-eave-sticker {
+      position: absolute;
+      right: -12px;
+      top: -66px;
+      width: 158px;
+      height: auto;
+      transform: rotate(3deg);
+      opacity: 0.94;
+      z-index: 2;
+    }
+
+    .exclusives-section {
+      position: relative;
+    }
+
+    .bridge-float-sticker {
+      position: absolute;
+      right: 6px;
+      top: -36px;
+      width: 172px;
+      height: auto;
+      transform: rotate(-2.5deg);
+      opacity: 0.92;
+      z-index: 4;
+    }
+
+    .exclusives-subnote {
+      padding-right: 178px;
+    }
+
+    .frank-section {
+      position: relative;
+    }
+
+    .taihu-float-sticker {
+      position: absolute;
+      right: 18px;
+      top: -42px;
+      width: 146px;
+      height: auto;
+      transform: rotate(2deg);
+      opacity: 0.9;
+      z-index: 3;
+    }
+
+    .frank-controls {
+      padding-right: 154px;
+    }
+
+    /* Subtle Double-Click Prompt Pill on Exclusive Photo Cards */
+    .ex-dblclick-pill {
+      position: absolute;
+      left: 8px;
+      bottom: 8px;
+      background: rgba(25, 23, 21, 0.82);
+      color: #faf5eb;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      pointer-events: none;
+    }
+
+    .exclusive-card:hover .ex-dblclick-pill {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .ex-card-photo {
+      cursor: zoom-in;
+    }
+
+    /* ============================================================
+       3. DOUBLE-CLICK EXPANDED DISH MODAL & 21ST.DEV REACTION STUDIO
+       ============================================================ */
+    .ex-zoom-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 820;
+      background: rgba(20, 22, 23, 0.68);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 22px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    .ex-zoom-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .ex-zoom-dialog {
+      position: relative;
+      width: min(95vw, 1120px);
+      max-height: 92vh;
+      overflow-y: auto;
+      background:
+        radial-gradient(ellipse at 12% 10%, rgba(38, 46, 48, 0.06) 0%, transparent 50%),
+        linear-gradient(180deg, #fcfaf4 0%, #f3ede0 100%);
+      border: 2px solid var(--ink);
+      box-shadow: 0 32px 72px rgba(0, 0, 0, 0.45);
+      display: grid;
+      grid-template-columns: 1.32fr 0.88fr;
+      transform: scale(0.92) translateY(18px);
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .ex-zoom-backdrop.open .ex-zoom-dialog {
+      transform: scale(1) translateY(0);
+    }
+
+    .ex-zoom-close {
+      position: absolute;
+      top: 12px;
+      right: 14px;
+      z-index: 20;
+      width: 34px;
+      height: 34px;
+      border: 1.5px solid var(--ink);
+      background: var(--paper-card);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+
+    .ex-zoom-close:hover {
+      background: var(--vermilion);
+      border-color: var(--vermilion);
+      color: #fffaf0;
+    }
+
+    .ex-zoom-visual-col {
+      padding: 24px 26px 22px;
+      border-right: 1.5px solid rgba(25, 23, 21, 0.22);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .ex-zoom-photo-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border: 1.5px solid var(--ink);
+      overflow: hidden;
+      background: var(--paper-aged);
+    }
+
+    .ex-zoom-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .ex-zoom-seal-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: var(--vermilion);
+      color: #fffaf0;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      padding: 4px 9px;
+      border: 1px solid #191715;
+    }
+
+    .ex-zoom-price-tag {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(252, 250, 244, 0.95);
+      color: var(--ink);
+      border: 1.5px solid var(--ink);
+      font-family: var(--font-display);
+      font-size: 20px;
+      letter-spacing: 0.04em;
+      padding: 2px 11px;
+    }
+
+    /* Kinetic Verdict Stamp Flashing Over Dish Photo */
+    .ex-zoom-stamp-flash {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%) rotate(-11deg) scale(1.8);
+      font-family: var(--font-display);
+      font-size: 30px;
+      letter-spacing: 0.12em;
+      padding: 6px 18px;
+      border: 3.5px solid #1f5e32;
+      color: #1f5e32;
+      background: rgba(252, 250, 244, 0.92);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.26s cubic-bezier(0.22, 1.5, 0.36, 1), opacity 0.2s ease;
+    }
+
+    .ex-zoom-stamp-flash.show-bravo {
+      opacity: 1;
+      border-color: #1f5e32;
+      color: #1f5e32;
+      transform: translate(-50%, -50%) rotate(-10deg) scale(1);
+    }
+
+    .ex-zoom-stamp-flash.show-boo {
+      opacity: 1;
+      border-color: var(--vermilion);
+      color: var(--vermilion);
+      transform: translate(-50%, -50%) rotate(9deg) scale(1);
+    }
+
+    .ex-zoom-dish-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .ex-zoom-origin {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: var(--vermilion);
+      margin-bottom: 3px;
+    }
+
+    .ex-zoom-title {
+      font-family: var(--font-serif);
+      font-size: clamp(24px, 2.6vw, 32px);
+      font-weight: 900;
+      color: var(--ink);
+      margin: 0;
+      line-height: 1.1;
+    }
+
+    .ex-zoom-order-mount {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .ex-zoom-flavor {
+      font-family: var(--font-serif);
+      font-size: 14.5px;
+      line-height: 1.54;
+      color: var(--ink-soft);
+      margin: 0;
+    }
+
+    .ex-zoom-steps {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .ex-zoom-step {
+      background: rgba(255, 253, 249, 0.85);
+      border: 1px solid rgba(25, 23, 21, 0.2);
+      padding: 9px 11px;
+      font-family: var(--font-serif);
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: var(--ink-soft);
+    }
+
+    .ex-zoom-step strong {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      color: var(--ink);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 3px;
+    }
+
+    .ex-zoom-switcher {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(25, 23, 21, 0.25);
+      margin-top: auto;
+    }
+
+    .ex-switch-btn {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: transparent;
+      color: var(--ink);
+      border: 1.2px solid var(--ink);
+      padding: 5px 11px;
+      cursor: pointer;
+    }
+    .ex-switch-btn:hover {
+      background: var(--ink);
+      color: #fffaf0;
+    }
+    .ex-switch-idx {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-soft);
+    }
+
+    /* Right Side: CheF rank Critic Verdict & Kinetic Applause / Boo Studio */
+    .ex-critic-studio {
+      position: relative;
+      padding: 28px 24px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      background:
+        radial-gradient(ellipse at 85% 88%, rgba(36, 44, 46, 0.08) 0%, transparent 55%),
+        rgba(246, 240, 228, 0.72);
+      overflow: hidden;
+    }
+
+    .critic-studio-top {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .critic-avatar-rig {
+      position: relative;
+      width: 78px;
+      height: 86px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      transform-origin: center bottom;
+    }
+
+    .critic-portrait-img {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2.5px solid var(--ink);
+      background: #faf5eb;
+      box-shadow: 3px 4px 0 rgba(25, 23, 21, 0.22);
+    }
+
+    .critic-toque-badge {
+      position: absolute;
+      top: -6px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-6deg);
+      z-index: 3;
+      pointer-events: none;
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* Vivid CheF rank Avatar Animations on Bravo vs. Boo! */
+    .critic-avatar-rig.cheering {
+      animation: criticCheerJump 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .critic-avatar-rig.cheering .critic-toque-badge {
+      transform: translateX(-50%) translateY(-10px) rotate(8deg) scale(1.1);
+    }
+
+    .critic-avatar-rig.booing {
+      animation: criticBooHeadshake 0.58s ease-in-out;
+    }
+    .critic-avatar-rig.booing .critic-toque-badge {
+      transform: translateX(-50%) translateY(2px) rotate(-18deg);
+    }
+
+    @keyframes criticCheerJump {
+      0% { transform: translateY(0) scale(1); }
+      35% { transform: translateY(-13px) scale(1.08) rotate(4deg); }
+      70% { transform: translateY(2px) scale(0.97) rotate(-2deg); }
+      100% { transform: translateY(0) scale(1); }
+    }
+
+    @keyframes criticBooHeadshake {
+      0%, 100% { transform: translateX(0) rotate(0deg); }
+      20% { transform: translateX(-8px) rotate(-8deg); }
+      40% { transform: translateX(8px) rotate(8deg); }
+      60% { transform: translateX(-6px) rotate(-5deg); }
+      80% { transform: translateX(5px) rotate(4deg); }
+    }
+
+    .critic-kicker {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--vermilion);
+    }
+
+    .critic-title-meta h3 {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--ink);
+      margin: 2px 0 6px;
+    }
+
+    .critic-mood-pill {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border: 1px solid var(--ink);
+      background: #fffdf9;
+      color: var(--ink-soft);
+    }
+    .critic-mood-pill.pos {
+      background: #e8f4ea;
+      border-color: #1f5e32;
+      color: #1f5e32;
+    }
+    .critic-mood-pill.neg {
+      background: #fdebe8;
+      border-color: var(--vermilion);
+      color: var(--vermilion-dark);
+    }
+
+    .critic-score-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      background: var(--ink);
+      color: #faf5eb;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.12em;
+    }
+
+    .critic-net-num {
+      font-family: var(--font-display);
+      font-size: 26px;
+      letter-spacing: 0.04em;
+      color: var(--ochre);
+    }
+    .critic-net-num.pos { color: #7be092; }
+    .critic-net-num.neg { color: #ff7b6b; }
+
+    /* 21st.dev Inspired Spring Reaction Cards with Particle Burst */
+    .critic-reaction-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .kinetic-react-btn {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 16px 10px 14px;
+      background: #fffdf9;
+      border: 2px solid var(--ink);
+      box-shadow: 4px 4px 0 var(--ink);
+      cursor: pointer;
+      overflow: visible;
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .kinetic-react-btn.applause:hover {
+      background: #eef8f0;
+      border-color: #1f5e32;
+      box-shadow: 5px 5px 0 #1f5e32;
+      transform: translateY(-2px);
+    }
+
+    .kinetic-react-btn.boo:hover {
+      background: #fdf0ed;
+      border-color: var(--vermilion);
+      box-shadow: 5px 5px 0 var(--vermilion);
+      transform: translateY(-2px);
+    }
+
+    .kinetic-react-btn.pop {
+      animation: btnSpringPop 0.42s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .kinetic-react-btn.shake {
+      animation: btnJeerShake 0.42s ease-in-out;
+    }
+
+    @keyframes btnSpringPop {
+      0% { transform: scale(1); }
+      35% { transform: scale(1.13) rotate(-2deg); }
+      75% { transform: scale(0.96); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes btnJeerShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-7px) rotate(-3deg); }
+      50% { transform: translateX(7px) rotate(3deg); }
+      75% { transform: translateX(-4px) rotate(-1.5deg); }
+    }
+
+    .react-icon {
+      font-size: 28px;
+      line-height: 1;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .kinetic-react-btn:hover .react-icon {
+      transform: scale(1.18);
+    }
+
+    .react-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .react-counter {
+      font-family: var(--font-display);
+      font-size: 22px;
+      color: var(--ink);
+      line-height: 1;
+    }
+
+    .react-burst-layer {
+      position: absolute;
+      left: 50%;
+      top: 42%;
+      width: 0;
+      height: 0;
+      pointer-events: none;
+      z-index: 30;
+    }
+
+    .kinetic-particle {
+      position: absolute;
+      left: 0;
+      top: 0;
+      font-family: var(--font-mono);
+      font-size: 15px;
+      font-weight: 700;
+      pointer-events: none;
+      animation: particleFly 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .kinetic-particle.p-bravo { color: #1f5e32; }
+    .kinetic-particle.p-boo { color: var(--vermilion); }
+
+    @keyframes particleFly {
+      0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(0.5) rotate(0deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.25) rotate(var(--rot));
+      }
+    }
+
+    .critic-note-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .critic-note-wrap label {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--ink-soft);
+    }
+
+    .critic-note-textarea {
+      width: 100%;
+      resize: vertical;
+      min-height: 76px;
+      padding: 9px 11px;
+      font-family: var(--font-serif);
+      font-size: 14px;
+      line-height: 1.45;
+      background: #fffdf9;
+      border: 1.5px dashed rgba(25, 23, 21, 0.42);
+      color: var(--ink);
+      outline: none;
+    }
+
+    .critic-note-textarea:focus {
+      border-style: solid;
+      border-color: var(--ink);
+    }
+
+    .modal-corner-sticker {
+      position: absolute;
+      right: -14px;
+      bottom: -16px;
+      width: 118px;
+      height: auto;
+      opacity: 0.32;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    @media (max-width: 920px) {
+      .ex-zoom-dialog {
+        grid-template-columns: 1fr;
+      }
+      .ex-zoom-visual-col {
+        border-right: none;
+        border-bottom: 1.5px solid rgba(25, 23, 21, 0.22);
+      }
+      .hero-eave-sticker,
+      .bridge-float-sticker,
+      .taihu-float-sticker {
+        display: none;
+      }
+      .exclusives-subnote,
+      .frank-controls {
+        padding-right: 0;
+      }
+    }
   </style>
 </head>
 <body class="locked">
@@ -5161,26 +6579,26 @@
   <!-- ============================================================
        STAGE 1: INTERACTIVE 3D PAPERCRAFT FRANK BISTRO STREET
        ============================================================ -->
-  <section id="facade-stage" aria-label="Frank Bistro 3D Papercraft Entrance">
+  <section id="facade-stage" class="nanjing-facade-stage" aria-label="Frank Bistro Nanjing Mansion Entrance">
     <div class="sky-backdrop" aria-hidden="true"></div>
     <div id="cursorSpotlight" class="cursor-spotlight" aria-hidden="true"></div>
 
-    <!-- Twinkling Night Stars (visible in Evening mode) -->
+    <!-- Twinkling Night Stars (Evening mode) -->
     <div class="night-stars" aria-hidden="true">
       <span class="star-dot" style="top:12%;left:15%;animation-delay:0.2s;"></span>
       <span class="star-dot" style="top:19%;left:32%;animation-delay:1.1s;"></span>
       <span class="star-dot" style="top:10%;left:54%;animation-delay:0.6s;"></span>
       <span class="star-dot" style="top:24%;left:72%;animation-delay:1.7s;"></span>
       <span class="star-dot" style="top:14%;left:86%;animation-delay:0.9s;"></span>
-      <span class="star-dot" style="top:28%;left:9%;animation-delay:1.4s;"></span>
     </div>
 
-    <!-- Distant European Skyline Engraving -->
-    <svg class="skyline-silhouette" viewBox="0 0 1200 220" preserveAspectRatio="none" fill="none" aria-hidden="true">
-      <path d="M0 220 V140 H60 V110 L95 85 L130 110 V150 H190 V95 H260 V145 H310 V120 L345 90 L380 120 V155 H470 V105 H540 V140 H640 V90 H710 V135 H790 V115 L830 75 L870 115 V150 H950 V100 H1030 V145 H1110 V110 H1200 V220 Z" fill="#191715" />
+    <!-- Jiangnan Ink-Wash Distant Misty Mountains & Qinhuai Silhouette (30% Ink-Wash Accent) -->
+    <svg class="skyline-silhouette jiangnan-mountains" viewBox="0 0 1440 260" preserveAspectRatio="none" fill="none" aria-hidden="true">
+      <path d="M0 260 V168 C130 132 240 105 380 146 C510 182 640 108 790 128 C940 148 1080 86 1230 124 C1330 148 1395 138 1440 152 V260 Z" fill="rgba(42, 48, 50, 0.12)" />
+      <path d="M0 260 V196 C165 162 290 198 455 168 C610 140 745 184 915 158 C1085 132 1240 176 1440 162 V260 Z" fill="rgba(28, 31, 32, 0.19)" />
     </svg>
 
-    <!-- Clickable Sun / Moon Mode Toggle -->
+    <!-- Day / Evening Toggle -->
     <button id="celestialBtn" class="celestial-btn" type="button" aria-label="Toggle Day and Evening Bistro Lighting">
       <svg id="celestialIcon" viewBox="0 0 40 40" width="32" height="32" fill="none">
         <circle cx="20" cy="20" r="9" fill="#C43627" stroke="#191715" stroke-width="2" />
@@ -5198,7 +6616,7 @@
       <span id="celestialLabel" class="celestial-label">DAY</span>
     </button>
 
-    <!-- Passing Paper Biplane Teaser -->
+    <!-- Passing Vintage Biplane Teaser -->
     <svg id="skyBiplane" class="sky-biplane" viewBox="0 0 110 56" fill="none" aria-hidden="true">
       <path d="M18 30 L84 22 L98 28 L82 35 L20 35 Z" fill="#C43627" stroke="#191715" stroke-width="2.2" />
       <rect x="40" y="12" width="36" height="8" rx="3" fill="#FAF5EB" stroke="#191715" stroke-width="2" />
@@ -5207,15 +6625,7 @@
       <line x1="99" y1="18" x2="99" y2="38" stroke="#191715" stroke-width="2.4" />
     </svg>
 
-    <!-- Drifting Paper Clouds -->
-    <svg class="paper-cloud c1" viewBox="0 0 180 80" fill="none" aria-hidden="true">
-      <path d="M22 64 H154 C166 64 172 56 170 46 C168 37 159 33 149 34 C146 18 131 8 113 10 C98 12 88 21 84 31 C76 24 62 24 53 33 C47 39 45 45 45 47 C32 45 20 51 22 64 Z" fill="#FAF5EB" stroke="#191715" stroke-width="2.2" />
-    </svg>
-    <svg class="paper-cloud c2" viewBox="0 0 160 72" fill="none" aria-hidden="true">
-      <path d="M16 58 H142 C152 58 156 50 154 42 C152 34 144 30 135 31 C131 17 118 9 102 12 C90 14 81 22 77 31 C69 24 56 24 47 33 C40 39 38 44 38 46 C26 44 14 49 16 58 Z" fill="#F3ECE0" stroke="#191715" stroke-width="2.2" />
-    </svg>
-
-    <!-- Minimal Top Audio Bar (corner badges removed) -->
+    <!-- Minimal Top Audio Bar -->
     <header class="facade-topbar facade-topbar-minimal">
       <div></div>
       <div class="topbar-group">
@@ -5225,150 +6635,154 @@
 
     <div id="streetToast" class="street-toast" role="status" aria-live="polite"></div>
 
-    <!-- 3D Camera Container (Zooms straight into the doorway center on click) -->
+    <!-- 3D Camera Container (Locked to Doorway Center on Click) -->
     <div id="dioramaCamera" class="diorama-camera">
       <div id="dioramaTilt" class="diorama-tilt">
 
-        <!-- Ornate Cast-Iron Parisian Streetlamp (Clickable to toggle lighting) -->
-        <div id="streetLamp" class="street-lamp" role="button" tabindex="0" aria-label="Toggle Parisian Streetlamp">
+        <!-- Republic-Era Nanjing Boulevard Lantern Post & Ink Bamboo Silhouette -->
+        <div id="streetLamp" class="street-lamp nanjing-lamp" role="button" tabindex="0" aria-label="Toggle Nanjing Boulevard Lantern">
           <div class="lamp-cone"></div>
-          <svg viewBox="0 0 72 308" width="64" height="302" fill="none">
-            <!-- Fluted cast-iron base & pedestal -->
-            <path d="M18 296 H54 L50 286 H22 Z" fill="#1b1917" stroke="#111" stroke-width="1.4" />
-            <path d="M23 286 L27 244 H45 L49 286 Z" fill="#282522" stroke="#111" stroke-width="1.4" />
-            <rect x="26" y="240" width="20" height="5" rx="2" fill="#3a3530" stroke="#111" stroke-width="1.2" />
-            <!-- Tapered post with brass collar rings -->
-            <path d="M32 68 H40 L43 240 H29 Z" fill="#25221f" stroke="#111" stroke-width="1.4" />
-            <rect x="30" y="148" width="12" height="4" rx="1.5" fill="#b88936" stroke="#111" stroke-width="1" />
-            <rect x="29" y="66" width="14" height="5" rx="2" fill="#b88936" stroke="#111" stroke-width="1.1" />
-            <!-- Decorative iron scroll brackets -->
-            <path d="M22 66 C22 58 29 58 32 66 M50 66 C50 58 43 58 40 66" stroke="#1b1917" stroke-width="2" stroke-linecap="round" />
-            <!-- Hexagonal Parisian glass lantern -->
-            <path d="M19 62 L25 26 H47 L53 62 Z" fill="url(#lanternGlowGrad)" stroke="#191715" stroke-width="2" />
-            <line x1="36" y1="26" x2="36" y2="62" stroke="#191715" stroke-width="1.3" />
-            <path d="M15 26 L36 11 L57 26 Z" fill="#1e1c1a" stroke="#111" stroke-width="1.6" />
-            <circle cx="36" cy="8" r="3" fill="#b88936" stroke="#111" stroke-width="1.1" />
-            <circle cx="36" cy="45" r="6.5" fill="#fffef4" opacity="0.95" />
+          <svg viewBox="0 0 88 308" width="76" height="302" fill="none">
+            <!-- Subtle Ink-Wash Bamboo Stalks & Leaves Behind Lamp -->
+            <g opacity="0.52" stroke="#242926" stroke-linecap="round">
+              <path d="M62 296 Q58 205 66 112" stroke-width="2.4" />
+              <path d="M74 296 Q70 225 79 148" stroke-width="1.7" />
+              <path d="M64 148 C52 142 46 146 42 152 C50 151 58 150 64 148 Z" fill="#242926" stroke="none" />
+              <path d="M65 136 C76 128 83 131 87 137 C79 137 71 137 65 136 Z" fill="#242926" stroke="none" />
+              <path d="M76 178 C66 173 60 176 56 182 C64 181 71 180 76 178 Z" fill="#242926" stroke="none" />
+            </g>
+            <!-- Republic-Era Cast-Iron Post & Wooden Arm -->
+            <path d="M16 296 H48 L44 286 H20 Z" fill="#1d1c1a" stroke="#111" stroke-width="1.4" />
+            <path d="M22 286 L26 244 H38 L42 286 Z" fill="#2b2927" stroke="#111" stroke-width="1.4" />
+            <rect x="29" y="54" width="6" height="192" fill="#23211f" stroke="#111" stroke-width="1.3" />
+            <path d="M32 58 H60 V64" stroke="#23211f" stroke-width="3.2" stroke-linecap="round" />
+            <path d="M35 74 Q46 60 54 58" stroke="#8c641b" stroke-width="1.6" fill="none" />
+            <!-- Hanging Warm Xuan-Paper Bistro Lantern -->
+            <line x1="60" y1="64" x2="60" y2="73" stroke="#191715" stroke-width="1.8" />
+            <rect x="52" y="73" width="16" height="4" rx="1" fill="#1d1b19" />
+            <ellipse cx="60" cy="91" rx="14" ry="16" fill="url(#nanjingLanternGrad)" stroke="#191715" stroke-width="1.8" />
+            <path d="M51 79 Q60 91 51 103 M69 79 Q60 91 69 103" stroke="rgba(158,37,24,0.38)" stroke-width="1" fill="none" />
+            <rect x="53" y="106" width="14" height="3.5" rx="1" fill="#1d1b19" />
+            <line x1="60" y1="110" x2="60" y2="122" stroke="#c43627" stroke-width="2" />
             <defs>
-              <radialGradient id="lanternGlowGrad" cx="50%" cy="55%" r="55%">
-                <stop offset="0%" stop-color="#fffbe0" />
-                <stop offset="65%" stop-color="#f7ce68" />
-                <stop offset="100%" stop-color="#d4932a" />
+              <radialGradient id="nanjingLanternGrad" cx="50%" cy="48%" r="55%">
+                <stop offset="0%" stop-color="#fffdf0" />
+                <stop offset="65%" stop-color="#f9cf72" />
+                <stop offset="100%" stop-color="#d97b29" />
               </radialGradient>
             </defs>
           </svg>
         </div>
 
-        <!-- Refined Haussmannian Parisian Bistro Architecture -->
-        <div class="bistro-building refined-haussmann">
-          <!-- Left & Right Rusticated Limestone Quoin Pilasters -->
-          <div class="stone-quoin left" aria-hidden="true"></div>
-          <div class="stone-quoin right" aria-hidden="true"></div>
+        <!-- Republic-Era Nanjing Mansion Bistro (Yihe Rd. & Laomendong East-Meets-West Architecture) -->
+        <div class="bistro-building nanjing-mansion">
+          <!-- Stepped Jiangnan Matouqiang (Horse-Head Gable) Left & Right Wing Walls -->
+          <div class="matou-gable left" aria-hidden="true"></div>
+          <div class="matou-gable right" aria-hidden="true"></div>
 
-          <!-- Zinc-Slate Mansard Roof with Pedimented Dormers & Iron Cresting -->
-          <div class="mansard-roof refined-mansard" aria-hidden="true">
-            <div class="roof-cresting"></div>
-            <div class="dormer-pediment"><div class="dormer-pane"></div></div>
-            <div class="dormer-pediment"><div class="dormer-pane"></div></div>
-            <div class="dormer-pediment"><div class="dormer-pane"></div></div>
+          <!-- Blue-Grey Brick Corner Pilasters -->
+          <div class="qingzhuan-pilaster left" aria-hidden="true"></div>
+          <div class="qingzhuan-pilaster right" aria-hidden="true"></div>
+
+          <!-- Dark Clay-Tile Jiangnan Pitched Roof (Daiwa) with Upturned Flying Eaves -->
+          <div class="mansard-roof daiwa-roof" aria-hidden="true">
+            <div class="ridge-spine"></div>
+            <div class="eave-corner left"></div>
+            <div class="eave-corner right"></div>
+            <div class="republic-dormer"><div class="dormer-lattice"></div></div>
+            <div class="republic-dormer"><div class="dormer-lattice"></div></div>
+            <div class="republic-dormer"><div class="dormer-lattice"></div></div>
           </div>
 
-          <!-- Clickable Terracotta & Brick Chimney -->
-          <div id="chimneyToy" class="paper-chimney refined-chimney" role="button" tabindex="0" aria-label="Click chimney to puff steam and launch biplane">
-            <div class="chimney-pots" aria-hidden="true"><span></span><span></span></div>
+          <!-- Clickable Grey-Brick Kitchen Chimney -->
+          <div id="chimneyToy" class="paper-chimney qingzhuan-chimney" role="button" tabindex="0" aria-label="Click chimney to puff steam and launch biplane">
             <span class="steam-wisp"></span>
             <span class="steam-wisp s2"></span>
             <span class="steam-wisp s3"></span>
           </div>
 
-          <!-- Molded Stone Entablature Cornice with Dentils -->
-          <div class="stone-cornice" aria-hidden="true"></div>
+          <!-- Carved Grey-Brick Drip-Tile Cornice -->
+          <div class="daiwa-cornice" aria-hidden="true"></div>
 
-          <!-- Upper Story French Windows, Wrought-Iron Scrollwork Balcony & lush Flowerboxes -->
-          <div class="upper-balcony refined-balcony" aria-hidden="true">
+          <!-- Upper Story Republic-Era Timber Veranda, Lattice Mullions & Nanjing Plaque -->
+          <div class="upper-balcony nanjing-veranda" aria-hidden="true">
             <div class="upper-casement-row">
-              <div class="upper-casement"></div>
+              <div class="upper-casement lattice-win"></div>
               <div class="upper-casement center-plaque-slot">
-                <div class="balcony-motto">19 · RUE DES SAVEURS</div>
+                <div class="balcony-motto nanjing-plaque">NO. 19 YIHE RD · NANJING</div>
               </div>
-              <div class="upper-casement"></div>
+              <div class="upper-casement lattice-win"></div>
             </div>
-            <div class="flowerbox refined-box left">
-              <span class="foliage"></span>
-              <span class="geranium"></span><span class="geranium g2"></span><span class="geranium"></span>
-            </div>
-            <div class="flowerbox refined-box right">
-              <span class="foliage"></span>
-              <span class="geranium"></span><span class="geranium g2"></span><span class="geranium"></span>
-            </div>
-            <div class="wrought-iron-rail"></div>
+            <div class="wood-balustrade"></div>
           </div>
 
-          <!-- Beveled Lacquered Timber Fascia Signboard with Gilded Pinstripe & Gooseneck Lamps -->
-          <div class="signboard-wrap refined-fascia">
+          <!-- Ebony & Gold-Leaf Mansion Fascia Signboard -->
+          <div class="signboard-wrap refined-fascia nanjing-fascia">
             <div class="fascia-lamp l1" aria-hidden="true"></div>
             <div class="fascia-lamp l2" aria-hidden="true"></div>
             <div class="fascia-inner-frame">
               <div class="sign-title">
                 <span class="sign-frank">FRANK</span>
                 <span class="sign-bistro">Bistro</span>
+                <span class="sign-city-seal">NANJING</span>
               </div>
             </div>
           </div>
 
-          <!-- Clickable Tailored Canvas Striped Awning with Brass Arms -->
-          <div id="awningToy" class="paper-awning refined-awning" role="button" tabindex="0" aria-label="Bounce bistro awning"></div>
+          <!-- Clickable Charcoal-Ink & Warm Xuan-Cream Tailored Eave Awning -->
+          <div id="awningToy" class="paper-awning nanjing-awning" role="button" tabindex="0" aria-label="Bounce bistro awning"></div>
 
-          <!-- Ground-Floor Boiserie Storefront (Wood Wainscoting, Pilasters, Brass Sconces & Double Doors) -->
-          <div class="storefront-lower refined-storefront">
-            <!-- Left Wall Brass Carriage Sconce -->
-            <div class="wall-sconce left" aria-hidden="true"></div>
-            <div class="wall-sconce right" aria-hidden="true"></div>
+          <!-- Ground-Floor Walnut Timber & Lattice Mansion Storefront -->
+          <div class="storefront-lower refined-storefront nanjing-storefront">
+            <!-- Twin Warm Xuan-Paper Palace Lanterns Flanking Entrance -->
+            <div class="eave-lantern left" aria-hidden="true"><span></span></div>
+            <div class="eave-lantern right" aria-hidden="true"><span></span></div>
 
-            <!-- Left Bistro Window with Wood Dado Wainscoting -->
+            <!-- Left Jiangnan Carved Wood-Lattice Bistro Window -->
             <div class="window-bay">
-              <div class="cafe-window atmospheric-window" aria-hidden="true">
+              <div class="cafe-window atmospheric-window jiangnan-lattice-window" aria-hidden="true">
+                <div class="lattice-corner tl"></div>
+                <div class="lattice-corner tr"></div>
                 <div class="interior-depth-table"></div>
                 <svg class="window-lamp" viewBox="0 0 60 64" fill="none">
-                  <line x1="30" y1="0" x2="30" y2="25" stroke="#191715" stroke-width="2" />
-                  <path d="M15 41 L23 25 H37 L45 41 Z" fill="#9e2518" stroke="#191715" stroke-width="1.8" />
-                  <path d="M15 41 H45" stroke="#d49a2a" stroke-width="1.6" />
-                  <circle cx="30" cy="44" r="4.8" fill="#FFF9DE" />
+                  <line x1="30" y1="0" x2="30" y2="22" stroke="#191715" stroke-width="1.8" />
+                  <rect x="23" y="22" width="14" height="3" fill="#23201d" />
+                  <rect x="19" y="25" width="22" height="20" rx="5" fill="#fff3c4" stroke="#23201d" stroke-width="1.8" />
+                  <line x1="30" y1="45" x2="30" y2="51" stroke="#c43627" stroke-width="1.8" />
                 </svg>
-                <div class="bistro-curtain">
+                <div class="bistro-curtain xuan-curtain">
                   <div class="brass-cafe-rod"></div>
                 </div>
                 <div class="window-mullion-v"></div>
                 <div class="window-mullion-h"></div>
               </div>
-              <div class="wood-wainscot" aria-hidden="true"><div class="wainscot-molding"></div></div>
+              <div class="wood-wainscot nanjing-dado" aria-hidden="true"><div class="wainscot-molding"></div></div>
             </div>
 
-            <!-- Center Interactive 3D Double French Doors (Opens ONLY on Click, never on hover!) -->
+            <!-- Center Click-Only Republic-Era Double Teak Doors -->
             <div
               id="bistroDoors"
-              class="doorway-frame refined-doorway"
+              class="doorway-frame refined-doorway nanjing-doorway"
               role="button"
               tabindex="0"
-              aria-label="Click to open Frank Bistro doors and enter"
+              aria-label="Click to open Frank Bistro Nanjing doors and enter"
             >
-              <!-- Arched Fanlight Transom (" N° 19 ") above Double Doors -->
-              <div class="door-transom" aria-hidden="true">
+              <div class="door-transom nanjing-transom" aria-hidden="true">
                 <div class="transom-rays"></div>
-                <span class="transom-num">N° 19</span>
+                <span class="transom-num">EST · NANJING</span>
               </div>
 
               <div class="door-portal-body">
                 <div class="door-interior-glow">
                   <div class="corridor-arch"></div>
-                  <span>Bienvenue</span>
-                  <small>FRANK BISTRO</small>
+                  <span>Welcome</span>
+                  <small>NANJING HOUSE</small>
                 </div>
 
                 <div class="door-leaf left">
                   <div class="door-glass">
                     <div class="etched-filigree"></div>
-                    <span class="open-sign-tag">OUVERT</span>
+                    <span class="open-sign-tag">OPEN</span>
                   </div>
                   <div class="door-panel"><div class="panel-bevel"></div></div>
                   <div class="brass-kickplate"></div>
@@ -5386,77 +6800,75 @@
               </div>
             </div>
 
-            <!-- Right Bistro Window with Wood Dado Wainscoting -->
+            <!-- Right Jiangnan Carved Wood-Lattice Bistro Window -->
             <div class="window-bay">
-              <div class="cafe-window atmospheric-window" aria-hidden="true">
+              <div class="cafe-window atmospheric-window jiangnan-lattice-window" aria-hidden="true">
+                <div class="lattice-corner tl"></div>
+                <div class="lattice-corner tr"></div>
                 <div class="interior-depth-table"></div>
                 <svg class="window-lamp" viewBox="0 0 60 64" fill="none" style="animation-delay: -2.4s;">
-                  <line x1="30" y1="0" x2="30" y2="25" stroke="#191715" stroke-width="2" />
-                  <path d="M15 41 L23 25 H37 L45 41 Z" fill="#23201d" stroke="#191715" stroke-width="1.8" />
-                  <path d="M15 41 H45" stroke="#d49a2a" stroke-width="1.6" />
-                  <circle cx="30" cy="44" r="4.8" fill="#FFF9DE" />
+                  <line x1="30" y1="0" x2="30" y2="22" stroke="#191715" stroke-width="1.8" />
+                  <rect x="23" y="22" width="14" height="3" fill="#23201d" />
+                  <rect x="19" y="25" width="22" height="20" rx="5" fill="#fff3c4" stroke="#23201d" stroke-width="1.8" />
+                  <line x1="30" y1="45" x2="30" y2="51" stroke="#c43627" stroke-width="1.8" />
                 </svg>
-                <div class="bistro-curtain">
+                <div class="bistro-curtain xuan-curtain">
                   <div class="brass-cafe-rod"></div>
                 </div>
                 <div class="window-mullion-v"></div>
                 <div class="window-mullion-h"></div>
               </div>
-              <div class="wood-wainscot" aria-hidden="true"><div class="wainscot-molding"></div></div>
+              <div class="wood-wainscot nanjing-dado" aria-hidden="true"><div class="wainscot-molding"></div></div>
             </div>
           </div>
 
-          <!-- Potted Boxwood Topiary Planters Flanking Entrance -->
-          <div class="entrance-topiary left" aria-hidden="true">
-            <div class="topiary-crown"></div>
+          <!-- Blue-and-White Porcelain Planters with Scholar Pine / Plum Branches -->
+          <div class="entrance-topiary porcelain-planter left" aria-hidden="true">
+            <div class="topiary-crown pine-canopy"></div>
             <div class="topiary-stem"></div>
-            <div class="topiary-pot"></div>
+            <div class="porcelain-pot"></div>
           </div>
-          <div class="entrance-topiary right" aria-hidden="true">
-            <div class="topiary-crown"></div>
+          <div class="entrance-topiary porcelain-planter right" aria-hidden="true">
+            <div class="topiary-crown pine-canopy"></div>
             <div class="topiary-stem"></div>
-            <div class="topiary-pot"></div>
+            <div class="porcelain-pot"></div>
           </div>
 
-          <!-- Timber A-Frame Menu Chalkboard -->
-          <div id="easelToy" class="sidewalk-easel refined-easel" role="button" tabindex="0" aria-label="Flip chalkboard daily special">
-            <div class="easel-top">MENU DU JOUR</div>
-            <div id="easelText" class="easel-body">Peking Duck vs. Neapolitan Pizza</div>
+          <!-- Walnut Menu Chalkboard -->
+          <div id="easelToy" class="sidewalk-easel refined-easel" role="button" tabindex="0" aria-label="Flip daily special board">
+            <div class="easel-top">NANJING SPECIALS</div>
+            <div id="easelText" class="easel-body">Squirrel Fish · Xiaolongbao · Dongpo Pork</div>
           </div>
 
-          <!-- Sidewalk Marble & Brass Bistro Table with Rattan Chair & Espresso -->
-          <div id="cafeTableToy" class="sidewalk-cafe-set refined-cafe-set" role="button" tabindex="0" aria-label="Click espresso cup on sidewalk table">
+          <!-- Sidewalk Celadon Tea & Western Coupe Table -->
+          <div id="cafeTableToy" class="sidewalk-cafe-set refined-cafe-set" role="button" tabindex="0" aria-label="Click tea and coupe table">
             <svg viewBox="0 0 128 118" width="124" height="114" fill="none">
-              <!-- Parisian Bentwood & Woven Rattan Chair -->
               <path d="M84 42 C99 40 109 52 106 74 H76" stroke="#2a211b" stroke-width="3" stroke-linecap="round" />
               <ellipse cx="92" cy="57" rx="10" ry="11" fill="#d9c39e" stroke="#2a211b" stroke-width="1.6" />
-              <rect x="75" y="72" width="32" height="5" rx="2" fill="#5c3a24" stroke="#191715" stroke-width="1.5" />
+              <rect x="75" y="72" width="32" height="5" rx="2" fill="#4a3222" stroke="#191715" stroke-width="1.5" />
               <line x1="80" y1="77" x2="76" y2="112" stroke="#2a211b" stroke-width="2.6" stroke-linecap="round" />
               <line x1="102" y1="77" x2="107" y2="112" stroke="#2a211b" stroke-width="2.6" stroke-linecap="round" />
-              <path d="M79 94 H103" stroke="#2a211b" stroke-width="1.6" />
-              <!-- Cast-Iron Pedestal & Brass-Rimmed Marble Table -->
               <line x1="48" y1="70" x2="48" y2="108" stroke="#1d1b19" stroke-width="4.2" />
               <path d="M31 112 C36 105 60 105 65 112" stroke="#1d1b19" stroke-width="3.6" stroke-linecap="round" />
-              <ellipse cx="48" cy="65" rx="35" ry="8.5" fill="#b88936" stroke="#191715" stroke-width="1.8" />
+              <ellipse cx="48" cy="65" rx="35" ry="8.5" fill="#4d5c57" stroke="#191715" stroke-width="1.8" />
               <ellipse cx="48" cy="63.8" rx="32.5" ry="7" fill="#faf6ee" stroke="#cfc4b0" stroke-width="1" />
-              <!-- White Linen Napkin & Porcelain Espresso Cup -->
-              <polygon points="26,64 38,61 42,67 29,69" fill="#fffdf9" stroke="#191715" stroke-width="1" />
-              <ellipse cx="52" cy="62.5" rx="11.5" ry="3" fill="#e8dcc7" stroke="#191715" stroke-width="1.4" />
-              <path d="M44 52 H60 L58 61.5 H46 Z" fill="#9e2518" stroke="#191715" stroke-width="1.5" />
-              <line x1="44.5" y1="54.5" x2="59.5" y2="54.5" stroke="#d49a2a" stroke-width="1.2" />
-              <path d="M60 53.5 C64.5 53.5 64.5 59 59 59" stroke="#191715" stroke-width="1.5" />
+              <!-- Celadon Teapot & Cup -->
+              <ellipse cx="46" cy="58" rx="9" ry="6.5" fill="#9db3a4" stroke="#191715" stroke-width="1.4" />
+              <circle cx="46" cy="50.5" r="2" fill="#c43627" />
+              <path d="M55 57 Q61 54 61 59" stroke="#191715" stroke-width="1.4" fill="none" />
+              <rect x="29" y="57" width="8" height="6" rx="1.5" fill="#dce6de" stroke="#191715" stroke-width="1.2" />
             </svg>
           </div>
         </div>
 
-        <!-- Granite Kerb & Cobblestone Sidewalk -->
-        <div class="paper-sidewalk refined-sidewalk" aria-hidden="true"></div>
+        <!-- Qinhuai Bluestone Slab Courtyard Sidewalk -->
+        <div class="paper-sidewalk refined-sidewalk bluestone-walk" aria-hidden="true"></div>
       </div>
     </div>
 
     <div class="facade-cta-bar">
       <button id="enterBistroBtn" class="enter-stamp-btn" type="button">
-        Push Doors to Enter Frank Bistro &rarr;
+        Enter Frank Bistro · Nanjing &rarr;
       </button>
     </div>
   </section>
@@ -5464,74 +6876,140 @@
   <!-- ============================================================
        INTERIOR: EUROPEAN VINTAGE NEWSPAPER COLLAGE SHELL
        ============================================================ -->
-  <main id="bistro-interior" aria-label="Frank Bistro Newspaper Interior">
+  <main id="bistro-interior" class="jiangnan-editorial" aria-label="Frank Bistro Nanjing Newspaper Interior">
+    <!-- Subtle Top Ink-Wash Misty Ridges Watermark -->
+    <svg class="interior-ink-wash" viewBox="0 0 1200 180" preserveAspectRatio="none" fill="none" aria-hidden="true">
+      <path d="M0 0 H1200 V95 C1040 62 910 118 740 84 C580 52 430 108 250 74 C120 50 55 82 0 68 Z" fill="url(#inkWashTopGrad)" />
+      <defs>
+        <linearGradient id="inkWashTopGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="rgba(32, 37, 38, 0.08)" />
+          <stop offset="100%" stop-color="rgba(32, 37, 38, 0)" />
+        </linearGradient>
+      </defs>
+    </svg>
+
     <nav class="broadsheet-nav avant-nav">
       <div class="nav-brand">
         <strong>FRANK BISTRO</strong>
+        <span class="nanjing-seal-pill">NANJING HOUSE</span>
       </div>
       <div class="nav-links">
-        <a class="nav-pill" href="#sec-carousel">01 / Menu</a>
-        <a class="nav-pill" href="#sec-atlas">02 / Atlas</a>
-        <a class="nav-pill" href="#sec-frank">03 / F Rank</a>
+        <a class="nav-pill" href="#sec-exclusives">01 / Exclusives</a>
+        <a class="nav-pill" href="#sec-carousel">02 / Curated Menu</a>
+        <a class="nav-pill" href="#sec-atlas">03 / World Atlas</a>
+        <a class="nav-pill" href="#sec-frank">04 / F Rank</a>
+        <button id="openReceiptNavBtn" class="nav-pill check-nav-pill" type="button">Check (<span id="navCheckCount">0</span>)</button>
         <button id="exitToFacadeBtn" class="nav-pill exit-btn" type="button">&larr; Facade</button>
       </div>
     </nav>
 
-    <header class="avant-masthead">
+    <header class="avant-masthead jiangnan-masthead">
       <div class="avant-hero-row">
         <div class="avant-headline-stack">
+          <div class="location-dateline">NO. 19 YIHE ROAD · QINHUAI, NANJING · JIANGSU</div>
           <h1 class="collision-headline avant-display">
-            <span class="hl-brutal">TASTE</span>
-            <span class="hl-script">the</span>
+            <span class="hl-brutal">JIANGNAN</span>
+            <span class="hl-script">meets</span>
             <span class="hl-serif">World.</span>
           </h1>
         </div>
         <div class="avant-editorial-lead">
+          <img class="jiangnan-sticker hero-eave-sticker" src="assets/stickers/qinhuai-eave.png" alt="" aria-hidden="true" />
+          <div class="vermilion-chop" aria-hidden="true">JINLING<br/>LIMITED</div>
           <p class="masthead-deck">
-            Food as a living cultural bridge — sixteen iconic plates across continents, tasted &amp; ranked live with <strong>CheF rank</strong>.
+            Rooted in <strong>Nanjing</strong> where misty ink-wash craft meets global bistro culture — headlined by three <strong>Jiangzhe House Exclusives</strong> alongside curated plates, desserts, and Western craft drinks.
           </p>
         </div>
       </div>
 
-      <div class="avant-marquee" aria-hidden="true">
+      <div class="avant-marquee ink-marquee" aria-hidden="true">
         <div class="avant-marquee-track">
-          <span>PEKING DUCK</span><i>✦</i>
-          <span>CHANGSHA STINKY TOFU</span><i>✦</i>
+          <span>NANJING FLAGSHIP</span><i>✦</i>
+          <span>SQUIRREL MANDARIN FISH</span><i>✦</i>
+          <span>CRAB ROE XIAOLONGBAO</span><i>✦</i>
+          <span>HANGZHOU DONGPO PORK</span><i>✦</i>
+          <span>OSMANTHUS SWEET TARO</span><i>✦</i>
+          <span>ELDERFLOWER SPRITZ</span><i>✦</i>
+          <span>VENETIAN TIRAMISU</span><i>✦</i>
           <span>NEAPOLITAN PIZZA</span><i>✦</i>
           <span>EDOMAE SUSHI</span><i>✦</i>
-          <span>TACOS AL PASTOR</span><i>✦</i>
-          <span>CRISPY GRASSHOPPERS</span><i>✦</i>
-          <span>BAVARIAN SCHWEINSHAXE</span><i>✦</i>
-          <span>SHAH PLOV</span><i>✦</i>
-          <span>TURKISH COFFEE</span><i>✦</i>
-          <span>PEKING DUCK</span><i>✦</i>
-          <span>CHANGSHA STINKY TOFU</span><i>✦</i>
+          <span>NANJING FLAGSHIP</span><i>✦</i>
+          <span>SQUIRREL MANDARIN FISH</span><i>✦</i>
+          <span>CRAB ROE XIAOLONGBAO</span><i>✦</i>
+          <span>HANGZHOU DONGPO PORK</span><i>✦</i>
+          <span>OSMANTHUS SWEET TARO</span><i>✦</i>
+          <span>ELDERFLOWER SPRITZ</span><i>✦</i>
+          <span>VENETIAN TIRAMISU</span><i>✦</i>
           <span>NEAPOLITAN PIZZA</span><i>✦</i>
           <span>EDOMAE SUSHI</span><i>✦</i>
-          <span>TACOS AL PASTOR</span><i>✦</i>
-          <span>CRISPY GRASSHOPPERS</span><i>✦</i>
-          <span>BAVARIAN SCHWEINSHAXE</span><i>✦</i>
-          <span>SHAH PLOV</span><i>✦</i>
-          <span>TURKISH COFFEE</span><i>✦</i>
         </div>
       </div>
     </header>
 
     <!-- ============================================================
-         SECTION 01: 3D ARC / COVERFLOW TASTING CAROUSEL
+         SECTION 01: FRONT-PAGE HEADLINE — NANJING HOUSE EXCLUSIVES (3)
          ============================================================ -->
-    <section id="sec-carousel" class="editorial-section" aria-label="3D Coverflow Dish Showcase">
-      <div class="section-header-bar avant-sec-head">
+    <section id="sec-exclusives" class="exclusives-section" aria-label="Nanjing House Exclusives Front Page">
+      <div class="section-header-bar avant-sec-head ink-brush-head">
         <div class="avant-sec-title">
           <span class="avant-index">01</span>
           <div>
-            <h2>Tasting <em>Menu</em></h2>
+            <h2>Nanjing House <em>Exclusives</em></h2>
           </div>
         </div>
-        <div class="carousel-filters" role="group" aria-label="Filter dishes by region">
-          <button class="filter-stamp active" type="button" data-filter="all">ALL (13)</button>
-          <button class="filter-stamp" type="button" data-filter="china">CHINA (6)</button>
-          <button class="filter-stamp" type="button" data-filter="global">GLOBAL (7)</button>
+        <div class="exclusives-subnote">DOUBLE-CLICK ANY PHOTO TO EXPAND &amp; RATE WITH CHEF RANK</div>
+      </div>
+      <img class="jiangnan-sticker bridge-float-sticker" src="assets/stickers/jiangnan-bridge.png" alt="" aria-hidden="true" />
+
+      <!-- 3-Card Front-Page Triptych Selector -->
+      <div id="exclusivesGrid" class="exclusives-triptych" role="tablist" aria-label="Select a Nanjing House Exclusive"></div>
+
+      <!-- Detailed Craft & Method Step-by-Step Scroll Panel -->
+      <article id="exclusiveDetailPanel" class="exclusive-craft-scroll" aria-live="polite">
+        <div class="craft-scroll-top">
+          <div class="craft-identity">
+            <div class="craft-seal-row">
+              <span class="vermilion-inline-seal">HOUSE EXCLUSIVE</span>
+              <span id="exDetailOrigin" class="craft-origin">SUZHOU &amp; NANJING · JIANGSU</span>
+            </div>
+            <h3 id="exDetailTitle" class="craft-dish-title">Squirrel Mandarin Fish</h3>
+            <p id="exDetailLead" class="craft-flavor-lead"></p>
+          </div>
+          <div class="craft-order-box">
+            <div id="exDetailPrice" class="craft-price">$36.00</div>
+            <div id="exOrderMount" class="craft-order-mount"></div>
+          </div>
+        </div>
+
+        <div class="craft-steps-header">
+          <span>CRAFT &amp; CULINARY ARCHITECTURE — FOUR ESSENTIAL STAGES</span>
+        </div>
+        <div id="exCraftSteps" class="craft-steps-grid"></div>
+      </article>
+    </section>
+
+    <!-- ============================================================
+         SECTION 02: CURATED GLOBAL & PAIRING CAROUSEL (8 PLATES & DRINKS)
+         ============================================================ -->
+    <div class="shuimo-mist-band" aria-hidden="true">
+      <svg viewBox="0 0 1200 72" preserveAspectRatio="none" fill="none">
+        <path d="M0 54 C180 18 320 62 520 34 C710 8 890 52 1080 24 C1140 16 1175 22 1200 28 V72 H0 Z" fill="rgba(34, 40, 42, 0.055)" />
+        <path d="M0 64 C240 38 430 68 660 44 C850 24 1020 58 1200 38 V72 H0 Z" fill="rgba(26, 30, 32, 0.08)" />
+      </svg>
+    </div>
+
+    <section id="sec-carousel" class="editorial-section" aria-label="Curated Tasting Carousel">
+      <div class="section-header-bar avant-sec-head ink-brush-head">
+        <div class="avant-sec-title">
+          <span class="avant-index">02</span>
+          <div>
+            <h2>Curated <em>Menu &amp; Pairings</em></h2>
+          </div>
+        </div>
+        <div class="carousel-filters" role="group" aria-label="Filter curated menu by category">
+          <button class="filter-stamp active" type="button" data-filter="all">ALL (8)</button>
+          <button class="filter-stamp" type="button" data-filter="savory">SAVORY PLATES (5)</button>
+          <button class="filter-stamp" type="button" data-filter="sweet_drink">SWEETS &amp; DRINKS (3)</button>
           <button id="openReceiptBtn" class="receipt-trigger-btn" type="button" aria-label="Open Guest Check Receipt">
             <span>CHECK</span>
             <span id="receiptBadge" class="receipt-count-pill">0 · $0</span>
@@ -5540,66 +7018,63 @@
       </div>
 
       <div class="carousel-frame">
-
         <div id="coverflowViewport" class="coverflow-viewport">
           <div id="coverflowTrack" class="coverflow-track"></div>
         </div>
 
         <div class="cf-controls">
-          <button id="cfPrevBtn" class="cf-nav-btn" type="button">&larr; Prev Dish</button>
+          <button id="cfPrevBtn" class="cf-nav-btn" type="button">&larr; Prev</button>
           <div id="cfDots" class="cf-dots" aria-label="Dish pagination"></div>
-          <button id="cfNextBtn" class="cf-nav-btn" type="button">Next Dish &rarr;</button>
+          <button id="cfNextBtn" class="cf-nav-btn" type="button">Next &rarr;</button>
         </div>
 
-        <!-- Synchronized Concise Flavor & Cooking Method Clipping -->
-        <article id="dishBriefCard" class="dish-brief-clipping" aria-live="polite">
+        <!-- Concise Raw Ingredients & Technique Clipping (Streamlined for non-exclusives) -->
+        <article id="dishBriefCard" class="dish-brief-clipping concise-brief" aria-live="polite">
           <div class="brief-identity">
             <div id="briefOrigin" class="brief-origin-line">BEIJING · CHINA</div>
             <h2 id="briefTitle" class="brief-dish-title">Peking Duck</h2>
             <div id="briefTags" class="brief-tags"></div>
             <div id="briefOrderRow" class="brief-order-row"></div>
           </div>
-          <div>
-            <div class="brief-col-label">Flavor Profile</div>
-            <p id="briefFlavor" class="brief-col-text"></p>
-          </div>
-          <div>
-            <div class="brief-col-label">Craft &amp; Method</div>
-            <p id="briefMethod" class="brief-col-text"></p>
+          <div class="brief-concise-cols">
+            <div>
+              <div class="brief-col-label">Raw Ingredients</div>
+              <p id="briefFlavor" class="brief-col-text"></p>
+            </div>
+            <div>
+              <div class="brief-col-label">Key Technique</div>
+              <p id="briefMethod" class="brief-col-text"></p>
+            </div>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- STAGE 3: OLD-NEWSPAPER SKETCH WORLD ATLAS & CHEF RANK BIPLANE -->
-    <section id="sec-atlas" class="atlas-section atlas-clean avant-atlas" aria-label="Interactive Sketch World Atlas">
-      <div class="section-header-bar avant-sec-head">
+    <!-- ============================================================
+         SECTION 03: WORLD ATLAS (DEPARTING FROM NANJING HQ)
+         ============================================================ -->
+    <section id="sec-atlas" class="atlas-section atlas-clean avant-atlas" aria-label="Interactive World Atlas from Nanjing">
+      <div class="section-header-bar avant-sec-head ink-brush-head">
         <div class="avant-sec-title">
-          <span class="avant-index">02</span>
+          <span class="avant-index">03</span>
           <div>
             <h2>World <em>Atlas</em></h2>
           </div>
         </div>
         <div class="atlas-status-bar">
-          <span id="atlasFlightBadge" class="atlas-meta-inline">Standby</span>
+          <span class="atlas-hq-tag">HQ: NANJING</span>
+          <span class="atlas-meta-sep" aria-hidden="true">·</span>
+          <span id="atlasFlightBadge" class="atlas-meta-inline">Nanjing</span>
           <span class="atlas-meta-sep" aria-hidden="true">·</span>
           <span id="atlasRouteBadge" class="atlas-meta-inline">0 km</span>
-          <span class="atlas-meta-sep" aria-hidden="true">·</span>
-          <span id="atlasEggBadge" class="atlas-meta-inline egg-meta">★ 0 / 3</span>
         </div>
       </div>
 
-      <div id="atlasStage" class="atlas-stage">
+      <div id="atlasStage" class="atlas-stage ink-atlas-stage">
+        <div id="atlasLoadingMsg" class="atlas-loading-msg">Grinding ink for world atlas...</div>
 
-        <div id="atlasLoadingMsg" class="atlas-loading-msg">Inking vintage world atlas...</div>
-
-        <svg id="atlasSvg" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="Interactive hand-drawn vintage newspaper world map">
+        <svg id="atlasSvg" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="img" aria-label="Interactive Xuan-paper ink-wash world map">
           <defs>
-            <pattern id="atlasLandHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
-              <rect width="8" height="8" fill="#f7f0e1" />
-              <line x1="0" y1="0" x2="0" y2="8" stroke="rgba(35,30,24,0.075)" stroke-width="1" />
-              <line x1="4" y1="0" x2="4" y2="8" stroke="rgba(35,30,24,0.03)" stroke-width="0.8" />
-            </pattern>
             <clipPath id="chefFaceClip">
               <ellipse cx="0" cy="-14" rx="14.5" ry="15.5" />
             </clipPath>
@@ -5608,7 +7083,8 @@
             </clipPath>
           </defs>
 
-          <g id="atlasCompass" transform="translate(56, 468) scale(0.82)" opacity="0.24" pointer-events="none">
+          <!-- Subtle Ink Compass Rose -->
+          <g id="atlasCompass" transform="translate(56, 468) scale(0.82)" opacity="0.22" pointer-events="none">
             <circle cx="0" cy="0" r="28" fill="none" stroke="#191715" stroke-width="1" stroke-dasharray="2 2" />
             <circle cx="0" cy="0" r="22" fill="none" stroke="#191715" stroke-width="0.7" />
             <polygon points="0,-27 4,-5 0,-9 -4,-5" fill="#c43627" />
@@ -5616,9 +7092,6 @@
             <polygon points="-27,0 -5,-4 -9,0 -5,4" fill="#191715" />
             <polygon points="27,0 5,-4 9,0 5,4" fill="#191715" />
             <text x="0" y="-31" text-anchor="middle" font-family="Space Mono, monospace" font-size="8" font-weight="700" fill="#191715">N</text>
-            <text x="0" y="38" text-anchor="middle" font-family="Space Mono, monospace" font-size="7" fill="#191715">S</text>
-            <text x="-35" y="3" text-anchor="middle" font-family="Space Mono, monospace" font-size="7" fill="#191715">W</text>
-            <text x="35" y="3" text-anchor="middle" font-family="Space Mono, monospace" font-size="7" fill="#191715">E</text>
           </g>
 
           <g id="atlasViewport">
@@ -5633,21 +7106,21 @@
                   <ellipse id="chefGroundShadow" cx="1" cy="21" rx="16" ry="4.5" fill="#191715" />
                   <g id="biplaneFlightWrap">
                     <g id="biplaneBody">
-                    <path d="M-36,12 L-22,2 L26,2 L36,11 L32,20 L-26,20 Z" fill="#faf5eb" stroke="#faf5eb" stroke-width="6" stroke-linejoin="round" />
-                    <rect x="-12" y="13" width="26" height="5" rx="2" fill="#d49a2a" stroke="#191715" stroke-width="1.4" />
-                    <path d="M-33,12 L-24,3 L-18,12 Z" fill="#c43627" stroke="#191715" stroke-width="1.3" />
-                    <path d="M-32,12 C-24,7 8,6 26,8 L31,13 L26,18 C8,20 -24,18 -32,14 Z" fill="#f3ece0" stroke="#191715" stroke-width="1.5" />
-                    <line x1="-25" y1="13" x2="25" y2="13" stroke="#c43627" stroke-width="2" />
-                    <circle cx="-13" cy="13" r="3.4" fill="#faf5eb" stroke="#191715" stroke-width="1" />
-                    <circle cx="-13" cy="13" r="1.7" fill="#c43627" />
-                    <line x1="-5" y1="3" x2="-5" y2="14" stroke="#191715" stroke-width="1.3" />
-                    <line x1="9" y1="3" x2="9" y2="14" stroke="#191715" stroke-width="1.3" />
-                    <rect x="-14" y="0" width="30" height="5.5" rx="2.5" fill="#e8dcc7" stroke="#191715" stroke-width="1.5" />
-                    <line x1="8" y1="18" x2="11" y2="23" stroke="#191715" stroke-width="1.4" />
-                    <circle cx="11" cy="24" r="3.2" fill="#191715" />
-                    <circle cx="11" cy="24" r="1.2" fill="#faf5eb" />
-                    <circle cx="31.5" cy="13" r="2.6" fill="#191715" />
-                    <ellipse class="biplane-prop" cx="34.5" cy="13" rx="1.6" ry="9" fill="rgba(25,23,21,0.65)" />
+                      <path d="M-36,12 L-22,2 L26,2 L36,11 L32,20 L-26,20 Z" fill="#faf5eb" stroke="#faf5eb" stroke-width="6" stroke-linejoin="round" />
+                      <rect x="-12" y="13" width="26" height="5" rx="2" fill="#d49a2a" stroke="#191715" stroke-width="1.4" />
+                      <path d="M-33,12 L-24,3 L-18,12 Z" fill="#c43627" stroke="#191715" stroke-width="1.3" />
+                      <path d="M-32,12 C-24,7 8,6 26,8 L31,13 L26,18 C8,20 -24,18 -32,14 Z" fill="#f3ece0" stroke="#191715" stroke-width="1.5" />
+                      <line x1="-25" y1="13" x2="25" y2="13" stroke="#c43627" stroke-width="2" />
+                      <circle cx="-13" cy="13" r="3.4" fill="#faf5eb" stroke="#191715" stroke-width="1" />
+                      <circle cx="-13" cy="13" r="1.7" fill="#c43627" />
+                      <line x1="-5" y1="3" x2="-5" y2="14" stroke="#191715" stroke-width="1.3" />
+                      <line x1="9" y1="3" x2="9" y2="14" stroke="#191715" stroke-width="1.3" />
+                      <rect x="-14" y="0" width="30" height="5.5" rx="2.5" fill="#e8dcc7" stroke="#191715" stroke-width="1.5" />
+                      <line x1="8" y1="18" x2="11" y2="23" stroke="#191715" stroke-width="1.4" />
+                      <circle cx="11" cy="24" r="3.2" fill="#191715" />
+                      <circle cx="11" cy="24" r="1.2" fill="#faf5eb" />
+                      <circle cx="31.5" cy="13" r="2.6" fill="#191715" />
+                      <ellipse class="biplane-prop" cx="34.5" cy="13" rx="1.6" ry="9" fill="rgba(25,23,21,0.65)" />
                     </g>
                   </g>
 
@@ -5671,7 +7144,6 @@
             </g>
           </g>
         </svg>
-
 
         <!-- CheF rank Live Editable Comment & Voting Speech Bubble -->
         <div id="chefBubble" class="chef-bubble" role="region" aria-label="CheF rank live tasting review">
@@ -5698,16 +7170,14 @@
             </div>
             <div class="dispatch-origin-line">
               <span id="dispatchOrigin">ORIGIN</span>
-              <span id="dispatchCoords" class="dispatch-coords">0.00°N, 0.00°E</span>
             </div>
             <h3 id="dispatchTitle" class="dispatch-title">Dish Name</h3>
-            <div id="dispatchTags" class="dispatch-tags"></div>
             <div class="dispatch-note-block">
-              <strong>Flavor Profile</strong>
+              <strong id="dispatchLabelA">Raw Ingredients</strong>
               <span id="dispatchFlavor"></span>
             </div>
             <div class="dispatch-note-block">
-              <strong>Craft &amp; Origin Note</strong>
+              <strong id="dispatchLabelB">Craft &amp; Technique</strong>
               <span id="dispatchMethod"></span>
             </div>
           </div>
@@ -5719,11 +7189,14 @@
       </div>
     </section>
 
-    <!-- STAGE 4: LIVE "F RANK" LEADERBOARD -->
+    <!-- ============================================================
+         SECTION 04: LIVE "F RANK" LEADERBOARD
+         ============================================================ -->
     <section id="sec-frank" class="frank-section" aria-label="F rank Live Leaderboard">
-      <div class="section-header-bar avant-sec-head">
+      <img class="jiangnan-sticker taihu-float-sticker" src="assets/stickers/taihu-bamboo.png" alt="" aria-hidden="true" />
+      <div class="section-header-bar avant-sec-head ink-brush-head">
         <div class="avant-sec-title">
-          <span class="avant-index">03</span>
+          <span class="avant-index">04</span>
           <div>
             <h2>F rank <em>Index</em></h2>
           </div>
@@ -5739,25 +7212,112 @@
     </section>
   </main>
 
-  <!-- Realistic Bistro Thermal / Carbon-Copy Guest Check -->
+  <!-- Exclusive Dish Expanded Inspection & CheF rank Reaction Studio Modal (Opened on Double-Click) -->
+  <div id="exZoomBackdrop" class="ex-zoom-backdrop" aria-hidden="true">
+    <div id="exZoomDialog" class="ex-zoom-dialog" role="dialog" aria-modal="true" aria-labelledby="exZoomTitle">
+      <button id="exZoomCloseBtn" class="ex-zoom-close" type="button" aria-label="Close Expanded View">&times;</button>
+
+      <!-- Left: High-Resolution Dish Plate & 4-Step Craft Scroll -->
+      <div class="ex-zoom-visual-col">
+        <div class="ex-zoom-photo-frame">
+          <img id="exZoomImg" src="" alt="" />
+          <div class="ex-zoom-seal-tag">NANJING HOUSE EXCLUSIVE</div>
+          <div id="exZoomPriceTag" class="ex-zoom-price-tag">$36.00</div>
+          <!-- Kinetic Stamp Overlay inside photo when voted -->
+          <div id="exZoomStampFlash" class="ex-zoom-stamp-flash" aria-hidden="true">BRAVO!</div>
+        </div>
+
+        <div class="ex-zoom-dish-head">
+          <div>
+            <div id="exZoomOrigin" class="ex-zoom-origin">SUZHOU &amp; NANJING · JIANGSU</div>
+            <h2 id="exZoomTitle" class="ex-zoom-title">Squirrel Mandarin Fish</h2>
+          </div>
+          <div id="exZoomOrderMount" class="ex-zoom-order-mount"></div>
+        </div>
+
+        <p id="exZoomFlavor" class="ex-zoom-flavor"></p>
+        <div id="exZoomSteps" class="ex-zoom-steps"></div>
+
+        <div class="ex-zoom-switcher">
+          <button id="exZoomPrevBtn" class="ex-switch-btn" type="button">&larr; Prev Exclusive</button>
+          <span id="exZoomIdxLabel" class="ex-switch-idx">01 / 03</span>
+          <button id="exZoomNextBtn" class="ex-switch-btn" type="button">Next Exclusive &rarr;</button>
+        </div>
+      </div>
+
+      <!-- Right: CheF rank Critic Verdict & 21st.dev-Inspired Kinetic Applause / Boo Studio -->
+      <aside class="ex-critic-studio" aria-label="CheF rank Critic Rating Studio">
+        <div class="critic-studio-top">
+          <div id="criticAvatarRig" class="critic-avatar-rig">
+            <div class="critic-toque-badge" aria-hidden="true">
+              <svg viewBox="0 0 64 42" width="48" height="32">
+                <path d="M16,32 C6,24 10,9 22,11 C25,2 39,2 42,11 C54,9 58,24 48,32 Z" fill="#fffdf7" stroke="#191715" stroke-width="2.2" stroke-linejoin="round" />
+                <rect x="16" y="30" width="32" height="8" rx="2" fill="#faf5eb" stroke="#191715" stroke-width="2" />
+                <line x1="18" y1="34" x2="46" y2="34" stroke="#c43627" stroke-width="2.2" />
+              </svg>
+            </div>
+            <img class="critic-portrait-img" src="assets/chef/chef-rank.png" alt="CheF rank" />
+          </div>
+          <div class="critic-title-meta">
+            <span class="critic-kicker">CHIEF CULINARY CRITIC</span>
+            <h3>CheF rank’s Verdict</h3>
+            <div id="exCriticMood" class="critic-mood-pill">Awaiting Your Verdict</div>
+          </div>
+        </div>
+
+        <!-- Live Net Score Meter -->
+        <div class="critic-score-banner">
+          <span>LIVE F RANK NET SCORE</span>
+          <strong id="exZoomNetScore" class="critic-net-num">0</strong>
+        </div>
+
+        <!-- 21st.dev Like-Burst & Boo-Shake Kinetic Reaction Buttons -->
+        <div class="critic-reaction-grid">
+          <button id="exApplauseBtn" class="kinetic-react-btn applause" type="button">
+            <span class="react-burst-layer" id="applauseBurstLayer" aria-hidden="true"></span>
+            <span class="react-icon">👏</span>
+            <span class="react-label">Bravo · Upvote</span>
+            <strong id="exZoomUpCount" class="react-counter">0</strong>
+          </button>
+
+          <button id="exBooBtn" class="kinetic-react-btn boo" type="button">
+            <span class="react-burst-layer" id="booBurstLayer" aria-hidden="true"></span>
+            <span class="react-icon">👎</span>
+            <span class="react-label">Boo · Jeer</span>
+            <strong id="exZoomDownCount" class="react-counter">0</strong>
+          </button>
+        </div>
+
+        <!-- Synced Editable Critic Tasting Note -->
+        <div class="critic-note-wrap">
+          <label for="exZoomCommentInput">CHEF RANK’S TASTING NOTE (SYNCED TO F RANK)</label>
+          <textarea id="exZoomCommentInput" class="critic-note-textarea" rows="3" placeholder="Write CheF rank's live critique for this specialty..."></textarea>
+        </div>
+
+        <img class="jiangnan-sticker modal-corner-sticker" src="assets/stickers/taihu-bamboo.png" alt="" aria-hidden="true" />
+      </aside>
+    </div>
+  </div>
+
+  <!-- Realistic Bistro Thermal / Carbon-Copy Guest Check (Nanjing Flagship) -->
   <div id="receiptBackdrop" class="receipt-backdrop" aria-hidden="true">
-    <aside id="receiptPaper" class="receipt-paper realistic-receipt" role="dialog" aria-modal="true" aria-label="Frank Bistro Guest Check">
+    <aside id="receiptPaper" class="receipt-paper realistic-receipt" role="dialog" aria-modal="true" aria-label="Frank Bistro Nanjing Guest Check">
       <div class="receipt-spindle-hole" aria-hidden="true"></div>
       <button id="closeReceiptBtn" class="receipt-close" type="button" aria-label="Close Guest Check">&times;</button>
 
       <div class="receipt-header">
         <div class="receipt-serial-row">
-          <span>CHK #00419</span>
-          <span>REG 02</span>
+          <span>CHK #02519</span>
+          <span>NANJING REG 01</span>
         </div>
         <h3>FRANK BISTRO</h3>
-        <p>19 RUE DES SAVEURS · PARIS</p>
-        <p class="receipt-tel">TEL +33 (0)1 42 68 19 00</p>
+        <p>NO. 19 YIHE ROAD · QINHUAI, NANJING</p>
+        <p class="receipt-tel">TEL +86 (25) 8321-1900</p>
         <div id="receiptMeta" class="receipt-meta-grid">
-          <span>TBL: 07 / GUESTS: 04</span>
-          <span id="receiptTimeText">20 NOV · 21:30</span>
+          <span>TBL: 08 / GUESTS: 04</span>
+          <span id="receiptTimeText">22 NOV · DINNER</span>
           <span>SRV: CHEF RANK</span>
-          <span>USD ($)</span>
+          <span>CURRENCY: USD ($)</span>
         </div>
       </div>
 
@@ -5776,7 +7336,7 @@
       </div>
 
       <div class="receipt-sig-box">
-        <div class="paid-ink-stamp">PAID<small>MERCI · FRANK BISTRO</small></div>
+        <div class="paid-ink-stamp">PAID<small>NANJING HOUSE · MERCI</small></div>
         <div class="sig-x-mark">X</div>
         <svg class="frank-signature-svg" viewBox="0 0 240 72" aria-label="Artistic Signature Frank">
           <path class="sig-stroke" d="M22 52 C28 32 36 14 44 10 C32 12 20 14 14 17 M18 33 C28 31 38 29 48 28 M45 48 C49 38 55 31 61 32 C64 33 61 42 58 47 C62 42 70 33 77 34 C81 35 76 46 82 47 C87 48 93 38 99 35 C103 33 102 44 96 47 C90 50 87 44 92 38 C98 32 106 34 108 45 C112 37 119 33 124 35 C128 37 125 46 128 47 C132 48 138 38 143 35 C147 34 145 45 151 47 C157 48 164 26 171 12 C166 24 160 39 158 49 M163 39 C170 33 179 29 183 31 C177 35 170 39 166 41 C172 42 180 46 189 47" />
@@ -5789,7 +7349,7 @@
 
       <div class="receipt-barcode-wrap" aria-hidden="true">
         <div class="receipt-barcode"></div>
-        <div class="receipt-barcode-num">* 4 0 0 1 9 2 0 2 6 8 8 4 *</div>
+        <div class="receipt-barcode-num">* 0 2 5 1 9 2 0 2 6 8 8 8 *</div>
       </div>
 
       <div class="receipt-actions">
@@ -5798,7 +7358,6 @@
       </div>
     </aside>
   </div>
-
 
   <script>
     (function () {
@@ -5957,10 +7516,10 @@
 
       // Toy 5: Chalkboard A-Frame Special Rotation
       const easelLines = [
-        'Peking Duck vs. Neapolitan Pizza',
-        'Warning: CheF rank Rates Everything',
-        'Secret: Find 3 Hidden Map Eggs',
-        'Push the Double Doors to Begin!'
+        'Squirrel Fish · Xiaolongbao · Dongpo Pork',
+        'Nanjing Flagship · Jiangzhe Exclusives',
+        'Sweets & Western Spritz Pairings Inside',
+        'Click the Teak Doors to Step Inside'
       ];
       let easelIdx = 0;
       easelToy.addEventListener('click', function () {
@@ -6071,7 +7630,132 @@
       });
 
       // ============================================================
-      // STAGE 2: 3D ARC / COVERFLOW TASTING CAROUSEL ENGINE
+      // STAGE 1.5 (SECTION 01): NANJING HOUSE EXCLUSIVES (3 JIANGZHE GEMS)
+      //                         WITH 4-STEP CRAFT & METHOD CARDS
+      // ============================================================
+      const HOUSE_EXCLUSIVES = [
+        {
+          id: 'squirrel-fish',
+          isExclusive: true,
+          price: 36.00,
+          num: 'EX·01',
+          name: 'Squirrel Mandarin Fish',
+          origin: 'Suzhou & Nanjing · Jiangsu',
+          region: 'exclusive',
+          coords: [120.5853, 31.2989],
+          coordLabel: '31.30°N, 120.59°E',
+          zoom: 4.3,
+          tags: ['House Exclusive', '108-Cut Lattice', 'Sweet & Tangy'],
+          flavor: 'A showstopping Jiangnan banquet centerpiece: shatteringly crisp golden mandarin fish blooming like a squirrel’s tail, draped in glossy sweet-and-sour hawthorn glaze and toasted pine nuts.',
+          method: 'Fresh Taihu mandarin fish is butterflied boneless, cross-hatched with 108 precision knife cuts to bloom in two-stage oil frying, and finished tableside with sizzling sweet vinegar reduction.',
+          steps: [
+            {
+              step: '01 · Live Taihu Selection',
+              title: 'Deboning Above the Spine',
+              desc: 'Select a live 900g freshwater mandarin fish (Siniperca chuatsi) for firm, snow-white flesh free of fine intermuscular bones; butterfly cleanly along the backbone while keeping the tail intact.'
+            },
+            {
+              step: '02 · Precision Cross-Hatching',
+              title: '108-Cut Chrysanthemum Score',
+              desc: 'Hold a thin chef’s cleaver at a 90° vertical then a 45° slant to score deep diamond plumes right down to the skin without piercing it, allowing every cube to unfurl.'
+            },
+            {
+              step: '03 · Dry Starch & Double Fry',
+              title: 'Sculpting the Golden Plume',
+              desc: 'Dust every crevice in dry cornstarch, shake off excess, and fry by holding head and tail at 190°C to set the arched silhouette, followed by a 210°C flash-fry for glass-like crunch.'
+            },
+            {
+              step: '04 · Boiling Glaze Pour',
+              title: 'Aromatic Sizzle at the Table',
+              desc: 'Whip aged Zhenjiang rice vinegar, tomato reduction, rock sugar, Shaoxing wine, and roasted pine nuts into a bubbling amber glaze — poured piping hot so the crust sings on contact.'
+            }
+          ],
+          img: 'assets/dishes/squirrel-fish.jpg',
+          pinThumb: 'assets/pins/squirrel-fish-pin.jpg'
+        },
+        {
+          id: 'xiaolongbao',
+          isExclusive: true,
+          price: 15.00,
+          num: 'EX·02',
+          name: 'Crab Roe & Pork Xiaolongbao',
+          origin: 'Nanjing & Jiangnan · Jiangsu',
+          region: 'exclusive',
+          coords: [118.7969, 32.0603],
+          coordLabel: '32.06°N, 118.80°E',
+          zoom: 4.5,
+          tags: ['House Exclusive', '18-Pleat Crown', 'Golden Broth'],
+          flavor: 'Paper-thin, translucent wheat wrappers cradling a molten burst of golden hairy-crab roe and savory pork broth, balanced by aged Chinkiang black vinegar and fine ginger threads.',
+          method: 'Slow-simmered pork-skin aspic is minced into hand-harvested crab roe and collar pork, folded inside feather-thin wrappers with 18+ pleats, and flash-steamed over pine needles.',
+          steps: [
+            {
+              step: '01 · 6-Hour Aspic Alchemy',
+              title: 'Solidifying Liquid Gold (Pi Dong)',
+              desc: 'Simmer collagen-rich pork skin, marrow bones, ginger, and scallions for six hours until crystal clear; chill overnight into quivering savory jelly that melts back into soup inside the bun.'
+            },
+            {
+              step: '02 · Autumn Crab Roe Blend',
+              title: 'Hand-Picked Roe & Pork Collar',
+              desc: 'Sauté fresh Lake Gucheng / Yangcheng hairy-crab roe and coral in ginger-infused lard, then fold gently into hand-chopped Kurobuta pork collar and diced broth aspic.'
+            },
+            {
+              step: '03 · Feather-Edge Rolling',
+              title: '18-to-22 Precision Pleats',
+              desc: 'Roll 5g dough discs with a tapered wooden pin so the rim is whisper-thin while the center stays resilient; pleat clockwise into a delicate“lantern crown”that seals every drop.'
+            },
+            {
+              step: '04 · High-Pressure Bamboo Steam',
+              title: 'Pine-Needle Vapor Finish',
+              desc: 'Rest buns over fresh pine needles in a cedar steamer and blast over roaring steam for exactly 5.5 minutes — lifting straight to the table while the soup quivers inside.'
+            }
+          ],
+          img: 'assets/dishes/xiaolongbao.jpg',
+          pinThumb: 'assets/pins/xiaolongbao-pin.jpg'
+        },
+        {
+          id: 'dongpo-pork',
+          isExclusive: true,
+          price: 26.00,
+          num: 'EX·03',
+          name: 'Hangzhou Dongpo Pork',
+          origin: 'Hangzhou · Zhejiang',
+          region: 'exclusive',
+          coords: [120.1551, 30.2741],
+          coordLabel: '30.27°N, 120.16°E',
+          zoom: 4.4,
+          tags: ['House Exclusive', 'Zero-Water Braise', 'Shaoxing Glaze'],
+          flavor: 'Named after Song Dynasty poet Su Dongpo: jewel-like mahogany pork belly quivering like warmjade — rich yet clean on the palate, perfumed with aged Shaoxing Hua Diao wine.',
+          method: 'Five-layered pork belly squares are bound with scallion twine, braised purely in aged Shaoxing wine, soy, and rock sugar without a drop of water, then clay-crock steamed until spoon-tender.',
+          steps: [
+            {
+              step: '01 · Five-Layer Cut',
+              title: 'Evenly Marbled Belly Squares',
+              desc: 'Choose prime center-cut Jiangnan black-pig belly showing five distinct alternating ribbons of fat and lean; sear skin-side on hot iron to tighten pores, then cut into 6cm squares and tie with scallion.'
+            },
+            {
+              step: '02 · Bamboo Scallion Bed',
+              title: 'Aromatic No-Scorch Cushion',
+              desc: 'Line a heavy clay casserole with a woven bamboo lattice and a thick carpet of crushed ginger slabs and whole spring onions so the meat never touches direct bottom heat.'
+            },
+            {
+              step: '03 · Pure Hua Diao Wine Braise',
+              title: 'Zero Water, Slow Caramelization',
+              desc: 'Submerge pork skin-side down in 8-year Shaoxing Hua Diao rice wine, double-fermented dark soy, and yellow rock sugar — simmering gently for 90 minutes to render grease while infusing floral depth.'
+            },
+            {
+              step: '04 · Sealed Clay-Crock Steam',
+              title: 'Velvet Spoon-Cut Finish',
+              desc: 'Transfer each square skin-side up into individual celadon crocks, spoon concentrated jus over top, and steam sealed for 45 minutes until collagen turns buttery and weightless.'
+            }
+          ],
+          img: 'assets/dishes/dongpo-pork.jpg',
+          pinThumb: 'assets/pins/dongpo-pork-pin.jpg'
+        }
+      ];
+
+      // ============================================================
+      // SECTION 02: STREAMLINED CURATED MENU (5 SAVORY + 3 SWEETS & DRINKS)
+      //             Short, crisp raw-ingredient & technique notes!
       // ============================================================
       const DISHES = [
         {
@@ -6080,171 +7764,296 @@
           num: '01',
           name: 'Peking Duck',
           origin: 'Beijing · China',
-          region: 'china',
-          tags: ['Crispy', 'Savory', 'Sweet Bean'],
-          flavor: 'Glass-crisp amber skin paired with tender roasted meat, fresh scallions, and rich sweet fermented bean sauce.',
-          method: 'Air-dried, glazed with maltose syrup, and slow-roasted in a fruitwood oven before being hand-carved tableside.',
+          region: 'savory',
+          tags: ['Roast Craft', 'Crisp Skin'],
+          flavor: 'Free-range White Beijing duck, maltose glaze, Shandong scallions, and fermented sweet wheat-bean paste.',
+          method: 'Air-pumped beneath the skin, air-dried for 24 hours, and hung over fragrant jujube fruitwood embers until amber-crisp.',
           img: 'assets/dishes/peking-duck.jpg',
           pinThumb: 'assets/pins/peking-duck-pin.jpg'
         },
         {
-          id: 'mapo-tofu',
-          price: 16.50,
-          num: '02',
-          name: 'Mapo Tofu',
-          origin: 'Sichuan · China',
-          region: 'china',
-          tags: ['Spicy', 'Numbing Mala', 'Umami'],
-          flavor: 'Fiery, aromatic, and tingly — balancing bold chili heat with floral Sichuan peppercorn numbness.',
-          method: 'Silky tofu is gently braised in fermented broad-bean paste (doubanjiang), chili oil, and crisp minced pork.',
-          img: 'assets/dishes/mapo-tofu.jpg',
-          pinThumb: 'assets/pins/mapo-tofu-pin.jpg'
-        },
-        {
-          id: 'squirrel-fish',
-          price: 36.00,
-          num: '03',
-          name: 'Squirrel Mandarin Fish',
-          origin: 'Suzhou · China',
-          region: 'china',
-          tags: ['Sweet & Tangy', 'Crispy', 'Nutty'],
-          flavor: 'Bright sweet-and-sour Jiangnan glaze over airy, crunchy golden fish, finished with toasted pine nuts.',
-          method: 'Boneless mandarin fish is diamond-scored to bloom like a squirrel tail, flash-fried twice, and doused in hot glaze.',
-          img: 'assets/dishes/squirrel-fish.jpg',
-          pinThumb: 'assets/pins/squirrel-fish-pin.jpg'
-        },
-        {
-          id: 'sour-soup-fish',
-          price: 32.00,
-          num: '04',
-          name: 'Guizhou Sour Soup Fish',
-          origin: 'Guizhou · China',
-          region: 'china',
-          tags: ['Fermented Sour', 'Zesty', 'Herbal'],
-          flavor: 'Vibrant, tangy, and gently spicy — driven by naturally fermented wild tomatoes and mountain litsea oil.',
-          method: 'Fresh river fish is poached directly in a bubbling clay pot of aged red sour broth with bean sprouts and herbs.',
-          img: 'assets/dishes/sour-soup-fish.jpg',
-          pinThumb: 'assets/pins/sour-soup-fish-pin.jpg'
-        },
-        {
           id: 'stinky-tofu',
           price: 9.50,
-          num: '05',
+          num: '02',
           name: 'Changsha Stinky Tofu',
           origin: 'Changsha · China',
-          region: 'china',
-          tags: ['Fermented', 'Crispy-Soft', 'Chili Garlic'],
-          flavor: 'Bold pungent aroma giving way to crackling jet-black crust, custardy tender center, and fiery chili-garlic broth.',
-          method: 'Tofu is steeped in aged herbal brine until fermented, deep-fried crisp, poked open, and flooded with Hunan chili sauce.',
+          region: 'savory',
+          tags: ['Street Bite', 'Fermented'],
+          flavor: 'Soybean curds aged in winter-melon & bamboo-shoot brine, fresh chopped Hunan chilies, garlic oil, and cilantro.',
+          method: 'Flash-fried to puff a charcoal-black crust, pierced open in the center, and flooded with savory garlic-chili broth.',
           img: 'assets/dishes/stinky-tofu.jpg',
           pinThumb: 'assets/pins/stinky-tofu-pin.jpg'
         },
         {
-          id: 'fried-grasshoppers',
-          price: 10.50,
-          num: '06',
-          name: 'Crispy Fried Grasshoppers',
-          origin: 'Yunnan · China',
-          region: 'china',
-          tags: ['Crunchy', 'Cumin Spiced', 'Street Dare'],
-          flavor: 'Light, nutty, and shatteringly crisp like spiced popcorn — tossed with toasted cumin, sesame, and Sichuan chili.',
-          method: 'Cleaned wild grasshoppers are flash-fried until golden and airy, then dusted hot with aromatic street-market spices.',
-          img: 'assets/dishes/fried-grasshoppers.jpg',
-          pinThumb: 'assets/pins/fried-grasshoppers-pin.jpg'
-        },
-        {
           id: 'neapolitan-pizza',
           price: 19.00,
-          num: '07',
+          num: '03',
           name: 'Neapolitan Pizza',
           origin: 'Naples · Italy',
-          region: 'global',
-          tags: ['Charred', 'Fresh Tomato', 'Creamy'],
-          flavor: 'Sweet crushed San Marzano tomatoes, milky mozzarella, fragrant basil, and smoky leopard-spotted crust.',
-          method: 'Long-fermented dough is hand-stretched thin and baked for 90 seconds in a blistering 485°C wood-fired stone oven.',
+          region: 'savory',
+          tags: ['Wood-Fired', 'Artisanal'],
+          flavor: 'Type-00 wheat dough, crushed San Marzano DOP tomatoes, fior di latte mozzarella, and fresh sweet basil.',
+          method: 'Cold-fermented 48 hours, hand-stretched without a rolling pin, and blistered for 90 seconds in a 485°C stone oven.',
           img: 'assets/dishes/neapolitan-pizza.jpg',
           pinThumb: 'assets/pins/neapolitan-pizza-pin.jpg'
         },
         {
-          id: 'fish-and-chips',
-          price: 18.50,
-          num: '08',
-          name: 'Fish & Chips',
-          origin: 'London · UK',
-          region: 'global',
-          tags: ['Crunchy', 'Flaky', 'Malt Tang'],
-          flavor: 'Light, crackling batter giving way to juicy white cod, elevated by sea salt, lemon, and mushy peas.',
-          method: 'Fresh cod is dipped in icy beer batter and deep-fried alongside thick-cut, twice-cooked British potato chips.',
-          img: 'assets/dishes/fish-and-chips.jpg',
-          pinThumb: 'assets/pins/fish-and-chips-pin.jpg'
-        },
-        {
           id: 'edomae-sushi',
           price: 42.00,
-          num: '09',
+          num: '04',
           name: 'Edomae Sushi',
           origin: 'Tokyo · Japan',
-          region: 'global',
-          tags: ['Delicate', 'Clean Umami', 'Vinegared'],
-          flavor: 'Pure oceanic sweetness balanced by warm, subtly seasoned shari rice and a crisp touch of fresh wasabi.',
-          method: 'Seasonal fish is aged or cured for peak umami, then hand-pressed with precision over red-vinegar rice.',
+          region: 'savory',
+          tags: ['Omakase', 'Clean Umami'],
+          flavor: 'Wild-caught seasonal coastal fish, Koshihikari rice seasoned with aged red akazu vinegar, and freshly grated wasabi.',
+          method: 'Fish cuts are cured or aged for peak umami, then hand-pressed with airy tension over body-warm vinegared shari.',
           img: 'assets/dishes/edomae-sushi.jpg',
           pinThumb: 'assets/pins/edomae-sushi-pin.jpg'
         },
         {
-          id: 'classic-burger',
-          price: 11.50,
-          num: '10',
-          name: 'Classic Cheeseburger',
-          origin: 'Chicago · USA',
-          region: 'global',
-          tags: ['Savory', 'Melty', 'Iconic Fast Food'],
-          flavor: 'Juicy seared beef, sharp melted cheddar, tangy dill pickles, and golden salted fries — pure global comfort.',
-          method: 'Thin beef patties are griddle-seared fast for crisp edges, stacked on a toasted sesame bun with signature condiments.',
-          img: 'assets/dishes/classic-burger.jpg',
-          pinThumb: 'assets/pins/classic-burger-pin.jpg'
-        },
-        {
           id: 'tacos-al-pastor',
           price: 14.00,
-          num: '11',
+          num: '05',
           name: 'Tacos al Pastor',
           origin: 'Mexico City · Mexico',
-          region: 'global',
-          tags: ['Smoky', 'Citrusy', 'Sweet-Spiced'],
-          flavor: 'Earthy achiote-chili pork contrasted with caramelized pineapple, crisp white onion, cilantro, and fresh lime.',
-          method: 'Marinated pork is stacked on a vertical rotating spit (trompo), flame-kissed, and shaved directly onto corn tortillas.',
+          region: 'savory',
+          tags: ['Spit-Roasted', 'Street Classic'],
+          flavor: 'Pork shoulder marinated in guajillo chilies and achiote paste, ripe pineapple, nixtamal corn tortillas, and lime.',
+          method: 'Stacked on an upright gas-flame trompo spit and shaved crisp to order directly onto warm double tortillas.',
           img: 'assets/dishes/tacos-al-pastor.jpg',
           pinThumb: 'assets/pins/tacos-al-pastor-pin.jpg'
         },
         {
-          id: 'borscht',
-          price: 13.50,
-          num: '12',
-          name: 'Beetroot Borscht',
-          origin: 'Eastern Europe',
-          region: 'global',
-          tags: ['Earthy', 'Tangy', 'Hearty'],
-          flavor: 'Deep ruby sweetness from slow-simmered beets, lifted by cool sour cream, fragrant dill, and dark rye bread.',
-          method: 'Shredded beetroot, cabbage, and root vegetables are gently simmered in rich stock to develop a velvety sour-sweet broth.',
-          img: 'assets/dishes/borscht.jpg',
-          pinThumb: 'assets/pins/borscht-pin.jpg'
+          id: 'osmanthus-taro',
+          price: 8.50,
+          num: '06',
+          name: 'Nanjing Osmanthus Sweet Taro',
+          origin: 'Qinhuai, Nanjing · China',
+          region: 'sweet_drink',
+          tags: ['Jiangnan Dessert', 'Floral Warmth'],
+          flavor: 'Peeled baby taro pearls, Qinhuai lotus-root starch, unrefined brown rock sugar, and dried Jinling golden osmanthus.',
+          method: 'Slow-simmered in copper pots until ruby-translucent and silky, then showered with fragrant autumn osmanthus blossoms.',
+          img: 'assets/dishes/osmanthus-taro.jpg',
+          pinThumb: 'assets/pins/osmanthus-taro-pin.jpg'
         },
         {
-          id: 'butter-chicken',
-          price: 21.00,
-          num: '13',
-          name: 'Butter Chicken Curry',
-          origin: 'New Delhi · India',
-          region: 'global',
-          tags: ['Spiced', 'Velvety', 'Aromatic'],
-          flavor: 'Warm garam masala, smoky charred chicken, and luscious spiced tomato-butter sauce built for scooping with naan.',
-          method: 'Yogurt-marinated chicken is blistered in a clay tandoor, then folded into a slow-simmered fenugreek tomato gravy.',
-          img: 'assets/dishes/butter-chicken.jpg',
-          pinThumb: 'assets/pins/butter-chicken-pin.jpg'
+          id: 'tiramisu',
+          price: 12.00,
+          num: '07',
+          name: 'Artisanal Venetian Tiramisu',
+          origin: 'Veneto · Italy',
+          region: 'sweet_drink',
+          tags: ['Western Dessert', 'Espresso & Cocoa'],
+          flavor: 'Savoiardi ladyfingers, freshly pulled dark-roast espresso, whipped mascarpone, pasture egg yolks, and Dutch cocoa.',
+          method: 'Biscuits are flash-dipped in warm espresso, layered with airy sabayon mascarpone, rested 12 hours, and cocoa-dusted.',
+          img: 'assets/dishes/tiramisu.jpg',
+          pinThumb: 'assets/pins/tiramisu-pin.jpg'
+        },
+        {
+          id: 'elderflower-spritz',
+          price: 14.50,
+          num: '08',
+          name: 'French Elderflower Champagne Spritz',
+          origin: 'Reims · France',
+          region: 'sweet_drink',
+          tags: ['Western Craft Drink', 'Crisp Aperitif'],
+          flavor: 'Wild hand-picked elderflower liqueur, dry Brut Champagne, chilled soda, dehydrated blood orange, and rosemary.',
+          method: 'Built gently over crystal ice and topped tableside in a chilled coupe to lift delicate floral aromatics and cut rich meats.',
+          img: 'assets/dishes/elderflower-spritz.jpg',
+          pinThumb: 'assets/pins/elderflower-spritz-pin.jpg'
         }
       ];
 
+      const DISH_COORDS = {
+        'squirrel-fish':      { coords: [120.5853, 31.2989], label: '31.30°N, 120.59°E', zoom: 4.3 },
+        'xiaolongbao':        { coords: [118.7969, 32.0603], label: '32.06°N, 118.80°E', zoom: 4.5 },
+        'dongpo-pork':        { coords: [120.1551, 30.2741], label: '30.27°N, 120.16°E', zoom: 4.4 },
+        'peking-duck':        { coords: [116.3972, 39.9075], label: '39.91°N, 116.40°E', zoom: 3.9 },
+        'stinky-tofu':        { coords: [112.9388, 28.2282], label: '28.23°N, 112.94°E', zoom: 4.2 },
+        'neapolitan-pizza':   { coords: [14.2681,  40.8522], label: '40.85°N, 14.27°E',  zoom: 4.2 },
+        'edomae-sushi':       { coords: [139.6917, 35.6895], label: '35.69°N, 139.69°E', zoom: 3.9 },
+        'tacos-al-pastor':    { coords: [-99.1310, 19.4424], label: '19.44°N, 99.13°W',  zoom: 3.6 },
+        'osmanthus-taro':     { coords: [118.2500, 31.8500], label: '32.04°N, 118.78°E', zoom: 4.4 },
+        'tiramisu':           { coords: [12.3327,  45.4371], label: '45.44°N, 12.33°E',  zoom: 4.3 },
+        'elderflower-spritz': { coords: [4.0317,   49.2583], label: '49.26°N, 4.03°E',   zoom: 4.2 }
+      };
+
+      // Unified 11-item lineup (3 Nanjing Exclusives + 8 Curated Menu & Pairings)
+      var ATLAS_DISHES = HOUSE_EXCLUSIVES.concat(DISHES).map(function (d) {
+        const meta = DISH_COORDS[d.id] || { coords: [118.7969, 32.0603], label: '', zoom: 3.8 };
+        return Object.assign({}, d, {
+          coords: meta.coords,
+          coordLabel: meta.label,
+          zoom: meta.zoom
+        });
+      });
+
+      // ============================================================
+      // ORDERING, GUEST CHECK RECEIPT & "FRANK" SIGNATURE
+      // ============================================================
+      const briefOrderRow = document.getElementById('briefOrderRow');
+      const openReceiptBtn = document.getElementById('openReceiptBtn');
+      const openReceiptNavBtn = document.getElementById('openReceiptNavBtn');
+      const navCheckCount = document.getElementById('navCheckCount');
+      const receiptBadge = document.getElementById('receiptBadge');
+      const receiptBackdrop = document.getElementById('receiptBackdrop');
+      const receiptPaper = document.getElementById('receiptPaper');
+      const closeReceiptBtn = document.getElementById('closeReceiptBtn');
+      const receiptItems = document.getElementById('receiptItems');
+      const recSubtotal = document.getElementById('recSubtotal');
+      const recTax = document.getElementById('recTax');
+      const recTotal = document.getElementById('recTotal');
+      const clearCheckBtn = document.getElementById('clearCheckBtn');
+      const payCheckBtn = document.getElementById('payCheckBtn');
+
+      const orderCart = {};
+      let checkPaid = false;
+
+      function getCartSummary() {
+        let count = 0;
+        let subtotal = 0;
+        ATLAS_DISHES.forEach(function (d) {
+          const q = orderCart[d.id] || 0;
+          if (q > 0) {
+            count += q;
+            subtotal += q * d.price;
+          }
+        });
+        const tax = subtotal * 0.08;
+        return { count: count, subtotal: subtotal, tax: tax, total: subtotal + tax };
+      }
+
+      function updateReceiptBadge(bump) {
+        const s = getCartSummary();
+        receiptBadge.textContent = s.count + ' · $' + s.subtotal.toFixed(0);
+        if (navCheckCount) navCheckCount.textContent = String(s.count);
+        if (bump) {
+          openReceiptBtn.classList.remove('bump');
+          void openReceiptBtn.offsetWidth;
+          openReceiptBtn.classList.add('bump');
+          setTimeout(function () { openReceiptBtn.classList.remove('bump'); }, 220);
+        }
+      }
+
+      // ============================================================
+      // NANJING HOUSE EXCLUSIVES TRIPTYCH & 4-STEP CRAFT ENGINE
+      // ============================================================
+      const exclusivesGrid = document.getElementById('exclusivesGrid');
+      const exDetailOrigin = document.getElementById('exDetailOrigin');
+      const exDetailTitle = document.getElementById('exDetailTitle');
+      const exDetailLead = document.getElementById('exDetailLead');
+      const exDetailPrice = document.getElementById('exDetailPrice');
+      const exOrderMount = document.getElementById('exOrderMount');
+      const exCraftSteps = document.getElementById('exCraftSteps');
+      let activeExclusiveIdx = 0;
+
+      function buildOrderWidgetInto(container, dish) {
+        if (!container || !dish) return;
+        const qty = orderCart[dish.id] || 0;
+        const summary = getCartSummary();
+        container.innerHTML = '';
+
+        if (qty === 0) {
+          const addBtn = document.createElement('button');
+          addBtn.type = 'button';
+          addBtn.className = 'order-add-btn';
+          addBtn.textContent = '+ Order · $' + dish.price.toFixed(2);
+          addBtn.addEventListener('click', function () { mutateOrder(dish.id, 1); });
+          container.appendChild(addBtn);
+        } else {
+          const stepper = document.createElement('div');
+          stepper.className = 'order-stepper';
+          const minus = document.createElement('button');
+          minus.type = 'button';
+          minus.textContent = '−';
+          minus.setAttribute('aria-label', 'Decrease quantity');
+          minus.addEventListener('click', function () { mutateOrder(dish.id, -1); });
+
+          const qtySpan = document.createElement('span');
+          qtySpan.textContent = '×' + qty + ' ($' + (qty * dish.price).toFixed(2) + ')';
+
+          const plus = document.createElement('button');
+          plus.type = 'button';
+          plus.textContent = '+';
+          plus.setAttribute('aria-label', 'Increase quantity');
+          plus.addEventListener('click', function () { mutateOrder(dish.id, 1); });
+
+          stepper.appendChild(minus);
+          stepper.appendChild(qtySpan);
+          stepper.appendChild(plus);
+          container.appendChild(stepper);
+        }
+
+        if (summary.count > 0) {
+          const viewBtn = document.createElement('button');
+          viewBtn.type = 'button';
+          viewBtn.className = 'open-check-link';
+          viewBtn.textContent = 'View Check (' + summary.count + ') →';
+          viewBtn.addEventListener('click', openReceiptModal);
+          container.appendChild(viewBtn);
+        }
+      }
+
+      function renderExclusivesSection() {
+        exclusivesGrid.innerHTML = '';
+        HOUSE_EXCLUSIVES.forEach(function (dish, idx) {
+          const isAct = idx === activeExclusiveIdx;
+          const card = document.createElement('div');
+          card.className = 'exclusive-card' + (isAct ? ' active' : '');
+          card.setAttribute('role', 'tab');
+          card.setAttribute('aria-selected', String(isAct));
+          const inCartQty = orderCart[dish.id] || 0;
+          card.innerHTML =
+            '<div class="ex-card-photo" title="Double-click image to open full-page view & CheF rank voting">' +
+              '<img src="' + dish.img + '" alt="' + dish.name + '" />' +
+              '<span class="ex-card-seal">LIMITED · ' + (idx + 1) + '</span>' +
+              '<span class="ex-card-price">$' + dish.price.toFixed(2) + (inCartQty > 0 ? ' · ×' + inCartQty : '') + '</span>' +
+              '<span class="ex-dblclick-pill">Double-Click to Expand ⤢</span>' +
+            '</div>' +
+            '<div class="ex-card-body">' +
+              '<div class="ex-card-origin">' + dish.origin + '</div>' +
+              '<h3 class="ex-card-title">' + dish.name + '</h3>' +
+              '<div class="ex-card-cta">' + (isAct ? 'Viewing 4-Stage Craft ↓ · Double-Click Photo to Rate' : 'Click for Craft · Double-Click Photo to Expand ⤢') + '</div>' +
+            '</div>';
+          card.addEventListener('click', function () {
+            if (activeExclusiveIdx !== idx) {
+              activeExclusiveIdx = idx;
+              playTone([523.25, 659.25], 0.16, 'sine');
+              renderExclusivesSection();
+            }
+          });
+          card.addEventListener('dblclick', function (e) {
+            e.preventDefault();
+            activeExclusiveIdx = idx;
+            renderExclusivesSection();
+            if (typeof openExclusiveZoomModal === 'function') {
+              openExclusiveZoomModal(idx);
+            }
+          });
+          exclusivesGrid.appendChild(card);
+        });
+
+        const cur = HOUSE_EXCLUSIVES[activeExclusiveIdx];
+        exDetailOrigin.textContent = cur.origin.toUpperCase();
+        exDetailTitle.textContent = cur.name;
+        exDetailLead.textContent = cur.flavor;
+        exDetailPrice.textContent = '$' + cur.price.toFixed(2);
+        buildOrderWidgetInto(exOrderMount, cur);
+
+        exCraftSteps.innerHTML = cur.steps.map(function (st) {
+          return (
+            '<div class="craft-step-card">' +
+              '<div class="craft-step-num">' + st.step + '</div>' +
+              '<h4 class="craft-step-title">' + st.title + '</h4>' +
+              '<p class="craft-step-desc">' + st.desc + '</p>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      // ============================================================
+      // CURATED 3D COVERFLOW CAROUSEL ENGINE
+      // ============================================================
       const coverflowTrack = document.getElementById('coverflowTrack');
       const coverflowViewport = document.getElementById('coverflowViewport');
       const cfDots = document.getElementById('cfDots');
@@ -6267,6 +8076,34 @@
         return DISHES.filter(function (d) { return d.region === filterKey; });
       }
 
+      function renderOrderControl(dish) {
+        buildOrderWidgetInto(briefOrderRow, dish);
+      }
+
+      function mutateOrder(dishId, delta) {
+        if (checkPaid) {
+          checkPaid = false;
+          receiptPaper.classList.remove('paid');
+        }
+        const nextQty = Math.max(0, (orderCart[dishId] || 0) + delta);
+        if (nextQty === 0) {
+          delete orderCart[dishId];
+        } else {
+          orderCart[dishId] = nextQty;
+        }
+        playTone(delta > 0 ? [659.25, 880] : [440], 0.16, 'triangle');
+        updateReceiptBadge(delta > 0);
+        renderExclusivesSection();
+        renderOrderControl(filteredDishes[currentIdx]);
+        renderReceiptList();
+        if (typeof activeAtlasDish !== 'undefined' && activeAtlasDish) {
+          updateDispatchOrderBtn(activeAtlasDish);
+        }
+        if (typeof syncExclusiveZoomModal === 'function') {
+          syncExclusiveZoomModal();
+        }
+      }
+
       function buildCarouselDOM() {
         coverflowTrack.innerHTML = '';
         cfDots.innerHTML = '';
@@ -6276,10 +8113,8 @@
           card.className = 'cf-card';
           card.dataset.index = String(idx);
           card.innerHTML =
-            
             '<div class="cf-photo-wrap">' +
               '<img src="' + dish.img + '" alt="' + dish.name + '" loading="eager" />' +
-              
               '<span class="cf-price-tag">$' + dish.price.toFixed(2) + '</span>' +
             '</div>' +
             '<div class="cf-caption-row">' +
@@ -6313,7 +8148,6 @@
         const dots = cfDots.querySelectorAll('.cf-dot');
 
         cards.forEach(function (card, idx) {
-          // Shortest circular offset for seamless wrap-around 3D arc
           let offset = idx - currentIdx;
           if (offset > total / 2) offset -= total;
           if (offset < -total / 2) offset += total;
@@ -6331,7 +8165,6 @@
             return;
           }
 
-          // Parabolic 3D arc geometry
           const translateX = offset * 235;
           const translateZ = -absOff * 135;
           const translateY = absOff * absOff * 16;
@@ -6342,7 +8175,7 @@
           card.style.opacity = String(opacity);
           card.style.pointerEvents = 'auto';
           card.style.zIndex = String(30 - absOff * 5);
-          card.style.filter = isCenter ? 'none' : 'sepia(0.18) contrast(0.95)';
+          card.style.filter = isCenter ? 'none' : 'sepia(0.14) contrast(0.96)';
           card.style.transform =
             'translate(-50%, -50%) translateX(' + translateX + 'px) translateY(' + translateY + 'px) translateZ(' + translateZ + 'px) rotateY(' + rotateY + 'deg) scale(' + scale.toFixed(3) + ')';
         });
@@ -6352,14 +8185,12 @@
         });
 
         const dish = filteredDishes[currentIdx];
-        const pad = function (n) { return n < 10 ? '0' + n : String(n); };
-
         if (animateBrief) {
           dishBriefCard.classList.add('switching');
           setTimeout(function () {
             renderDishBrief(dish);
             dishBriefCard.classList.remove('switching');
-          }, 150);
+          }, 140);
         } else {
           renderDishBrief(dish);
         }
@@ -6401,121 +8232,13 @@
         });
       });
 
-      // ============================================================
-      // STAGE 2.5: ORDERING, GUEST CHECK RECEIPT & "FRANK" SIGNATURE
-      // ============================================================
-      const briefOrderRow = document.getElementById('briefOrderRow');
-      const openReceiptBtn = document.getElementById('openReceiptBtn');
-      const receiptBadge = document.getElementById('receiptBadge');
-      const receiptBackdrop = document.getElementById('receiptBackdrop');
-      const receiptPaper = document.getElementById('receiptPaper');
-      const closeReceiptBtn = document.getElementById('closeReceiptBtn');
-      const receiptItems = document.getElementById('receiptItems');
-      const recSubtotal = document.getElementById('recSubtotal');
-      const recTax = document.getElementById('recTax');
-      const recTotal = document.getElementById('recTotal');
-      const clearCheckBtn = document.getElementById('clearCheckBtn');
-      const payCheckBtn = document.getElementById('payCheckBtn');
-
-      const orderCart = {};
-      let checkPaid = false;
-
-      function getCartSummary() {
-        let count = 0;
-        let subtotal = 0;
-        (ATLAS_DISHES || DISHES).forEach(function (d) {
-          const q = orderCart[d.id] || 0;
-          if (q > 0) {
-            count += q;
-            subtotal += q * d.price;
-          }
-        });
-        const tax = subtotal * 0.08;
-        return { count: count, subtotal: subtotal, tax: tax, total: subtotal + tax };
-      }
-
-      function updateReceiptBadge(bump) {
-        const s = getCartSummary();
-        receiptBadge.textContent = s.count + ' · $' + s.subtotal.toFixed(0);
-        if (bump) {
-          openReceiptBtn.classList.remove('bump');
-          void openReceiptBtn.offsetWidth;
-          openReceiptBtn.classList.add('bump');
-          setTimeout(function () { openReceiptBtn.classList.remove('bump'); }, 220);
-        }
-      }
-
-      function mutateOrder(dishId, delta) {
-        if (checkPaid) {
-          checkPaid = false;
-          receiptPaper.classList.remove('paid');
-        }
-        const nextQty = Math.max(0, (orderCart[dishId] || 0) + delta);
-        if (nextQty === 0) {
-          delete orderCart[dishId];
-        } else {
-          orderCart[dishId] = nextQty;
-        }
-        playTone(delta > 0 ? [659.25, 880] : [440], 0.16, 'triangle');
-        updateReceiptBadge(delta > 0);
-        renderOrderControl(filteredDishes[currentIdx]);
-        renderReceiptList();
-      }
-
-      function renderOrderControl(dish) {
-        if (!dish || !briefOrderRow) return;
-        const qty = orderCart[dish.id] || 0;
-        const summary = getCartSummary();
-        briefOrderRow.innerHTML = '';
-
-        if (qty === 0) {
-          const addBtn = document.createElement('button');
-          addBtn.type = 'button';
-          addBtn.className = 'order-add-btn';
-          addBtn.textContent = '+ Order · $' + dish.price.toFixed(2);
-          addBtn.addEventListener('click', function () { mutateOrder(dish.id, 1); });
-          briefOrderRow.appendChild(addBtn);
-        } else {
-          const stepper = document.createElement('div');
-          stepper.className = 'order-stepper';
-          const minus = document.createElement('button');
-          minus.type = 'button';
-          minus.textContent = '−';
-          minus.setAttribute('aria-label', 'Decrease quantity');
-          minus.addEventListener('click', function () { mutateOrder(dish.id, -1); });
-
-          const qtySpan = document.createElement('span');
-          qtySpan.textContent = '×' + qty + ' ($' + (qty * dish.price).toFixed(2) + ')';
-
-          const plus = document.createElement('button');
-          plus.type = 'button';
-          plus.textContent = '+';
-          plus.setAttribute('aria-label', 'Increase quantity');
-          plus.addEventListener('click', function () { mutateOrder(dish.id, 1); });
-
-          stepper.appendChild(minus);
-          stepper.appendChild(qtySpan);
-          stepper.appendChild(plus);
-          briefOrderRow.appendChild(stepper);
-        }
-
-        if (summary.count > 0) {
-          const viewBtn = document.createElement('button');
-          viewBtn.type = 'button';
-          viewBtn.className = 'open-check-link';
-          viewBtn.textContent = 'View Check (' + summary.count + ') →';
-          viewBtn.addEventListener('click', openReceiptModal);
-          briefOrderRow.appendChild(viewBtn);
-        }
-      }
-
       function renderReceiptList() {
         const s = getCartSummary();
         receiptItems.innerHTML = '';
         if (s.count === 0) {
-          receiptItems.innerHTML = '<li class="receipt-empty">No dishes ordered yet. Pick any dish from the carousel to add it to your table check.</li>';
+          receiptItems.innerHTML = '<li class="receipt-empty">No dishes ordered yet. Select from Nanjing Exclusives or Curated Menu to add to your check.</li>';
         } else {
-          (ATLAS_DISHES || DISHES).forEach(function (dish) {
+          ATLAS_DISHES.forEach(function (dish) {
             const q = orderCart[dish.id] || 0;
             if (q <= 0) return;
             const li = document.createElement('li');
@@ -6555,6 +8278,7 @@
       }
 
       openReceiptBtn.addEventListener('click', openReceiptModal);
+      if (openReceiptNavBtn) openReceiptNavBtn.addEventListener('click', openReceiptModal);
       closeReceiptBtn.addEventListener('click', closeReceiptModal);
       receiptBackdrop.addEventListener('click', function (e) {
         if (e.target === receiptBackdrop) closeReceiptModal();
@@ -6565,6 +8289,7 @@
         checkPaid = false;
         receiptPaper.classList.remove('paid');
         updateReceiptBadge(false);
+        renderExclusivesSection();
         renderOrderControl(filteredDishes[currentIdx]);
         renderReceiptList();
       });
@@ -6575,10 +8300,8 @@
         receiptPaper.classList.add('paid');
         payCheckBtn.disabled = true;
         payCheckBtn.textContent = 'Signed by Frank ✓';
-        // Crisp vintage register chime
         playTone([784, 1046.5, 1318.5], 0.55, 'triangle');
 
-        // Pause briefly so audience enjoys the animated "Frank" signature, then scroll to next section
         setTimeout(function () {
           closeReceiptModal();
           const nextSec = document.getElementById('sec-atlas');
@@ -6588,9 +8311,6 @@
         }, 1650);
       });
 
-      updateReceiptBadge(false);
-
-      // Pointer drag / swipe support on 3D carousel
       let dragStartX = null;
       coverflowViewport.addEventListener('pointerdown', function (e) {
         dragStartX = e.clientX;
@@ -6607,7 +8327,6 @@
         dragStartX = null;
       });
 
-      // Keyboard left/right navigation when inside the bistro
       document.addEventListener('keydown', function (e) {
         if (!isEntered) return;
         if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
@@ -6615,157 +8334,31 @@
         if (e.key === 'ArrowRight') goToDish(currentIdx + 1, true);
       });
 
+      updateReceiptBadge(false);
+      renderExclusivesSection();
       buildCarouselDOM();
 
       // ============================================================
-      // STAGE 3.5: SKETCH WORLD ATLAS, FOOD STICKER PINS,
-      //            FLIGHT-ONLY BIPLANE & CUMULATIVE ROUTE LOG
+      // SECTION 03: 60FPS WORLD ATLAS (NANJING HQ · CLEAN 11 PINS)
       // ============================================================
-      const DISH_COORDS = {
-        'peking-duck':        { coords: [116.3972, 39.9075], label: '39.91°N, 116.40°E', zoom: 3.8 },
-        'mapo-tofu':          { coords: [104.0700, 30.6700], label: '30.67°N, 104.07°E', zoom: 4.1 },
-        'squirrel-fish':      { coords: [120.5853, 31.2989], label: '31.30°N, 120.59°E', zoom: 4.2 },
-        'sour-soup-fish':     { coords: [106.7071, 26.5980], label: '26.60°N, 106.71°E', zoom: 4.2 },
-        'stinky-tofu':        { coords: [112.9388, 28.2282], label: '28.23°N, 112.94°E', zoom: 4.3 },
-        'fried-grasshoppers': { coords: [102.7183, 25.0389], label: '25.04°N, 102.72°E', zoom: 4.2 },
-        'neapolitan-pizza':   { coords: [14.2681,  40.8522], label: '40.85°N, 14.27°E',  zoom: 4.3 },
-        'fish-and-chips':     { coords: [-0.1276,  51.5074], label: '51.51°N, 0.13°W',   zoom: 4.0 },
-        'edomae-sushi':       { coords: [139.6917, 35.6895], label: '35.69°N, 139.69°E', zoom: 3.9 },
-        'classic-burger':     { coords: [-87.6650, 41.8680], label: '41.87°N, 87.67°W',  zoom: 3.4 },
-        'tacos-al-pastor':    { coords: [-99.1310, 19.4424], label: '19.44°N, 99.13°W',  zoom: 3.6 },
-        'borscht':            { coords: [30.5234,  50.4501], label: '50.45°N, 30.52°E',  zoom: 4.0 },
-        'butter-chicken':     { coords: [77.2000,  28.6000], label: '28.60°N, 77.20°E',  zoom: 3.7 }
-      };
-
-      const EASTER_EGG_DISHES = [
-        {
-          id: 'egg-plov',
-          price: 28.00,
-          num: '★1',
-          isEgg: true,
-          name: 'Azerbaijani Shah Plov',
-          origin: 'Baku · Azerbaijan',
-          region: 'egg',
-          coords: [49.8622, 40.3953],
-          coordLabel: '40.40°N, 49.86°E',
-          zoom: 4.4,
-          tags: ['Secret Egg', 'Saffron Rice', 'Royal Feast'],
-          flavor: 'Fragrant saffron basmati layered with tender braised lamb, sweet dried apricots, chestnuts, and crisp golden lavash crust.',
-          method: 'Steamed inside a buttered flatbread shell (kazmag) and dramatically sliced open at the table — the crown jewel of Azerbaijani hospitality.',
-          img: 'assets/dishes/egg-plov.jpg',
-          pinThumb: 'assets/pins/egg-plov-pin.jpg',
-          goldThumb: 'assets/pins/egg-plov-gold.jpg'
-        },
-        {
-          id: 'egg-turkish',
-          price: 12.50,
-          num: '★2',
-          isEgg: true,
-          name: 'Turkish Coffee & Baklava',
-          origin: 'Istanbul · Turkey',
-          region: 'egg',
-          coords: [28.9497, 41.0138],
-          coordLabel: '41.01°N, 28.95°E',
-          zoom: 4.4,
-          tags: ['Secret Egg', 'Bitter & Sweet', 'UNESCO Ritual'],
-          flavor: 'Intense, velvety dark-roast coffee with dense foam balanced by honey-glazed, pistachio-packed flaky phyllo pastry.',
-          method: 'Extra-fine coffee is slowly simmered unfiltered in a copper cezve; famously celebrated as a gesture of forty years of friendship.',
-          img: 'assets/dishes/egg-turkish.jpg',
-          pinThumb: 'assets/pins/egg-turkish-pin.jpg',
-          goldThumb: 'assets/pins/egg-turkish-gold.jpg'
-        },
-        {
-          id: 'egg-schweinshaxe',
-          price: 29.00,
-          num: '★3',
-          isEgg: true,
-          name: 'Bavarian Schweinshaxe',
-          origin: 'Munich · Germany',
-          region: 'egg',
-          coords: [11.5736, 48.1434],
-          coordLabel: '48.14°N, 11.57°E',
-          zoom: 4.5,
-          tags: ['Secret Egg', 'Hearty Roast', 'German vs. Italian'],
-          flavor: 'Shatteringly crisp roasted pork crackling over juicy slow-braised meat, cut with tangy sauerkraut and coarse Bavarian mustard.',
-          method: 'Contrasting Italy’s olive-oil and tomato lightness, classic German tavern cooking celebrates rich slow roasts, dark beer glazes, and fermented cabbage.',
-          img: 'assets/dishes/egg-schweinshaxe.jpg',
-          pinThumb: 'assets/pins/egg-schweinshaxe-pin.jpg',
-          goldThumb: 'assets/pins/egg-schweinshaxe-gold.jpg'
-        }
-      ];
-
-      var ATLAS_DISHES = DISHES.map(function (d) {
-        const meta = DISH_COORDS[d.id] || { coords: [0, 20], label: '', zoom: 3.5 };
-        return Object.assign({}, d, {
-          isEgg: false,
-          coords: meta.coords,
-          coordLabel: meta.label,
-          zoom: meta.zoom
-        });
-      }).concat(EASTER_EGG_DISHES);
-
-      // Ultra-smooth 60fps realistic photographic food medallions (zero runtime SVG/CSS filters, featherweight 112px thumbs)
-      function renderDishStickerPin(containerSel, dish, discovered) {
+      function renderDishStickerPin(containerSel, dish) {
         containerSel.selectAll('*').remove();
         const g = containerSel.append('g').attr('class', 'sticker-paper');
 
-        // Crisp vector shadow circle (GPU-cheap replacement for expensive drop-shadow filter)
         g.append('circle')
           .attr('cx', 1.5)
           .attr('cy', 2.8)
           .attr('r', 21.8)
           .attr('fill', 'rgba(25, 23, 21, 0.24)');
 
-        if (dish.isEgg && !discovered) {
-          const goldSrc = dish.goldThumb || dish.img;
-          g.append('circle')
-            .attr('r', 21.5)
-            .attr('fill', '#f7ebd0')
-            .attr('stroke', '#c89226')
-            .attr('stroke-width', 2);
-
-          g.append('image')
-            .attr('href', goldSrc)
-            .attr('xlink:href', goldSrc)
-            .attr('x', -19)
-            .attr('y', -19)
-            .attr('width', 38)
-            .attr('height', 38)
-            .attr('preserveAspectRatio', 'xMidYMid slice')
-            .attr('clip-path', 'url(#pinPhotoClip)');
-
-          g.append('circle')
-            .attr('r', 18.5)
-            .attr('fill', 'none')
-            .attr('stroke', '#b8811c')
-            .attr('stroke-width', 1.2);
-
-          g.append('circle')
-            .attr('cx', 14)
-            .attr('cy', -14)
-            .attr('r', 5.2)
-            .attr('fill', '#d49a2a')
-            .attr('stroke', '#faf5eb')
-            .attr('stroke-width', 1.2);
-
-          g.append('text')
-            .attr('x', 14)
-            .attr('y', -11.5)
-            .attr('text-anchor', 'middle')
-            .attr('font-family', 'Space Mono, monospace')
-            .attr('font-size', '7.5')
-            .attr('font-weight', '700')
-            .attr('fill', '#191715')
-            .text('✦');
-          return;
-        }
-
         const thumbSrc = dish.pinThumb || dish.img;
+        const isEx = Boolean(dish.isExclusive);
+
         g.append('circle')
           .attr('r', 21.8)
           .attr('fill', '#faf5eb')
-          .attr('stroke', dish.isEgg ? '#d49a2a' : '#191715')
-          .attr('stroke-width', dish.isEgg ? 2.1 : 1.5);
+          .attr('stroke', isEx ? '#c43627' : '#191715')
+          .attr('stroke-width', isEx ? 2.2 : 1.5);
 
         g.append('image')
           .attr('href', thumbSrc)
@@ -6780,25 +8373,29 @@
         g.append('circle')
           .attr('r', 18.5)
           .attr('fill', 'none')
-          .attr('stroke', 'rgba(25, 23, 21, 0.32)')
+          .attr('stroke', isEx ? 'rgba(196, 54, 39, 0.5)' : 'rgba(25, 23, 21, 0.32)')
           .attr('stroke-width', 0.9);
 
-        if (dish.isEgg) {
-          g.append('circle')
-            .attr('cx', 14.5)
-            .attr('cy', -14.5)
-            .attr('r', 5.8)
-            .attr('fill', '#d49a2a')
+        if (isEx) {
+          // Vermilion Nanjing House Exclusive square seal badge on corner
+          g.append('rect')
+            .attr('x', 8)
+            .attr('y', -21)
+            .attr('width', 13)
+            .attr('height', 13)
+            .attr('rx', 1.5)
+            .attr('fill', '#c43627')
             .attr('stroke', '#faf5eb')
             .attr('stroke-width', 1.2);
           g.append('text')
             .attr('x', 14.5)
             .attr('y', -11.9)
             .attr('text-anchor', 'middle')
-            .attr('font-size', '8')
+            .attr('font-family', 'Space Mono, monospace')
+            .attr('font-size', '7')
             .attr('font-weight', '700')
-            .attr('fill', '#191715')
-            .text('★');
+            .attr('fill', '#fffaf0')
+            .text('EX');
         } else {
           g.append('circle')
             .attr('cx', 0)
@@ -6810,7 +8407,6 @@
         }
       }
 
-      // Lightweight Web Audio propeller hum & landing stamp thud
       let propTimer = null;
       function startPropellerSound() {
         stopPropellerSound();
@@ -6825,16 +8421,15 @@
           propTimer = null;
         }
       }
-      function playLandingStampSound(isEgg) {
-        if (isEgg) {
-          playTone([587.33, 880, 1174.66], 0.32, 'triangle');
+      function playLandingStampSound(isEx) {
+        if (isEx) {
+          playTone([587.33, 880, 1046.5], 0.28, 'triangle');
         } else {
           playTone([150, 110], 0.14, 'sine');
           setTimeout(function () { playTone([523.25, 659.25], 0.18, 'triangle'); }, 80);
         }
       }
 
-      // Great-circle distance in km (Haversine)
       function haversineKm(c1, c2) {
         const toRad = function (deg) { return deg * Math.PI / 180; };
         const R = 6371;
@@ -6849,7 +8444,6 @@
       const atlasLoadingMsg = document.getElementById('atlasLoadingMsg');
       const atlasFlightBadge = document.getElementById('atlasFlightBadge');
       const atlasRouteBadge = document.getElementById('atlasRouteBadge');
-      const atlasEggBadge = document.getElementById('atlasEggBadge');
       const atlasDispatch = document.getElementById('atlasDispatch');
       const dispatchTopbar = document.getElementById('dispatchTopbar');
       const dispatchStamp = document.getElementById('dispatchStamp');
@@ -6857,19 +8451,19 @@
       const dispatchImg = document.getElementById('dispatchImg');
       const dispatchPrice = document.getElementById('dispatchPrice');
       const dispatchOrigin = document.getElementById('dispatchOrigin');
-      const dispatchCoords = document.getElementById('dispatchCoords');
       const dispatchTitle = document.getElementById('dispatchTitle');
-      const dispatchTags = document.getElementById('dispatchTags');
+      const dispatchLabelA = document.getElementById('dispatchLabelA');
+      const dispatchLabelB = document.getElementById('dispatchLabelB');
       const dispatchFlavor = document.getElementById('dispatchFlavor');
       const dispatchMethod = document.getElementById('dispatchMethod');
       const dispatchOrderBtn = document.getElementById('dispatchOrderBtn');
       const dispatchNextBtn = document.getElementById('dispatchNextBtn');
 
-      const discoveredEggs = new Set();
       let activeAtlasDish = null;
       let chefPos = null;
-      let chefCoord = [2.3522, 48.8566]; // Starts at Paris (Frank Bistro HQ)
-      let chefCityName = 'Paris HQ';
+      // CheF rank starts at Nanjing Flagship HQ!
+      let chefCoord = [118.7969, 32.0603];
+      let chefCityName = 'Nanjing HQ';
       let totalRouteKm = 0;
       let routeLegCount = 0;
       let chefFlightRaf = null;
@@ -6883,22 +8477,9 @@
       let atlasViewport = null;
 
       const atlasSvgDom = document.getElementById('atlasSvg');
-      const atlasViewportDom = document.getElementById('atlasViewport');
-      const atlasStageDom = document.getElementById('atlasStage');
       const chefScaleWrapDom = document.getElementById('chefScaleWrap');
-      const chefGrpDom = document.getElementById('chefBiplaneGroup');
-      const biplaneBodyDom = document.getElementById('biplaneBody');
-      let lastAppliedZoomK = -1;
-      let cachedAtlasStageRect = null;
-
-      function refreshAtlasStageRect() {
-        if (atlasStageDom) cachedAtlasStageRect = atlasStageDom.getBoundingClientRect();
-      }
-
       function updateChefScale(k) {
         currentZoomK = k || 1;
-        if (Math.abs(currentZoomK - lastAppliedZoomK) < 0.004) return;
-        lastAppliedZoomK = currentZoomK;
         const chefInv = 1 / Math.pow(currentZoomK, 0.58);
         const pinInv = 1 / Math.pow(currentZoomK, 0.52);
         if (chefScaleWrapDom) {
@@ -6910,21 +8491,22 @@
       }
 
       function setChefPosition(x, y, headingDeg, inFlight) {
-        if (!chefGrpDom) return;
-        chefGrpDom.setAttribute('opacity', '1');
-        chefGrpDom.classList.toggle('in-flight', Boolean(inFlight));
-        // Offset CheF rank slightly beside the pin when standing so he doesn't cover the food sticker
+        const grp = document.getElementById('chefBiplaneGroup');
+        const body = document.getElementById('biplaneBody');
+        if (!grp) return;
+        grp.setAttribute('opacity', '1');
+        grp.classList.toggle('in-flight', Boolean(inFlight));
         const offsetX = inFlight ? 0 : 22 / Math.pow(currentZoomK, 0.55);
         const offsetY = inFlight ? 0 : -4 / Math.pow(currentZoomK, 0.55);
-        chefGrpDom.setAttribute('transform', 'translate(' + (x + offsetX).toFixed(2) + ',' + (y + offsetY).toFixed(2) + ')');
-        if (biplaneBodyDom && typeof headingDeg === 'number') {
+        grp.setAttribute('transform', 'translate(' + (x + offsetX).toFixed(2) + ',' + (y + offsetY).toFixed(2) + ')');
+        if (body && typeof headingDeg === 'number') {
           const flyingWest = Math.abs(headingDeg) > 90;
           if (flyingWest) {
             const bank = Math.max(-24, Math.min(24, (headingDeg > 0 ? 180 - headingDeg : -180 - headingDeg) * -0.55));
-            biplaneBodyDom.setAttribute('transform', 'scale(-1, 1) rotate(' + bank.toFixed(1) + ')');
+            body.setAttribute('transform', 'scale(-1, 1) rotate(' + bank.toFixed(1) + ')');
           } else {
             const bank = Math.max(-24, Math.min(24, headingDeg * 0.55));
-            biplaneBodyDom.setAttribute('transform', 'scale(1, 1) rotate(' + bank.toFixed(1) + ')');
+            body.setAttribute('transform', 'scale(1, 1) rotate(' + bank.toFixed(1) + ')');
           }
         }
       }
@@ -6955,7 +8537,6 @@
           return;
         }
 
-        // Keep previous legs in cumulative red-ink dashed style (4D)
         trailLayer.selectAll('.atlas-route-leg').classed('latest', false);
 
         const legKm = haversineKm(chefCoord, targetDish.coords);
@@ -6980,31 +8561,7 @@
           .attr('stroke-dasharray', '5.5 4.5')
           .attr('stroke-dashoffset', totalLen);
 
-        // Arc midpoint for numbered leg distance badge
-        const arcMidX = 0.25 * start[0] + 0.5 * midX + 0.25 * end[0];
-        const arcMidY = 0.25 * start[1] + 0.5 * midY + 0.25 * end[1];
-        const legTagText = '#' + routeLegCount + ' · ' + legKm.toLocaleString() + ' km';
-        const legRouteTip = chefCityName + ' → ' + targetDish.origin.split(' · ')[0];
-        const badgeW = Math.max(54, legTagText.length * 4.9 + 10);
-
-        const badgeHolder = legGroup.append('g')
-          .attr('transform', 'translate(' + arcMidX.toFixed(1) + ',' + arcMidY.toFixed(1) + ')')
-          .attr('opacity', 0);
-
-        const badgeInner = badgeHolder.append('g').attr('class', 'atlas-leg-badge');
-        badgeInner.append('rect')
-          .attr('x', -badgeW / 2)
-          .attr('y', -7)
-          .attr('width', badgeW)
-          .attr('height', 13.5)
-          .attr('rx', 2);
-        badgeInner.append('text')
-          .attr('text-anchor', 'middle')
-          .attr('y', 2.3)
-          .text(legTagText);
-        badgeInner.append('title').text(legRouteTip + ' (' + legKm.toLocaleString() + ' km)');
-
-        const duration = Math.min(1380, Math.max(760, dist * 2.25));
+        const duration = Math.min(1320, Math.max(720, dist * 2.15));
         const t0 = performance.now();
 
         atlasFlightBadge.textContent = '✈ ' + targetDish.origin.split(' · ')[0];
@@ -7028,13 +8585,11 @@
             chefFlightRaf = requestAnimationFrame(step);
           } else {
             stopPropellerSound();
-            playLandingStampSound(targetDish.isEgg);
+            playLandingStampSound(targetDish.isExclusive);
             chefPos = end;
             chefCoord = targetDish.coords.slice();
             chefCityName = targetDish.origin.split(' · ')[0];
-            // Land! Hide biplane and let CheF rank stand beside the landmark
             setChefPosition(end[0], end[1], 0, false);
-            /* Keep map uncluttered: route leg info lives in native tooltip & header counter */
             updateChefScale(currentZoomK);
             atlasFlightBadge.textContent = targetDish.origin.split(' · ')[0];
             chefFlightRaf = null;
@@ -7056,19 +8611,17 @@
 
       function openAtlasDispatch(dish) {
         activeAtlasDish = dish;
-        dispatchTopbar.classList.toggle('is-egg', Boolean(dish.isEgg));
-        dispatchStamp.textContent = dish.isEgg
-          ? '★ SECRET EASTER EGG · DISCOVERED'
-          : 'DISPATCH N°' + dish.num + ' · ' + (dish.region === 'china' ? 'CHINA' : 'GLOBAL');
+        dispatchTopbar.classList.toggle('is-egg', Boolean(dish.isExclusive));
+        dispatchStamp.textContent = dish.isExclusive
+          ? 'NANJING HOUSE EXCLUSIVE'
+          : 'CURATED PLATE · ' + dish.num;
         dispatchImg.src = dish.img;
         dispatchImg.alt = dish.name;
         dispatchPrice.textContent = '$' + dish.price.toFixed(2);
         dispatchOrigin.textContent = dish.origin;
-        dispatchCoords.textContent = dish.coordLabel || '';
         dispatchTitle.textContent = dish.name;
-        dispatchTags.innerHTML = dish.tags.map(function (t) {
-          return '<span class="dispatch-tag">' + t + '</span>';
-        }).join('');
+        if (dispatchLabelA) dispatchLabelA.textContent = dish.isExclusive ? 'Signature Profile' : 'Raw Ingredients';
+        if (dispatchLabelB) dispatchLabelB.textContent = dish.isExclusive ? 'Craft Overview' : 'Key Technique';
         dispatchFlavor.textContent = dish.flavor;
         dispatchMethod.textContent = dish.method;
         updateDispatchOrderBtn(dish);
@@ -7080,25 +8633,8 @@
         const xy = atlasProjection(dish.coords);
         if (!xy) return;
 
-        if (dish.isEgg && !discoveredEggs.has(dish.id)) {
-          discoveredEggs.add(dish.id);
-          atlasEggBadge.textContent = '★ ' + discoveredEggs.size + ' / 3';
-          if (discoveredEggs.size === 3) {
-            atlasEggBadge.classList.add('all-found');
-            atlasEggBadge.textContent = '★ 3 / 3 Found';
-          }
-        }
-
         d3.selectAll('#atlasPinsLayer .atlas-pin')
-          .classed('active', function (d) { return d.id === dish.id; })
-          .classed('discovered', function (d) { return d.isEgg && discoveredEggs.has(d.id); })
-          .each(function (d) {
-            if (d.isEgg && discoveredEggs.has(d.id)) {
-              const g = d3.select(this);
-              renderDishStickerPin(g.select('.pin-body'), d, true);
-              g.select('.pin-label').text(d.name);
-            }
-          });
+          .classed('active', function (d) { return d.id === dish.id; });
 
         const k = dish.zoom || 3.8;
         const targetScreenX = MAP_W * 0.37;
@@ -7107,7 +8643,7 @@
         const ty = targetScreenY - xy[1] * k;
 
         atlasSvg.transition()
-          .duration(980)
+          .duration(920)
           .ease(d3.easeCubicInOut)
           .call(atlasZoomBehavior.transform, d3.zoomIdentity.translate(tx, ty).scale(k));
 
@@ -7166,49 +8702,36 @@
           .attr('class', 'atlas-sphere')
           .attr('d', geoPath);
 
-        let pendingZoomTransform = null;
-        let zoomRafId = null;
-
-        function flushAtlasZoomFrame() {
-          zoomRafId = null;
-          if (!pendingZoomTransform) return;
-          const t = pendingZoomTransform;
-          pendingZoomTransform = null;
-          if (atlasViewportDom) {
-            atlasViewportDom.style.transform =
-              'translate3d(' + t.x.toFixed(2) + 'px,' + t.y.toFixed(2) + 'px,0) scale(' + t.k.toFixed(4) + ')';
-          } else {
-            atlasViewport.attr('transform', t);
-          }
-          updateChefScale(t.k);
-          if (typeof positionChefBubble === 'function') positionChefBubble(t);
-        }
-
         atlasZoomBehavior = d3.zoom()
           .scaleExtent([1, 7.5])
           .translateExtent([[-120, -80], [MAP_W + 120, MAP_H + 80]])
-          .on('start', function () {
-            refreshAtlasStageRect();
-            if (atlasStageDom) atlasStageDom.classList.add('is-zooming');
-          })
           .on('zoom', function (event) {
-            pendingZoomTransform = event.transform;
-            if (!zoomRafId) {
-              zoomRafId = requestAnimationFrame(flushAtlasZoomFrame);
-            }
-          })
-          .on('end', function () {
-            if (atlasStageDom) atlasStageDom.classList.remove('is-zooming');
+            atlasViewport.attr('transform', event.transform);
+            updateChefScale(event.transform.k);
+            if (typeof positionChefBubble === 'function') positionChefBubble();
           });
 
         atlasSvg.call(atlasZoomBehavior);
+
+        // Mark Nanjing HQ home base seal subtly on map
+        const nanjingXY = atlasProjection([118.7969, 32.0603]);
+        if (nanjingXY) {
+          graticuleLayer.append('circle')
+            .attr('cx', nanjingXY[0])
+            .attr('cy', nanjingXY[1])
+            .attr('r', 27)
+            .attr('fill', 'none')
+            .attr('stroke', 'rgba(196, 54, 39, 0.35)')
+            .attr('stroke-width', 1)
+            .attr('stroke-dasharray', '3 3');
+        }
 
         const pinsLayer = d3.select('#atlasPinsLayer');
         const pins = pinsLayer.selectAll('g.atlas-pin')
           .data(ATLAS_DISHES)
           .enter()
           .append('g')
-          .attr('class', function (d) { return 'atlas-pin ' + (d.isEgg ? 'egg-pin' : 'main-pin'); })
+          .attr('class', function (d) { return 'atlas-pin ' + (d.isExclusive ? 'exclusive-pin' : 'main-pin'); })
           .attr('transform', function (d) {
             const p = atlasProjection(d.coords);
             return 'translate(' + p[0].toFixed(2) + ',' + p[1].toFixed(2) + ')';
@@ -7230,12 +8753,12 @@
 
         const bodies = pinInners.append('g').attr('class', 'pin-body');
         bodies.each(function (d) {
-          renderDishStickerPin(d3.select(this), d, false);
+          renderDishStickerPin(d3.select(this), d);
         });
 
         pinInners.each(function (d) {
           const g = d3.select(this);
-          const labelText = d.isEgg ? 'Secret Golden Dish · Click' : d.name;
+          const labelText = d.name;
           const approxW = Math.max(70, labelText.length * 5.6 + 14);
           g.append('rect')
             .attr('class', 'pin-label-bg')
@@ -7251,7 +8774,7 @@
             .text(labelText);
         });
 
-        // Start CheF rank standing idle at Paris HQ (biplane stowed away until takeoff!)
+        // Start CheF rank standing idle at Nanjing Flagship HQ!
         chefPos = atlasProjection(chefCoord);
         setChefPosition(chefPos[0], chefPos[1], 0, false);
         updateChefScale(1);
@@ -7264,10 +8787,8 @@
           .then(function (world) {
             const landLayer = d3.select('#atlasLandLayer');
             if (typeof topojson !== 'undefined' && world.objects && world.objects.countries) {
-              const countries = topojson.feature(world, world.objects.countries);
               const land = topojson.feature(world, world.objects.land);
 
-              // Render land & country borders as 2 single merged GPU-friendly paths (eliminates 177-path filter lag!)
               landLayer.append('path')
                 .datum(land)
                 .attr('class', 'atlas-coast-shadow')
@@ -7289,7 +8810,7 @@
             atlasLoadingMsg.classList.add('hidden');
           })
           .catch(function () {
-            atlasLoadingMsg.textContent = 'Cartography grid active — click food stickers to fly CheF rank';
+            atlasLoadingMsg.textContent = 'Nanjing HQ cartography active — click any dish pin to fly CheF rank';
             setTimeout(function () { atlasLoadingMsg.classList.add('hidden'); }, 3000);
           });
       }
@@ -7341,21 +8862,20 @@
         chefBubble.classList.remove('visible');
       }
 
-      function positionChefBubble(passedTransform) {
+      function positionChefBubble() {
         if (!chefBubble.classList.contains('visible') || !chefPos || !atlasSvg) return;
-        const stageEl = atlasStageDom || document.getElementById('atlasStage');
-        const svgEl = atlasSvgDom || document.getElementById('atlasSvg');
+        const stageEl = document.getElementById('atlasStage');
+        const svgEl = document.getElementById('atlasSvg');
         if (!stageEl || !svgEl) return;
 
-        const transform = passedTransform || d3.zoomTransform(svgEl);
+        const transform = d3.zoomTransform(svgEl);
         const offsetX = 22 / Math.pow(transform.k || 1, 0.55);
         const offsetY = -4 / Math.pow(transform.k || 1, 0.55);
         const svgX = transform.applyX(chefPos[0] + offsetX);
         const svgY = transform.applyY(chefPos[1] + offsetY);
 
-        // Use cached stage rect during zoom to avoid per-frame synchronous layout reflow
-        const rect = cachedAtlasStageRect || stageEl.getBoundingClientRect();
-        if (!cachedAtlasStageRect) cachedAtlasStageRect = rect;
+        // Convert SVG viewBox coords (MAP_W x MAP_H with preserveAspectRatio xMidYMid slice) to stage px
+        const rect = stageEl.getBoundingClientRect();
         const scale = Math.max(rect.width / MAP_W, rect.height / MAP_H);
         const padX = (rect.width - MAP_W * scale) * 0.5;
         const padY = (rect.height - MAP_H * scale) * 0.5;
@@ -7408,6 +8928,9 @@
         if (bubbleDish && bubbleDish.id === dishId) {
           syncBubbleUI();
         }
+        if (typeof syncExclusiveZoomModal === 'function') {
+          syncExclusiveZoomModal();
+        }
         renderFrankBoard();
       }
 
@@ -7427,10 +8950,7 @@
         castVote(bubbleDish.id, 'down');
       });
 
-      window.addEventListener('resize', function () {
-        refreshAtlasStageRect();
-        positionChefBubble();
-      });
+      window.addEventListener('resize', positionChefBubble);
 
       function renderFrankBoard() {
         // Sort by net likes (up - down) desc, then total upvotes desc, then original order
@@ -7482,7 +9002,7 @@
           const li = document.createElement('li');
           li.className = 'frank-row' + (pos < 3 ? ' top-row' : '');
           const rankStr = String(pos + 1).padStart(2, '0');
-          const eggTag = item.dish.isEgg ? ' · ★ Secret' : '';
+          const eggTag = item.dish.isExclusive ? ' · ★ Nanjing Exclusive' : '';
           const noteTrim = (item.comment || '').trim();
           const netCls = item.net > 0 ? ' pos' : item.net < 0 ? ' neg' : '';
 
@@ -7567,12 +9087,209 @@
           chefCommentInput.value = '';
           syncBubbleUI();
         }
+        if (typeof syncExclusiveZoomModal === 'function') {
+          syncExclusiveZoomModal(true);
+        }
         playTone([392, 329.63], 0.2, 'sine');
         renderFrankBoard();
       });
 
       renderFrankBoard();
 
+      // ============================================================
+      // EXCLUSIVE DOUBLE-CLICK EXPANDED PAGE & KINETIC CRITIC REACTIONS
+      // ============================================================
+      const exZoomBackdrop = document.getElementById('exZoomBackdrop');
+      const exZoomDialog = document.getElementById('exZoomDialog');
+      const exZoomCloseBtn = document.getElementById('exZoomCloseBtn');
+      const exZoomImg = document.getElementById('exZoomImg');
+      const exZoomPriceTag = document.getElementById('exZoomPriceTag');
+      const exZoomStampFlash = document.getElementById('exZoomStampFlash');
+      const exZoomOrigin = document.getElementById('exZoomOrigin');
+      const exZoomTitle = document.getElementById('exZoomTitle');
+      const exZoomOrderMount = document.getElementById('exZoomOrderMount');
+      const exZoomFlavor = document.getElementById('exZoomFlavor');
+      const exZoomSteps = document.getElementById('exZoomSteps');
+      const exZoomPrevBtn = document.getElementById('exZoomPrevBtn');
+      const exZoomNextBtn = document.getElementById('exZoomNextBtn');
+      const exZoomIdxLabel = document.getElementById('exZoomIdxLabel');
+
+      const criticAvatarRig = document.getElementById('criticAvatarRig');
+      const exCriticMood = document.getElementById('exCriticMood');
+      const exZoomNetScore = document.getElementById('exZoomNetScore');
+      const exApplauseBtn = document.getElementById('exApplauseBtn');
+      const exBooBtn = document.getElementById('exBooBtn');
+      const exZoomUpCount = document.getElementById('exZoomUpCount');
+      const exZoomDownCount = document.getElementById('exZoomDownCount');
+      const applauseBurstLayer = document.getElementById('applauseBurstLayer');
+      const booBurstLayer = document.getElementById('booBurstLayer');
+      const exZoomCommentInput = document.getElementById('exZoomCommentInput');
+
+      let zoomExIdx = 0;
+      let stampFlashTimer = null;
+
+      function spawnReactionParticles(layerEl, symbols, colorClass) {
+        if (!layerEl) return;
+        for (let i = 0; i < 9; i++) {
+          const span = document.createElement('span');
+          span.className = 'kinetic-particle ' + colorClass;
+          span.textContent = symbols[i % symbols.length];
+          const angle = (Math.PI * 2 * i) / 9 + (Math.random() - 0.5) * 0.35;
+          const dist = 42 + Math.random() * 44;
+          const dx = Math.cos(angle) * dist;
+          const dy = Math.sin(angle) * dist - 14;
+          const rot = (Math.random() - 0.5) * 55;
+          span.style.setProperty('--dx', dx.toFixed(1) + 'px');
+          span.style.setProperty('--dy', dy.toFixed(1) + 'px');
+          span.style.setProperty('--rot', rot.toFixed(1) + 'deg');
+          layerEl.appendChild(span);
+          setTimeout(function () { span.remove(); }, 780);
+        }
+      }
+
+      function triggerCriticKineticFeedback(kind) {
+        criticAvatarRig.classList.remove('cheering', 'booing');
+        exZoomStampFlash.classList.remove('show-bravo', 'show-boo');
+        void criticAvatarRig.offsetWidth;
+
+        if (kind === 'up') {
+          criticAvatarRig.classList.add('cheering');
+          exZoomStampFlash.textContent = 'BRAVO · TOP TIER';
+          exZoomStampFlash.classList.add('show-bravo');
+          spawnReactionParticles(applauseBurstLayer, ['👏', '✦', '★', '+1', '♥'], 'p-bravo');
+          playTone([523.25, 659.25, 783.99, 1046.5], 0.28, 'triangle');
+        } else {
+          criticAvatarRig.classList.add('booing');
+          exZoomStampFlash.textContent = 'BOO · OVERRATED!';
+          exZoomStampFlash.classList.add('show-boo');
+          spawnReactionParticles(booBurstLayer, ['👎', '💢', '−1', '☁', '✕'], 'p-boo');
+          playTone([220, 174.61, 146.83], 0.32, 'sawtooth');
+        }
+
+        if (stampFlashTimer) clearTimeout(stampFlashTimer);
+        stampFlashTimer = setTimeout(function () {
+          exZoomStampFlash.classList.remove('show-bravo', 'show-boo');
+        }, 950);
+      }
+
+      function syncExclusiveZoomModal(forceClearInput) {
+        if (!exZoomBackdrop || !exZoomBackdrop.classList.contains('open')) return;
+        const dish = HOUSE_EXCLUSIVES[zoomExIdx];
+        if (!dish) return;
+        const r = getDishRating(dish.id);
+        const net = r.up - r.down;
+
+        exZoomImg.src = dish.img;
+        exZoomImg.alt = dish.name;
+        exZoomPriceTag.textContent = '$' + dish.price.toFixed(2);
+        exZoomOrigin.textContent = dish.origin.toUpperCase();
+        exZoomTitle.textContent = dish.name;
+        exZoomFlavor.textContent = dish.flavor;
+        exZoomIdxLabel.textContent = '0' + (zoomExIdx + 1) + ' / 03';
+        buildOrderWidgetInto(exZoomOrderMount, dish);
+
+        exZoomSteps.innerHTML = dish.steps.map(function (st) {
+          return (
+            '<div class="ex-zoom-step">' +
+              '<strong>' + st.step + ' · ' + st.title + '</strong>' +
+              '<span>' + st.desc + '</span>' +
+            '</div>'
+          );
+        }).join('');
+
+        exZoomUpCount.textContent = String(r.up);
+        exZoomDownCount.textContent = String(r.down);
+        exZoomNetScore.textContent = formatNet(net);
+        exZoomNetScore.className = 'critic-net-num' + (net > 0 ? ' pos' : net < 0 ? ' neg' : '');
+
+        if (net >= 3) {
+          exCriticMood.textContent = '★ CheF rank: Standing Ovation!';
+          exCriticMood.className = 'critic-mood-pill pos';
+        } else if (net > 0) {
+          exCriticMood.textContent = '👏 CheF rank Approves';
+          exCriticMood.className = 'critic-mood-pill pos';
+        } else if (net < 0) {
+          exCriticMood.textContent = '👎 CheF rank Jeers This Dish!';
+          exCriticMood.className = 'critic-mood-pill neg';
+        } else {
+          exCriticMood.textContent = 'Awaiting Your Verdict';
+          exCriticMood.className = 'critic-mood-pill';
+        }
+
+        if (forceClearInput || document.activeElement !== exZoomCommentInput) {
+          exZoomCommentInput.value = r.comment || '';
+        }
+      }
+
+      function openExclusiveZoomModal(idx) {
+        zoomExIdx = ((idx % HOUSE_EXCLUSIVES.length) + HOUSE_EXCLUSIVES.length) % HOUSE_EXCLUSIVES.length;
+        exZoomBackdrop.classList.add('open');
+        exZoomBackdrop.setAttribute('aria-hidden', 'false');
+        syncExclusiveZoomModal(true);
+        playTone([587.33, 880], 0.2, 'sine');
+      }
+
+      function closeExclusiveZoomModal() {
+        exZoomBackdrop.classList.remove('open');
+        exZoomBackdrop.setAttribute('aria-hidden', 'true');
+      }
+
+      exZoomCloseBtn.addEventListener('click', closeExclusiveZoomModal);
+      exZoomBackdrop.addEventListener('click', function (e) {
+        if (e.target === exZoomBackdrop) closeExclusiveZoomModal();
+      });
+
+      exZoomPrevBtn.addEventListener('click', function () {
+        zoomExIdx = (zoomExIdx - 1 + HOUSE_EXCLUSIVES.length) % HOUSE_EXCLUSIVES.length;
+        activeExclusiveIdx = zoomExIdx;
+        renderExclusivesSection();
+        syncExclusiveZoomModal(true);
+        playTone([440, 554.37], 0.15, 'sine');
+      });
+
+      exZoomNextBtn.addEventListener('click', function () {
+        zoomExIdx = (zoomExIdx + 1) % HOUSE_EXCLUSIVES.length;
+        activeExclusiveIdx = zoomExIdx;
+        renderExclusivesSection();
+        syncExclusiveZoomModal(true);
+        playTone([554.37, 659.25], 0.15, 'sine');
+      });
+
+      exApplauseBtn.addEventListener('click', function () {
+        const dish = HOUSE_EXCLUSIVES[zoomExIdx];
+        if (!dish) return;
+        exApplauseBtn.classList.remove('pop');
+        void exApplauseBtn.offsetWidth;
+        exApplauseBtn.classList.add('pop');
+        castVote(dish.id, 'up');
+        triggerCriticKineticFeedback('up');
+      });
+
+      exBooBtn.addEventListener('click', function () {
+        const dish = HOUSE_EXCLUSIVES[zoomExIdx];
+        if (!dish) return;
+        exBooBtn.classList.remove('shake');
+        void exBooBtn.offsetWidth;
+        exBooBtn.classList.add('shake');
+        castVote(dish.id, 'down');
+        triggerCriticKineticFeedback('down');
+      });
+
+      exZoomCommentInput.addEventListener('input', function () {
+        const dish = HOUSE_EXCLUSIVES[zoomExIdx];
+        if (!dish) return;
+        getDishRating(dish.id).comment = exZoomCommentInput.value;
+        if (bubbleDish && bubbleDish.id === dish.id) {
+          chefCommentInput.value = exZoomCommentInput.value;
+        }
+        renderFrankBoard();
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && exZoomBackdrop.classList.contains('open')) {
+          closeExclusiveZoomModal();
+        }
+      });
 
     })();
   </script>
