@@ -1,5 +1,5 @@
-const STATIC_CACHE = 'vocab-static-v16';
-const DATA_CACHE = 'vocab-data-v16';
+const STATIC_CACHE = 'vocab-static-v17';
+const DATA_CACHE = 'vocab-data-v17';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -50,7 +50,7 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
-  if (url.pathname.includes('/frank-bistro')) return;
+  if (url.pathname.includes('/la-la-land')) return;
 
   // Navigation: network-first with index.html fallback
   if (event.request.mode === 'navigate') {
