@@ -78,7 +78,29 @@
     fileJson:
       '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M10 12a1 1 0 0 0-1 1v1a1 1 0 0 1-1 1 1 1 0 0 1 1 1v1a1 1 0 0 0 1 1"/><path d="M14 18a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1 1 1 0 0 1-1-1v-1a1 1 0 0 0-1-1"/></svg>',
     shieldCheck:
-      '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>'
+      '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>',
+    volume2:
+      '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>',
+    volumeX:
+      '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg>',
+    filter:
+      '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>',
+    rotateCcw:
+      '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>',
+    chevronDown:
+      '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>',
+    chevronUp:
+      '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>',
+    chevronRight:
+      '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>',
+    arrowUp:
+      '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>',
+    bookOpen:
+      '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>',
+    award:
+      '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>',
+    zap:
+      '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>'
   };
 
   // ---------- Application State ----------
@@ -88,7 +110,14 @@
     units: [],
     data: { words: [], sentences: [] },
     wordMap: new Map(),
-    prefs: { theme: 'system', accent: 'en-US', rate: 1.0, autoSpeak: false },
+    prefs: {
+      theme: 'system',
+      accent: 'en-US',
+      rate: 1.0,
+      autoSpeak: false,
+      soundEffects: true,
+      quizAutoNext: true
+    },
     audioMenuOpen: false,
     progress: {
       version: 2,
@@ -104,28 +133,39 @@
       type: 'all',
       mastery: 'all',
       smartMode: false,
+      filtersExpanded: false,
       order: [],
       index: 0,
       flipped: false,
-      autoNext: false,
-      lastUndo: null // { wordId, prevStatus, index }
+      autoNext: true,
+      lastUndo: null, // kept for compatibility
+      undoStack: [], // up to 20 entries: { wordId, prevStatus, index, rating }
+      sessionRated: { known: 0, fuzzy: 0, unknown: 0 },
+      sessionWeakIds: [],
+      roundDone: false
     },
     quiz: {
       unit: 'all',
       type: 'all',
       mastery: 'all',
       smartMode: true,
+      filtersExpanded: false,
       pool: [],
       index: 0,
       currentOptions: [],
       selectedIndex: null,
-      lastFeedback: ''
+      lastFeedback: '',
+      sessionWrongIds: [],
+      sessionTotal: 0,
+      sessionCorrect: 0,
+      roundDone: false
     },
     spell: {
       unit: 'all',
       type: 'all',
       mastery: 'all',
       smartMode: true,
+      filtersExpanded: false,
       dictationOnly: false,
       pool: [],
       index: 0,
@@ -133,7 +173,11 @@
       hintLevel: 0,
       submitted: false,
       isCorrect: false,
-      lastFeedback: ''
+      lastFeedback: '',
+      sessionWrongIds: [],
+      sessionTotal: 0,
+      sessionCorrect: 0,
+      roundDone: false
     },
     sentencePractice: {
       unit: 'all',
@@ -147,6 +191,7 @@
     },
     exam: {
       scope: 'all',
+      wordCount: 20,
       phase: 'setup', // 'setup' | 'taking' | 'result'
       wordQuestions: [],
       sentenceQuestions: [],
@@ -161,6 +206,7 @@
       search: '',
       showAnswers: true,
       revealedIds: new Set(),
+      expandedExamplesIds: new Set(),
       editingSentenceId: null,
       editDraft: '',
       limit: 80
@@ -309,7 +355,15 @@
           if (Number.isFinite(rateNum) && rateNum >= 0.5 && rateNum <= 2.0) {
             state.prefs.rate = rateNum;
           }
-          state.prefs.autoSpeak = Boolean(parsed.autoSpeak);
+          if (typeof parsed.autoSpeak === 'boolean') {
+            state.prefs.autoSpeak = parsed.autoSpeak;
+          }
+          if (typeof parsed.soundEffects === 'boolean') {
+            state.prefs.soundEffects = parsed.soundEffects;
+          }
+          if (typeof parsed.quizAutoNext === 'boolean') {
+            state.prefs.quizAutoNext = parsed.quizAutoNext;
+          }
         }
       }
     } catch {
@@ -346,7 +400,7 @@
       document.documentElement.dataset.theme = effective;
       const metaTheme = document.querySelector('meta[name="theme-color"]');
       if (metaTheme) {
-        metaTheme.setAttribute('content', effective === 'dark' ? '#0B0D12' : '#FFFFFF');
+        metaTheme.setAttribute('content', effective === 'dark' ? '#09090B' : '#F5F5F7');
       }
     }
     return effective;
@@ -447,7 +501,9 @@
     const knownCount = state.data.words.filter((w) => state.progress.mastery[w.id] === 'known').length;
     const pill = document.getElementById('header-progress-pill');
     if (pill) {
-      pill.textContent = `已认识 ${knownCount}/${total}`;
+      pill.textContent = `${knownCount}/${total}`;
+      pill.setAttribute('title', `已认识 ${knownCount} / ${total} 词`);
+      pill.setAttribute('aria-label', `已认识 ${knownCount} / ${total} 词`);
     }
   }
 
@@ -1184,9 +1240,72 @@
     }
   }
 
-  // ---------- Speech Synthesis (TTS) ----------
+  // ---------- Speech Synthesis & Dictionary Audio (TTS v5) ----------
   let activeSpeakBtn = null;
   let cachedVoices = [];
+  let speakSeq = 0;
+  let sharedAudioEl = null;
+  let audioWatchdogTimer = null;
+  const failedAudioUrls = new Set();
+  const prefetchedAudioUrls = new Set();
+
+  function getYoudaoAudioUrl(text, accent) {
+    const clean = String(text || '').replace(/\s+/g, ' ').trim();
+    if (!clean) return '';
+    // Keep dictionary audio for words, short phrases & moderate sentences
+    if (clean.length > 220) return '';
+    const type = accent === 'en-GB' ? 1 : 2;
+    return `https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(clean)}&type=${type}`;
+  }
+
+  function clearAudioWatchdog() {
+    if (audioWatchdogTimer) {
+      clearTimeout(audioWatchdogTimer);
+      audioWatchdogTimer = null;
+    }
+  }
+
+  function stopAllAudioPlayback() {
+    clearAudioWatchdog();
+    if (sharedAudioEl) {
+      try {
+        sharedAudioEl.pause();
+        sharedAudioEl.onplay = null;
+        sharedAudioEl.onended = null;
+        sharedAudioEl.onerror = null;
+        sharedAudioEl.onloadedmetadata = null;
+      } catch {
+        // Ignore
+      }
+    }
+    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+      try {
+        window.speechSynthesis.cancel();
+      } catch {
+        // Ignore
+      }
+    }
+    if (activeSpeakBtn) {
+      setSpeakBtnActive(activeSpeakBtn, false);
+      activeSpeakBtn = null;
+    }
+  }
+
+  function prefetchWordAudio(text) {
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
+    const accent = (state.prefs && state.prefs.accent) || 'en-US';
+    const url = getYoudaoAudioUrl(text, accent);
+    if (!url || failedAudioUrls.has(url) || prefetchedAudioUrls.has(url)) return;
+    if (prefetchedAudioUrls.size > 80) prefetchedAudioUrls.clear();
+    prefetchedAudioUrls.add(url);
+    try {
+      const a = new Audio();
+      a.preload = 'auto';
+      a.src = url;
+    } catch {
+      // Ignore prefetch errors
+    }
+  }
 
   function refreshVoices() {
     if (typeof window !== 'undefined' && 'speechSynthesis' in window && window.speechSynthesis.getVoices) {
@@ -1248,23 +1367,19 @@
     if (barsEl) barsEl.classList.toggle('hidden', !isActive);
   }
 
-  function speakEnglish(text, btnEl) {
-    if (!text) return;
+  function speakViaSynthesis(text, btnEl, mySeq, accent, rate) {
+    if (mySeq !== speakSeq) return;
     if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
-      showToast('当前环境不支持语音朗读，请使用系统浏览器或 Chrome/Safari');
+      if (activeSpeakBtn === btnEl) {
+        setSpeakBtnActive(btnEl, false);
+        activeSpeakBtn = null;
+      }
+      showToast('当前环境不支持语音朗读');
       return;
     }
 
     try {
-      if (activeSpeakBtn && activeSpeakBtn !== btnEl) {
-        setSpeakBtnActive(activeSpeakBtn, false);
-      }
       window.speechSynthesis.cancel();
-
-      const accent = (state.prefs && state.prefs.accent) || 'en-US';
-      const rawRate = Number(state.prefs && state.prefs.rate);
-      const rate = Number.isFinite(rawRate) ? Math.max(0.5, Math.min(2.0, rawRate)) : 1.0;
-
       const utter = new SpeechSynthesisUtterance(String(text));
       refreshVoices();
       const voices = cachedVoices.length > 0
@@ -1284,28 +1399,274 @@
       setSpeakBtnActive(btnEl, true);
 
       utter.onstart = () => {
+        if (mySeq !== speakSeq) return;
         activeSpeakBtn = btnEl || null;
         setSpeakBtnActive(btnEl, true);
       };
       utter.onend = () => {
+        if (mySeq !== speakSeq) return;
         setSpeakBtnActive(btnEl, false);
         if (activeSpeakBtn === btnEl) activeSpeakBtn = null;
       };
       utter.onerror = (ev) => {
+        if (mySeq !== speakSeq) return;
         setSpeakBtnActive(btnEl, false);
         if (activeSpeakBtn === btnEl) activeSpeakBtn = null;
         const errCode = ev && ev.error;
         if (errCode !== 'canceled' && errCode !== 'interrupted') {
-          showToast('语音朗读失败，请检查设备音量或系统语音引擎');
+          showToast('语音朗读失败，请检查设备音量');
         }
       };
 
       window.speechSynthesis.speak(utter);
     } catch {
+      if (mySeq !== speakSeq) return;
       setSpeakBtnActive(btnEl, false);
       if (activeSpeakBtn === btnEl) activeSpeakBtn = null;
-      showToast('当前环境无法启动语音朗读');
     }
+  }
+
+  function speakEnglish(text, btnEl) {
+    const clean = String(text || '').replace(/\s+/g, ' ').trim();
+    if (!clean) return;
+
+    const mySeq = ++speakSeq;
+    stopAllAudioPlayback();
+
+    const accent = (state.prefs && state.prefs.accent) || 'en-US';
+    const rawRate = Number(state.prefs && state.prefs.rate);
+    const rate = Number.isFinite(rawRate) ? Math.max(0.5, Math.min(2.0, rawRate)) : 1.0;
+
+    activeSpeakBtn = btnEl || null;
+    setSpeakBtnActive(btnEl, true);
+
+    const online = typeof navigator === 'undefined' || navigator.onLine !== false;
+    const url = online ? getYoudaoAudioUrl(clean, accent) : '';
+
+    if (url && !failedAudioUrls.has(url) && typeof Audio !== 'undefined') {
+      if (!sharedAudioEl) {
+        sharedAudioEl = new Audio();
+        sharedAudioEl.preload = 'auto';
+      }
+      const audio = sharedAudioEl;
+      let fellBack = false;
+
+      const fallback = () => {
+        if (fellBack || mySeq !== speakSeq) return;
+        fellBack = true;
+        clearAudioWatchdog();
+        failedAudioUrls.add(url);
+        try {
+          audio.pause();
+          audio.onplay = null;
+          audio.onended = null;
+          audio.onerror = null;
+          audio.onloadedmetadata = null;
+        } catch {
+          // Ignore
+        }
+        speakViaSynthesis(clean, btnEl, mySeq, accent, rate);
+      };
+
+      audioWatchdogTimer = setTimeout(fallback, 2200);
+
+      audio.onloadedmetadata = () => {
+        if (mySeq !== speakSeq) return;
+        try {
+          audio.playbackRate = rate;
+        } catch {
+          // Ignore
+        }
+      };
+      audio.onplay = () => {
+        if (mySeq !== speakSeq) return;
+        clearAudioWatchdog();
+        try {
+          audio.playbackRate = rate;
+        } catch {
+          // Ignore
+        }
+        activeSpeakBtn = btnEl || null;
+        setSpeakBtnActive(btnEl, true);
+      };
+      audio.onended = () => {
+        if (mySeq !== speakSeq) return;
+        clearAudioWatchdog();
+        setSpeakBtnActive(btnEl, false);
+        if (activeSpeakBtn === btnEl) activeSpeakBtn = null;
+      };
+      audio.onerror = fallback;
+
+      try {
+        audio.src = url;
+        audio.playbackRate = rate;
+        audio.load();
+        const playPromise = audio.play();
+        if (playPromise && typeof playPromise.catch === 'function') {
+          playPromise.catch(fallback);
+        }
+        return;
+      } catch {
+        fallback();
+        return;
+      }
+    }
+
+    speakViaSynthesis(clean, btnEl, mySeq, accent, rate);
+  }
+
+  // ---------- Subtle Web Audio SFX, Haptics & Celebration ----------
+  let sfxCtx = null;
+
+  function ensureAudioCtx() {
+    if (typeof window === 'undefined') return null;
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return null;
+    if (!sfxCtx) {
+      try {
+        sfxCtx = new Ctx();
+      } catch {
+        return null;
+      }
+    }
+    if (sfxCtx.state === 'suspended') {
+      sfxCtx.resume().catch(() => {});
+    }
+    return sfxCtx;
+  }
+
+  function playTone(ctx, freq, startOffset, duration, gainPeak, type = 'sine', slideTo = null) {
+    try {
+      const now = ctx.currentTime + startOffset;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+      if (slideTo) {
+        osc.frequency.exponentialRampToValueAtTime(slideTo, now + duration);
+      }
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(gainPeak, now + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + duration + 0.02);
+    } catch {
+      // Ignore oscillator errors
+    }
+  }
+
+  function playSfx(kind) {
+    if (state.prefs && state.prefs.soundEffects === false) return;
+    const ctx = ensureAudioCtx();
+    if (!ctx) return;
+
+    if (kind === 'flip') {
+      playTone(ctx, 540, 0, 0.055, 0.028, 'triangle', 320);
+    } else if (kind === 'tick') {
+      playTone(ctx, 760, 0, 0.032, 0.018, 'sine', 640);
+    } else if (kind === 'known') {
+      playTone(ctx, 523.25, 0, 0.14, 0.038, 'sine');
+      playTone(ctx, 659.25, 0.055, 0.2, 0.042, 'sine');
+    } else if (kind === 'fuzzy') {
+      playTone(ctx, 392, 0, 0.09, 0.032, 'triangle', 349.23);
+    } else if (kind === 'unknown') {
+      playTone(ctx, 280, 0, 0.11, 0.036, 'triangle', 200);
+    } else if (kind === 'complete') {
+      playTone(ctx, 523.25, 0, 0.24, 0.04, 'sine');
+      playTone(ctx, 659.25, 0.09, 0.28, 0.042, 'sine');
+      playTone(ctx, 783.99, 0.18, 0.36, 0.046, 'sine');
+    }
+  }
+
+  function triggerHaptic(pattern) {
+    if (state.prefs && state.prefs.soundEffects === false) return;
+    if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+      try {
+        navigator.vibrate(pattern);
+      } catch {
+        // Ignore vibrate blocks
+      }
+    }
+  }
+
+  function launchCelebration() {
+    if (typeof window === 'undefined' || typeof document === 'undefined') return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const canvas = document.createElement('canvas');
+    canvas.className = 'celebration-canvas';
+    canvas.width = window.innerWidth;
+    canvas.height = Math.min(window.innerHeight, 520);
+    canvas.style.cssText = 'position:fixed;top:0;left:0;width:100vw;height:' + canvas.height + 'px;pointer-events:none;z-index:200;';
+    document.body.appendChild(canvas);
+
+    const ctx = canvas.getContext('2d');
+    if (!ctx) {
+      canvas.remove();
+      return;
+    }
+
+    const palette = ['#0071E3', '#34C759', '#0A84FF', '#CBD5E1', '#F59E0B'];
+    const particles = [];
+    const cx = canvas.width / 2;
+    const cy = Math.min(180, canvas.height * 0.38);
+
+    for (let i = 0; i < 42; i++) {
+      const angle = (Math.PI * 2 * i) / 42 + (Math.random() - 0.5) * 0.35;
+      const speed = 3.2 + Math.random() * 5.2;
+      particles.push({
+        x: cx,
+        y: cy,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed - 2.6,
+        size: 3.5 + Math.random() * 4,
+        color: palette[i % palette.length],
+        rot: Math.random() * Math.PI,
+        vRot: (Math.random() - 0.5) * 0.24,
+        shape: i % 3 === 0 ? 'circle' : 'rect'
+      });
+    }
+
+    const start = performance.now();
+    const duration = 1350;
+
+    function frame(now) {
+      const elapsed = now - start;
+      if (elapsed >= duration) {
+        canvas.remove();
+        return;
+      }
+      const alpha = Math.max(0, 1 - Math.pow(elapsed / duration, 1.8));
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      for (const p of particles) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.16;
+        p.vx *= 0.985;
+        p.rot += p.vRot;
+
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = p.color;
+        if (p.shape === 'circle') {
+          ctx.beginPath();
+          ctx.arc(0, 0, p.size / 2, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.62);
+        }
+        ctx.restore();
+      }
+
+      requestAnimationFrame(frame);
+    }
+
+    requestAnimationFrame(frame);
   }
 
   // ---------- Hint Highlighter for Sentences ----------
@@ -1396,42 +1757,99 @@
   }
 
   // ---------- Shared Filtering & Render Helpers ----------
+  function getNewUnitIds() {
+    const flagged = state.units.filter((u) => u && u.isNew).map((u) => String(u.id));
+    if (flagged.length > 0) return flagged;
+    if (state.units.length > 0) {
+      return [String(state.units[state.units.length - 1].id)];
+    }
+    return [];
+  }
+
+  function getNewUnitChipLabel() {
+    const ids = getNewUnitIds();
+    if (ids.length === 0) return '';
+    if (ids.length === 1) return `最新 U${ids[0]}`;
+    const first = ids[0];
+    const last = ids[ids.length - 1];
+    return `最新 U${first}–${last}`;
+  }
+
+  function matchesUnitFilter(itemUnit, filterUnit) {
+    if (!filterUnit || filterUnit === 'all') return true;
+    if (filterUnit === 'new') {
+      const newIds = getNewUnitIds();
+      return newIds.includes(String(itemUnit));
+    }
+    return String(itemUnit) === String(filterUnit);
+  }
+
+  function matchesMasteryFilter(status, filterMastery) {
+    if (!filterMastery || filterMastery === 'all') return true;
+    if (filterMastery === 'unmastered') return status !== 'known';
+    if (filterMastery === 'weak') return status === 'unknown' || status === 'fuzzy';
+    return status === filterMastery;
+  }
+
   function filterWords(unit, type, mastery) {
     return state.data.words.filter((w) => {
-      if (unit !== 'all' && String(w.unit) !== String(unit)) return false;
+      if (!matchesUnitFilter(w.unit, unit)) return false;
       if (type !== 'all' && w.type !== type) return false;
-      if (mastery !== 'all' && getWordMastery(w.id) !== mastery) return false;
+      if (!matchesMasteryFilter(getWordMastery(w.id), mastery)) return false;
       return true;
     });
   }
 
-  function renderUnitChips(activeUnit, attrName) {
+  function renderUnitChips(activeUnit, attrName, opts) {
     const current = String(activeUnit === undefined || activeUnit === null ? 'all' : activeUnit);
-    const opts = [
-      { v: 'all', label: '全部单元', title: '' },
-      ...state.units.map((u) => ({
+    const options = opts && typeof opts === 'object' ? opts : {};
+    const onlyWithSentences = Boolean(options.onlyWithSentences);
+
+    const sentenceUnitSet = onlyWithSentences
+      ? new Set(state.data.sentences.map((s) => String(s.unit)))
+      : null;
+
+    const unitEntries = state.units.filter(
+      (u) => !sentenceUnitSet || sentenceUnitSet.has(String(u.id))
+    );
+
+    const chipList = [{ v: 'all', label: '全部', title: '全部单元', isNewChip: false }];
+
+    if (!onlyWithSentences && state.units.some((u) => u && u.isNew)) {
+      chipList.push({
+        v: 'new',
+        label: getNewUnitChipLabel(),
+        title: '一键聚焦最新录入单元',
+        isNewChip: true
+      });
+    }
+
+    for (const u of unitEntries) {
+      chipList.push({
         v: String(u.id),
         label: u.title || `Unit ${u.id}`,
-        title: u.subtitle || ''
-      }))
-    ];
-    return opts
+        title: u.subtitle || '',
+        isNewChip: false,
+        hasNewDot: Boolean(u.isNew)
+      });
+    }
+
+    return chipList
       .map(
         (opt) =>
-          `<button type="button" class="chip-btn unit-pill ${current === opt.v ? 'active' : ''}" data-${attrName}="${escapeHtml(opt.v)}"${opt.title ? ` title="${escapeHtml(opt.title)}"` : ''}>${escapeHtml(opt.label)}</button>`
+          `<button type="button" class="chip-btn unit-pill ${opt.isNewChip ? 'is-new-chip ' : ''}${current === opt.v ? 'active' : ''}" data-${attrName}="${escapeHtml(opt.v)}"${opt.title ? ` title="${escapeHtml(opt.title)}"` : ''}>${opt.isNewChip ? '<span class="new-dot" aria-hidden="true"></span>' : ''}${escapeHtml(opt.label)}</button>`
       )
       .join('');
   }
 
   function renderTypeBadge(type) {
+    if (type === 'plain') return '';
     const cls =
       type === 'star'
         ? 'badge-star'
-        : type === 'plain'
-          ? 'badge-plain'
-          : type === 'phrase'
-            ? 'badge-phrase'
-            : 'badge-sentence';
+        : type === 'phrase'
+          ? 'badge-phrase'
+          : 'badge-sentence';
     const icon = type === 'star' ? ICONS.star : '';
     return `<span class="badge ${cls}">${icon}${escapeHtml(TYPE_LABELS[type] || type)}</span>`;
   }
@@ -1446,12 +1864,26 @@
   }
 
   // ---------- Flashcard State Persistence ----------
+  function getUnitsSignature() {
+    const ids = state.units.map((u) => String(u.id)).join(',');
+    return `${ids}:${state.data.words.length}`;
+  }
+
   function saveFlashcardState() {
     try {
       const { unit, type, mastery, smartMode, order, index, autoNext } = state.flashcard;
       localStorage.setItem(
         FLASHCARD_STORAGE_KEY,
-        JSON.stringify({ unit, type, mastery, smartMode, order, index, autoNext })
+        JSON.stringify({
+          unit,
+          type,
+          mastery,
+          smartMode,
+          order,
+          index,
+          autoNext,
+          unitsSig: getUnitsSignature()
+        })
       );
     } catch {
       // Ignore storage write errors
@@ -1475,21 +1907,31 @@
         return false;
       }
 
+      state.flashcard.unit = typeof parsed.unit === 'string' ? parsed.unit : 'all';
+      state.flashcard.type = typeof parsed.type === 'string' ? parsed.type : 'all';
+      state.flashcard.mastery = typeof parsed.mastery === 'string' ? parsed.mastery : 'all';
+      state.flashcard.smartMode = Boolean(parsed.smartMode);
+      state.flashcard.autoNext = typeof parsed.autoNext === 'boolean' ? parsed.autoNext : true;
+      state.flashcard.flipped = false;
+      state.flashcard.lastUndo = null;
+      state.flashcard.undoStack = [];
+      state.flashcard.sessionRated = { known: 0, fuzzy: 0, unknown: 0 };
+      state.flashcard.sessionWeakIds = [];
+      state.flashcard.roundDone = false;
+
+      // Invalidate stale deck cache when units or word count changed (e.g. U3-U4 added)
+      const currentSig = getUnitsSignature();
+      if (parsed.unitsSig !== currentSig) {
+        return false;
+      }
+
       const validOrder = parsed.order.filter((id) => typeof id === 'string' && state.wordMap.has(id));
       if (validOrder.length === 0) return false;
 
       const rawIndex = Number.isInteger(parsed.index) ? parsed.index : 0;
       const clampedIndex = Math.max(0, Math.min(rawIndex, validOrder.length - 1));
-
-      state.flashcard.unit = typeof parsed.unit === 'string' ? parsed.unit : 'all';
-      state.flashcard.type = typeof parsed.type === 'string' ? parsed.type : 'all';
-      state.flashcard.mastery = typeof parsed.mastery === 'string' ? parsed.mastery : 'all';
-      state.flashcard.smartMode = Boolean(parsed.smartMode);
       state.flashcard.order = validOrder;
       state.flashcard.index = clampedIndex;
-      state.flashcard.flipped = false;
-      state.flashcard.autoNext = Boolean(parsed.autoNext);
-      state.flashcard.lastUndo = null;
       return true;
     } catch {
       return false;
@@ -1526,7 +1968,8 @@
           id: u.id,
           title: u.title || `Unit ${u.id}`,
           subtitle: u.subtitle || '',
-          file: u.file
+          file: u.file,
+          isNew: Boolean(u.isNew)
         })),
         words,
         sentences
@@ -1597,12 +2040,22 @@
     applyImportedProgress,
     exportProgressJsonFile,
     speakEnglish,
+    stopAllAudioPlayback,
+    prefetchWordAudio,
+    playSfx,
+    triggerHaptic,
+    launchCelebration,
     highlightHints,
+    getNewUnitIds,
+    getNewUnitChipLabel,
+    matchesUnitFilter,
+    matchesMasteryFilter,
     filterWords,
     renderUnitChips,
     renderTypeBadge,
     renderMasteryBadge,
     renderSpeakButton,
+    getUnitsSignature,
     saveFlashcardState,
     clearFlashcardState,
     restoreFlashcardState,

@@ -21,6 +21,17 @@
     btn.setAttribute('title', label);
   }
 
+  function updateSoundButton() {
+    const btn = document.getElementById('sound-toggle-btn');
+    if (!btn || !App.ICONS) return;
+    const enabled = !(App.state.prefs && App.state.prefs.soundEffects === false);
+    btn.innerHTML = enabled ? App.ICONS.volume2 : App.ICONS.volumeX;
+    btn.setAttribute('aria-pressed', enabled ? 'true' : 'false');
+    btn.setAttribute('aria-label', enabled ? '微音效已开启（点击静音）' : '微音效已静音（点击开启）');
+    btn.setAttribute('title', enabled ? '静音微音效' : '开启微音效');
+    btn.classList.toggle('is-muted', !enabled);
+  }
+
   function renderAudioPopover() {
     const { state } = App;
     const popover = document.getElementById('audio-popover');
@@ -36,15 +47,21 @@
 
     if (!isOpen) return;
 
-    const prefs = state.prefs || { accent: 'en-US', rate: 1.0, autoSpeak: false };
+    const prefs = state.prefs || {
+      accent: 'en-US',
+      rate: 1.0,
+      autoSpeak: false,
+      soundEffects: true,
+      quizAutoNext: true
+    };
     const rate = Number(prefs.rate) || 1.0;
 
     popover.innerHTML = `
       <div class="popover-section">
-        <div class="popover-label">发音口音</div>
+        <div class="popover-label">发音口音（真人词典优先）</div>
         <div class="popover-pills">
-          <button type="button" class="popover-pill ${prefs.accent === 'en-US' ? 'active' : ''}" data-pref-accent="en-US">美音</button>
-          <button type="button" class="popover-pill ${prefs.accent === 'en-GB' ? 'active' : ''}" data-pref-accent="en-GB">英音</button>
+          <button type="button" class="popover-pill ${prefs.accent === 'en-US' ? 'active' : ''}" data-pref-accent="en-US">美音 US</button>
+          <button type="button" class="popover-pill ${prefs.accent === 'en-GB' ? 'active' : ''}" data-pref-accent="en-GB">英音 UK</button>
         </div>
       </div>
       <div class="popover-section">
@@ -55,10 +72,18 @@
           <button type="button" class="popover-pill ${Math.abs(rate - 1.2) < 0.01 ? 'active' : ''}" data-pref-rate="1.2">1.2x</button>
         </div>
       </div>
-      <div class="popover-section popover-toggle-row">
+      <div class="popover-section popover-toggle-list">
         <label class="popover-toggle" for="pref-autospeak-checkbox">
-          <span>翻卡/切卡自动朗读</span>
+          <span>翻面时自动朗读</span>
           <input type="checkbox" id="pref-autospeak-checkbox" ${prefs.autoSpeak ? 'checked' : ''}>
+        </label>
+        <label class="popover-toggle" for="pref-sfx-checkbox">
+          <span>微音效与触感反馈</span>
+          <input type="checkbox" id="pref-sfx-checkbox" ${prefs.soundEffects !== false ? 'checked' : ''}>
+        </label>
+        <label class="popover-toggle" for="pref-quiz-autonext-checkbox">
+          <span>答对自动切下一题</span>
+          <input type="checkbox" id="pref-quiz-autonext-checkbox" ${prefs.quizAutoNext !== false ? 'checked' : ''}>
         </label>
       </div>
     `;
@@ -80,6 +105,7 @@
     });
 
     updateThemeButton();
+    updateSoundButton();
     renderAudioPopover();
 
     if (state.tab === 'flashcard') {
@@ -282,6 +308,21 @@
   function bindEvents() {
     const { state } = App;
 
+    // Header: quick SFX mute toggle
+    const soundBtn = document.getElementById('sound-toggle-btn');
+    if (soundBtn) {
+      soundBtn.addEventListener('click', () => {
+        state.prefs.soundEffects = state.prefs.soundEffects === false;
+        App.savePrefs();
+        updateSoundButton();
+        if (state.prefs.soundEffects && typeof App.playSfx === 'function') {
+          App.playSfx('tick');
+        }
+        renderAudioPopover();
+        App.showToast(state.prefs.soundEffects ? '已开启微音效与触感' : '已静音微音效');
+      });
+    }
+
     // Header: theme toggle
     const themeBtn = document.getElementById('theme-toggle-btn');
     if (themeBtn) {
@@ -334,7 +375,21 @@
           state.prefs.autoSpeak = Boolean(e.target.checked);
           App.savePrefs();
           renderAudioPopover();
-          App.showToast(state.prefs.autoSpeak ? '已开启自动朗读' : '已关闭自动朗读');
+          App.showToast(state.prefs.autoSpeak ? '已开启翻面自动朗读' : '已关闭自动朗读');
+        } else if (e.target && e.target.id === 'pref-sfx-checkbox') {
+          state.prefs.soundEffects = Boolean(e.target.checked);
+          App.savePrefs();
+          updateSoundButton();
+          renderAudioPopover();
+          if (state.prefs.soundEffects && typeof App.playSfx === 'function') {
+            App.playSfx('tick');
+          }
+          App.showToast(state.prefs.soundEffects ? '已开启微音效与触感' : '已静音微音效');
+        } else if (e.target && e.target.id === 'pref-quiz-autonext-checkbox') {
+          state.prefs.quizAutoNext = Boolean(e.target.checked);
+          App.savePrefs();
+          renderAudioPopover();
+          App.showToast(state.prefs.quizAutoNext ? '答对后自动切下一题' : '已改为手动切换下一题');
         }
       });
     }
@@ -474,6 +529,27 @@
         render();
         return;
       }
+      if (e.target.closest('#fc-unmastered-toggle')) {
+        state.flashcard.mastery = state.flashcard.mastery === 'unmastered' ? 'all' : 'unmastered';
+        App.rebuildFlashcardDeck();
+        App.saveFlashcardState();
+        render();
+        App.showToast(state.flashcard.mastery === 'unmastered' ? '已聚焦：只刷未掌握词' : '已恢复全部状态');
+        return;
+      }
+      if (e.target.closest('#fc-filter-drawer-btn')) {
+        state.flashcard.filtersExpanded = !state.flashcard.filtersExpanded;
+        render();
+        return;
+      }
+      if (e.target.closest('#fc-reset-filters-btn')) {
+        state.flashcard.type = 'all';
+        state.flashcard.mastery = 'all';
+        App.rebuildFlashcardDeck();
+        App.saveFlashcardState();
+        render();
+        return;
+      }
       if (e.target.closest('#fc-shuffle-btn')) {
         App.shuffleFlashcardDeck();
         return;
@@ -490,6 +566,14 @@
         App.undoLastFlashcardRating();
         return;
       }
+      if (e.target.closest('#fc-retry-weak-btn')) {
+        if (typeof App.restartFlashcardWeakRound === 'function') App.restartFlashcardWeakRound();
+        return;
+      }
+      if (e.target.closest('#fc-restart-round-btn')) {
+        App.shuffleFlashcardDeck();
+        return;
+      }
       const rateBtn = e.target.closest('[data-rate]');
       if (rateBtn) {
         App.rateFlashcard(rateBtn.dataset.rate);
@@ -504,11 +588,32 @@
         render();
         return;
       }
+      if (e.target.closest('#quiz-unmastered-toggle')) {
+        state.quiz.mastery = state.quiz.mastery === 'unmastered' ? 'all' : 'unmastered';
+        App.rebuildQuizPool();
+        render();
+        return;
+      }
+      if (e.target.closest('#quiz-filter-drawer-btn')) {
+        state.quiz.filtersExpanded = !state.quiz.filtersExpanded;
+        render();
+        return;
+      }
       if (e.target.closest('#quiz-smart-toggle')) {
         state.quiz.smartMode = !state.quiz.smartMode;
         App.rebuildQuizPool();
         render();
         App.showToast(state.quiz.smartMode ? '四选一：已开启智能出题' : '四选一：已切换随机出题');
+        return;
+      }
+      if (e.target.closest('#quiz-wrong-retry-btn') || e.target.closest('#quiz-retry-wrong-btn')) {
+        if (typeof App.retryQuizWrongWords === 'function') App.retryQuizWrongWords();
+        return;
+      }
+      if (e.target.closest('#quiz-restart-btn') || e.target.closest('#quiz-shuffle-btn')) {
+        App.rebuildQuizPool();
+        render();
+        if (e.target.closest('#quiz-shuffle-btn')) App.showToast('已重新洗牌题目');
         return;
       }
       const quizOpt = e.target.closest('[data-quiz-opt]');
@@ -527,6 +632,33 @@
         state.spell.unit = spellUnit.dataset.spellUnit;
         App.rebuildSpellPool();
         render();
+        return;
+      }
+      if (e.target.closest('#spell-unmastered-toggle')) {
+        state.spell.mastery = state.spell.mastery === 'unmastered' ? 'all' : 'unmastered';
+        App.rebuildSpellPool();
+        render();
+        return;
+      }
+      if (e.target.closest('#spell-smart-toggle')) {
+        state.spell.smartMode = !state.spell.smartMode;
+        App.rebuildSpellPool();
+        render();
+        return;
+      }
+      if (e.target.closest('#spell-filter-drawer-btn')) {
+        state.spell.filtersExpanded = !state.spell.filtersExpanded;
+        render();
+        return;
+      }
+      if (e.target.closest('#spell-wrong-retry-btn') || e.target.closest('#spell-retry-wrong-btn')) {
+        if (typeof App.retrySpellWrongWords === 'function') App.retrySpellWrongWords();
+        return;
+      }
+      if (e.target.closest('#spell-restart-btn') || e.target.closest('#spell-shuffle-btn')) {
+        App.rebuildSpellPool();
+        render();
+        if (e.target.closest('#spell-shuffle-btn')) App.showToast('已重新洗牌听写词表');
         return;
       }
       if (e.target.closest('#spell-dictation-toggle')) {
@@ -577,6 +709,12 @@
         render();
         return;
       }
+      const examCount = e.target.closest('[data-exam-count]');
+      if (examCount) {
+        state.exam.wordCount = Number(examCount.dataset.examCount) || 20;
+        render();
+        return;
+      }
       if (e.target.closest('#exam-start-btn')) {
         App.startMockExam();
         return;
@@ -586,7 +724,22 @@
         const wId = examWordBtn.dataset.examWord;
         const optIdx = Number(examWordBtn.dataset.examOpt);
         state.exam.wordAnswers[wId] = optIdx;
-        render();
+        // In-place selection update without scroll jump
+        const qCard = examWordBtn.closest('.exam-q-card');
+        if (qCard) {
+          qCard.querySelectorAll(`[data-exam-word="${wId}"]`).forEach((btn) => {
+            btn.classList.toggle('selected', Number(btn.dataset.examOpt) === optIdx);
+          });
+        }
+        const barStrong = document.querySelector('.exam-sticky-bar span strong');
+        if (barStrong) {
+          const aw = Object.keys(state.exam.wordAnswers).length;
+          const as = state.exam.sentenceQuestions.filter(
+            (s) => (state.exam.sentenceInputs[s.id] || '').trim().length > 0
+          ).length;
+          barStrong.textContent = String(aw + as);
+        }
+        if (typeof App.playSfx === 'function') App.playSfx('tick');
         return;
       }
       if (e.target.closest('#exam-submit-btn') || e.target.closest('#exam-submit-bottom-btn')) {
@@ -596,8 +749,34 @@
           return;
         }
         state.exam.phase = 'result';
+        let wRight = 0;
+        for (const q of state.exam.wordQuestions) {
+          const sel = state.exam.wordAnswers[q.word.id];
+          if (sel !== undefined && q.options[sel] && q.options[sel].isCorrect) wRight++;
+        }
+        if (typeof App.playSfx === 'function') App.playSfx('complete');
         render();
         window.scrollTo(0, 0);
+        if (
+          state.exam.wordQuestions.length > 0 &&
+          wRight / state.exam.wordQuestions.length >= 0.85 &&
+          typeof App.launchCelebration === 'function'
+        ) {
+          App.launchCelebration();
+        }
+        return;
+      }
+      if (e.target.closest('#exam-send-wrong-btn')) {
+        const wrongIds = [];
+        for (const q of state.exam.wordQuestions) {
+          const sel = state.exam.wordAnswers[q.word.id];
+          if (!(sel !== undefined && q.options[sel] && q.options[sel].isCorrect)) {
+            wrongIds.push(q.word.id);
+          }
+        }
+        if (typeof App.loadCustomFlashcardDeck === 'function') {
+          App.loadCustomFlashcardDeck(wrongIds, `已载入 ${wrongIds.length} 个模拟考错词`);
+        }
         return;
       }
       const gradeBtn = e.target.closest('[data-grade-s]');
@@ -612,7 +791,28 @@
         return;
       }
 
+      // ---- Jump from Progress Unit Card to Flashcard ----
+      const jumpUnit = e.target.closest('[data-jump-unit]');
+      if (jumpUnit) {
+        state.flashcard.unit = jumpUnit.dataset.jumpUnit;
+        state.flashcard.mastery = 'all';
+        state.flashcard.type = 'all';
+        App.rebuildFlashcardDeck();
+        App.saveFlashcardState();
+        state.tab = 'flashcard';
+        render({ animate: true });
+        window.scrollTo({ top: 0 });
+        return;
+      }
+
       // ---- Sentence Practice Controls ----
+      if (e.target.closest('#sp-show-all-btn')) {
+        state.sentencePractice.unit = 'all';
+        state.sentencePractice.mastery = 'all';
+        App.rebuildSentencePool();
+        render();
+        return;
+      }
       const spUnit = e.target.closest('[data-sp-unit]');
       if (spUnit) {
         state.sentencePractice.unit = spUnit.dataset.spUnit;
@@ -752,13 +952,67 @@
         App.updateBrowseResultsOnly();
         return;
       }
+      const browseExToggle = e.target.closest('[data-browse-ex-toggle]');
+      if (browseExToggle) {
+        const wid = browseExToggle.dataset.browseExToggle;
+        if (!state.browse.expandedExamplesIds) state.browse.expandedExamplesIds = new Set();
+        if (state.browse.expandedExamplesIds.has(wid)) {
+          state.browse.expandedExamplesIds.delete(wid);
+        } else {
+          state.browse.expandedExamplesIds.add(wid);
+        }
+        // In-place re-render of only this browse card's example wrap
+        const card = browseExToggle.closest('.browse-item');
+        const wordObj = state.wordMap.get(wid);
+        if (card && wordObj) {
+          const wrap = browseExToggle.closest('.browse-examples-wrap');
+          const expanded = state.browse.expandedExamplesIds.has(wid);
+          const list = Array.isArray(wordObj.examples)
+            ? wordObj.examples.filter((x) => typeof x === 'string' && x.trim())
+            : [];
+          if (wrap && list.length > 0) {
+            wrap.innerHTML = `
+              <button type="button" class="browse-ex-toggle" data-browse-ex-toggle="${App.escapeHtml(wid)}" aria-expanded="${expanded ? 'true' : 'false'}">
+                ${App.ICONS.bookOpen || ''}
+                <span>${expanded ? '收起例句' : `原书例句 (${list.length})`}</span>
+                ${expanded ? (App.ICONS.chevronUp || '') : (App.ICONS.chevronDown || '')}
+              </button>
+              ${
+                expanded
+                  ? `<div class="examples-box browse-examples-box">
+                      ${list
+                        .map(
+                          (ex) => `
+                        <div class="example-item">
+                          <span class="example-text">${App.escapeHtml(ex)}</span>
+                          ${App.renderSpeakButton(ex, '', '朗读例句').replace('class="speak-btn"', 'class="speak-btn speak-btn-xs"')}
+                        </div>
+                      `
+                        )
+                        .join('')}
+                    </div>`
+                  : ''
+              }
+            `;
+          }
+        } else {
+          App.updateBrowseResultsOnly();
+        }
+        return;
+      }
       const browseRate = e.target.closest('[data-browse-rate]');
       if (browseRate) {
         const id = browseRate.dataset.browseRate;
         const st = browseRate.dataset.status;
         const current = App.getWordMastery(id);
-        App.setWordMastery(id, current === st ? null : st);
-        App.updateBrowseResultsOnly();
+        const nextSt = current === st ? 'unlearned' : st;
+        App.setWordMastery(id, nextSt === 'unlearned' ? null : nextSt);
+        if (typeof App.playSfx === 'function') App.playSfx('tick');
+        if (typeof App.patchBrowseWordCard === 'function') {
+          App.patchBrowseWordCard(id, nextSt);
+        } else {
+          App.updateBrowseResultsOnly();
+        }
         return;
       }
       const brEditBtn = e.target.closest('[data-browse-edit]');
@@ -1046,8 +1300,9 @@
       }
     });
 
-    // ---------- iOS IME-safe Composition & Input Events ----------
+    // ---------- iOS IME-safe Composition & Debounced Input Events ----------
     let isComposing = false;
+    let searchDebounceTimer = null;
 
     main.addEventListener('compositionstart', (e) => {
       if (e.target && e.target.id === 'browse-search-input') {
@@ -1058,6 +1313,7 @@
     main.addEventListener('compositionend', (e) => {
       if (e.target && e.target.id === 'browse-search-input') {
         isComposing = false;
+        clearTimeout(searchDebounceTimer);
         state.browse.search = e.target.value;
         state.browse.limit = 80;
         App.updateBrowseResultsOnly();
@@ -1072,7 +1328,12 @@
         if (e.isComposing || isComposing) return;
         state.browse.search = target.value;
         state.browse.limit = 80;
-        App.updateBrowseResultsOnly();
+        clearTimeout(searchDebounceTimer);
+        const clearEl = document.getElementById('browse-clear-search');
+        if (clearEl) clearEl.classList.toggle('hidden', !state.browse.search);
+        searchDebounceTimer = setTimeout(() => {
+          App.updateBrowseResultsOnly();
+        }, 120);
       } else if (target.id === 'spell-input') {
         state.spell.input = target.value;
       } else if (target.id === 'import-textarea') {
@@ -1134,14 +1395,14 @@
         return;
       }
 
-      if (state.tab === 'flashcard' && state.flashcard.order.length > 0) {
+      if (state.tab === 'flashcard' && state.flashcard.order.length > 0 && !state.flashcard.roundDone) {
         if (e.code === 'Space' || e.key === 'Enter') {
           e.preventDefault();
           App.toggleFlashcardFlip();
         } else if (e.key === '1' || e.key === 'ArrowLeft') {
           e.preventDefault();
           App.rateFlashcard('unknown');
-        } else if (e.key === '2' || e.key === 'ArrowDown') {
+        } else if (e.key === '2' || e.key === 'ArrowUp' || e.key === 'ArrowDown') {
           e.preventDefault();
           App.rateFlashcard('fuzzy');
         } else if (e.key === '3' || e.key === 'ArrowRight') {
@@ -1150,15 +1411,23 @@
         } else if (e.key === 'p' || e.key === 'P' || e.key === 'Backspace') {
           e.preventDefault();
           App.prevFlashcard();
-        } else if ((e.key === 'z' || e.key === 'Z') && state.flashcard.lastUndo) {
+        } else if ((e.key === 'z' || e.key === 'Z') && state.flashcard.undoStack && state.flashcard.undoStack.length > 0) {
           e.preventDefault();
           App.undoLastFlashcardRating();
+        } else if (e.key === 'e' || e.key === 'E') {
+          const word = state.wordMap.get(state.flashcard.order[state.flashcard.index]);
+          if (word && Array.isArray(word.examples) && word.examples.length > 0) {
+            App.speakEnglish(
+              word.examples[0],
+              document.querySelector('.flashcard-back .example-item .speak-btn')
+            );
+          }
         } else if (e.key === 's' || e.key === 'S' || e.key === 'r' || e.key === 'R') {
           const word = state.wordMap.get(state.flashcard.order[state.flashcard.index]);
           if (word) {
             const btnSelector = state.flashcard.flipped
-              ? '.flashcard-back .speak-btn'
-              : '.flashcard-front .speak-btn';
+              ? '.flashcard-back .fc-top .speak-btn'
+              : '.flashcard-front .fc-top .speak-btn';
             App.speakEnglish(
               word.en,
               document.querySelector(btnSelector) || document.querySelector('.flashcard-card .speak-btn')
@@ -1203,9 +1472,22 @@
     syncOnline();
 
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('./sw.js').catch(() => {
-        // Ignore registration error in unsupported contexts (e.g. file://)
-      });
+      navigator.serviceWorker
+        .register('./sw.js')
+        .then((reg) => {
+          reg.addEventListener('updatefound', () => {
+            const nw = reg.installing;
+            if (!nw) return;
+            nw.addEventListener('statechange', () => {
+              if (nw.state === 'installed' && navigator.serviceWorker.controller) {
+                App.showToast('发现新版本，下拉刷新或重启即可更新');
+              }
+            });
+          });
+        })
+        .catch(() => {
+          // Ignore registration error in unsupported contexts (e.g. file://)
+        });
     }
   }
 
@@ -1216,6 +1498,7 @@
     App.loadPrefs();
     App.applyTheme();
     updateThemeButton();
+    updateSoundButton();
     setupPWA();
     bindEvents();
     App.loadProgress();
@@ -1255,7 +1538,8 @@
   Object.assign(App, {
     render,
     renderAudioPopover,
-    updateThemeButton
+    updateThemeButton,
+    updateSoundButton
   });
 
   init();

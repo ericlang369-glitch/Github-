@@ -1,0 +1,1533 @@
+{
+  "unit": 4,
+  "words": [
+    {
+      "id": "u4-pickle",
+      "unit": 4,
+      "type": "plain",
+      "en": "pickle",
+      "ipa": "/ˈpɪkəl/",
+      "pos": "n.",
+      "note": "AmE",
+      "zh": "醋渍黄瓜（片）；腌黄瓜（片）"
+    },
+    {
+      "id": "u4-jar",
+      "unit": 4,
+      "type": "star",
+      "en": "jar",
+      "ipa": "/dʒɑː/",
+      "pos": "n.",
+      "zh": "（尤指盛食品的）玻璃罐"
+    },
+    {
+      "id": "u4-toss",
+      "unit": 4,
+      "type": "star",
+      "en": "toss",
+      "ipa": "/tɒs/",
+      "pos": "vt.",
+      "zh": "扔，掷，抛（尤指轻的东西）",
+      "examples": [
+        "She smiled at me, tossing her purse onto the chair."
+      ]
+    },
+    {
+      "id": "u4-fascinated",
+      "unit": 4,
+      "type": "star",
+      "en": "fascinated",
+      "ipa": "/ˈfæsɪneɪtɪd/",
+      "pos": "a.",
+      "zh": "着迷的；入迷的；极感兴趣的",
+      "examples": [
+        "As a child, I was often fascinated by the folk tales that my grandmother told me."
+      ]
+    },
+    {
+      "id": "u4-merry",
+      "unit": 4,
+      "type": "star",
+      "en": "merry",
+      "ipa": "/ˈmeri/",
+      "pos": "a.",
+      "zh": "令人愉快的；令人高兴的",
+      "examples": [
+        "My sister often sings merry songs when she cooks."
+      ]
+    },
+    {
+      "id": "u4-jingle",
+      "unit": 4,
+      "type": "plain",
+      "en": "jingle",
+      "ipa": "/ˈdʒɪŋɡəl/",
+      "pos": "n.",
+      "note": "[sing.]",
+      "zh": "（金属小物撞击发出的）叮当声",
+      "examples": [
+        "I heard the jingle of keys as my father opened the door."
+      ]
+    },
+    {
+      "id": "u4-gradually",
+      "unit": 4,
+      "type": "star",
+      "en": "gradually",
+      "ipa": "/ˈɡrædʒuəli/",
+      "pos": "ad.",
+      "zh": "逐渐地；逐步地",
+      "examples": [
+        "Gradually, I came to understand the lessons my parents had taught me."
+      ]
+    },
+    {
+      "id": "u4-mute",
+      "unit": 4,
+      "type": "plain",
+      "en": "mute",
+      "ipa": "/mjuːt/",
+      "pos": "vt. / a.",
+      "note": "vt.: fml.",
+      "zh": "vt. 使（声音）减弱；使（声音）消失；a. 缄默的；无声的；不愿说话的",
+      "examples": [
+        "The thick carpet muted the noise coming from the apartment below.",
+        "The kid looked at his father in a state of mute fear."
+      ]
+    },
+    {
+      "id": "u4-dull",
+      "unit": 4,
+      "type": "star",
+      "en": "dull",
+      "ipa": "/dʌl/",
+      "pos": "a.",
+      "zh": "1. 不清楚的；沉闷的 2. 无趣味的；不刺激的",
+      "examples": [
+        "The door made a dull sound when it closed.",
+        "Our family gatherings were often dull when my brother wasn't around."
+      ]
+    },
+    {
+      "id": "u4-thud",
+      "unit": 4,
+      "type": "plain",
+      "en": "thud",
+      "ipa": "/θʌd/",
+      "pos": "n.",
+      "zh": "（重物碰击其他东西时发出的）砰的一声",
+      "examples": [
+        "The book dropped down and hit the floor with a thud."
+      ]
+    },
+    {
+      "id": "u4-squat",
+      "unit": 4,
+      "type": "plain",
+      "en": "squat",
+      "ipa": "/skwɒt/",
+      "pos": "vi.",
+      "zh": "蹲",
+      "examples": [
+        "A little boy was squatting at the edge of the pool."
+      ]
+    },
+    {
+      "id": "u4-admire",
+      "unit": 4,
+      "type": "star",
+      "en": "admire",
+      "ipa": "/ədˈmaɪə/",
+      "pos": "vt.",
+      "zh": "1. 欣赏；观赏 2. 敬佩；钦佩",
+      "examples": [
+        "I would often sit beside my brother and admire his beautiful handwriting.",
+        "I admire Aunt Lucy for her strength."
+      ]
+    },
+    {
+      "id": "u4-copper",
+      "unit": 4,
+      "type": "star",
+      "en": "copper",
+      "ipa": "/ˈkɒpə/",
+      "pos": "a.",
+      "zh": "红棕色的"
+    },
+    {
+      "id": "u4-glint",
+      "unit": 4,
+      "type": "plain",
+      "en": "glint",
+      "ipa": "/ɡlɪnt/",
+      "pos": "vi.",
+      "zh": "闪烁；闪光",
+      "examples": [
+        "The sea glinted in the sun."
+      ]
+    },
+    {
+      "id": "u4-pirate",
+      "unit": 4,
+      "type": "star",
+      "en": "pirate",
+      "ipa": "/ˈpaɪrət/",
+      "pos": "n.",
+      "zh": "海盗",
+      "examples": [
+        "The pirates climbed up ropes to board the ship."
+      ]
+    },
+    {
+      "id": "u4-stack",
+      "unit": 4,
+      "type": "star",
+      "en": "stack",
+      "ipa": "/stæk/",
+      "pos": "v. / n.",
+      "note": "v.: also ~ up",
+      "zh": "v. （使）整齐地堆起；摞起；n. （叠放整齐的）一叠，一堆，一摞",
+      "examples": [
+        "My grandfather, who reads every day, has piles of books stacked on his desk.",
+        "My tutor gave me a stack of papers to review."
+      ]
+    },
+    {
+      "id": "u4-textile",
+      "unit": 4,
+      "type": "star",
+      "en": "textile",
+      "ipa": "/ˈtekstaɪl/",
+      "pos": "n.",
+      "zh": "纺织品",
+      "examples": [
+        "My city used to have a large textile industry."
+      ]
+    },
+    {
+      "id": "u4-mill",
+      "unit": 4,
+      "type": "star",
+      "en": "mill",
+      "ipa": "/mɪl/",
+      "pos": "n.",
+      "zh": "（生产棉纱、布匹、钢铁等的）工厂，制造厂",
+      "examples": [
+        "He is known for his in-depth knowledge of the operations of a steel mill."
+      ]
+    },
+    {
+      "id": "u4-counter",
+      "unit": 4,
+      "type": "star",
+      "en": "counter",
+      "ipa": "/ˈkaʊntə/",
+      "pos": "n.",
+      "zh": "柜台",
+      "examples": [
+        "This counter was designed for children and people in a wheelchair."
+      ]
+    },
+    {
+      "id": "u4-cashier",
+      "unit": 4,
+      "type": "star",
+      "en": "cashier",
+      "ipa": "/kæˈʃɪə/",
+      "pos": "n.",
+      "zh": "出纳员；收银员",
+      "examples": [
+        "The careless cashier forgot to give me my change."
+      ]
+    },
+    {
+      "id": "u4-grin",
+      "unit": 4,
+      "type": "star",
+      "en": "grin",
+      "ipa": "/ɡrɪn/",
+      "pos": "vi.",
+      "zh": "露齿而笑；咧着嘴笑",
+      "examples": [
+        "My grandpa grinned proudly as I handed him my admission letter."
+      ]
+    },
+    {
+      "id": "u4-deposit",
+      "unit": 4,
+      "type": "star",
+      "en": "deposit",
+      "ipa": "/dɪˈpɒzɪt/",
+      "pos": "n.",
+      "zh": "1. 存款 2. 订金；预付款",
+      "examples": [
+        "My parents would make a deposit into an account every month for my college tuition.",
+        "You might be asked to pay a deposit if you hire a car."
+      ]
+    },
+    {
+      "id": "u4-ice-cream-cone",
+      "unit": 4,
+      "type": "plain",
+      "en": "ice-cream cone",
+      "ipa": "/kəʊn/",
+      "pos": "n.",
+      "note": "IPA for cone only",
+      "zh": "（一份）蛋卷冰激凌；（放冰淇淋的）蛋卷筒"
+    },
+    {
+      "id": "u4-vanilla",
+      "unit": 4,
+      "type": "plain",
+      "en": "vanilla",
+      "ipa": "/vəˈnɪlə/",
+      "pos": "a.",
+      "zh": "香草味的"
+    },
+    {
+      "id": "u4-clerk",
+      "unit": 4,
+      "type": "star",
+      "en": "clerk",
+      "ipa": "/klɜːrk/",
+      "pos": "n.",
+      "note": "AmE",
+      "zh": "（商店的）售货员，店员",
+      "examples": [
+        "The clerk helped me to find the books that I needed."
+      ]
+    },
+    {
+      "id": "u4-parlor",
+      "unit": 4,
+      "type": "plain",
+      "en": "parlor",
+      "ipa": "/ˈpɑːlə/",
+      "pos": "n.",
+      "note": "BrE parlour",
+      "zh": "（某些商店的）店堂，馆",
+      "examples": [
+        "Betty had her hair cut at the beauty parlor downstairs."
+      ]
+    },
+    {
+      "id": "u4-nestle",
+      "unit": 4,
+      "type": "plain",
+      "en": "nestle",
+      "ipa": "/ˈnesəl/",
+      "pos": "v.",
+      "zh": "（使）安顿下来；舒适地躺下",
+      "examples": [
+        "Sarah lay there peacefully, the child nestling by her side."
+      ]
+    },
+    {
+      "id": "u4-palm",
+      "unit": 4,
+      "type": "star",
+      "en": "palm",
+      "ipa": "/pɑːm/",
+      "pos": "n.",
+      "zh": "手掌；掌部"
+    },
+    {
+      "id": "u4-nickel",
+      "unit": 4,
+      "type": "star",
+      "en": "nickel",
+      "ipa": "/ˈnɪkəl/",
+      "pos": "n.",
+      "zh": "（美国和加拿大的）五分硬币"
+    },
+    {
+      "id": "u4-dime",
+      "unit": 4,
+      "type": "star",
+      "en": "dime",
+      "ipa": "/daɪm/",
+      "pos": "n.",
+      "zh": "（美国和加拿大的）十分硬币"
+    },
+    {
+      "id": "u4-quarter",
+      "unit": 4,
+      "type": "star",
+      "en": "quarter",
+      "ipa": "/kwɔːtə/",
+      "pos": "n.",
+      "zh": "（美国和加拿大的）二十五分硬币"
+    },
+    {
+      "id": "u4-stare",
+      "unit": 4,
+      "type": "star",
+      "en": "stare",
+      "ipa": "/steə/",
+      "pos": "vi.",
+      "zh": "凝视；盯着看",
+      "examples": [
+        "She stared at the page for several minutes, trying to understand it."
+      ]
+    },
+    {
+      "id": "u4-spot",
+      "unit": 4,
+      "type": "star",
+      "en": "spot",
+      "ipa": "/spɒt/",
+      "pos": "n. / vt.",
+      "zh": "n. （尤指休闲的）地点，处所；vt. 看出；认出；辨认出",
+      "examples": [
+        "We found him sitting in a sunny spot in the garden.",
+        "If you spot any mistakes in the article, just mark them with a pencil."
+      ]
+    },
+    {
+      "id": "u4-lecture",
+      "unit": 4,
+      "type": "star",
+      "en": "lecture",
+      "ipa": "/ˈlektʃə/",
+      "pos": "vt.",
+      "zh": "教训；训斥；说教",
+      "examples": [
+        "He lectured his children on the dangers of smoking."
+      ]
+    },
+    {
+      "id": "u4-determination",
+      "unit": 4,
+      "type": "star",
+      "en": "determination",
+      "ipa": "/dɪˌtɜːmɪˈneɪʃən/",
+      "pos": "n.",
+      "zh": "决心；坚韧；毅力",
+      "examples": [
+        "No matter what career you choose, determination is essential for success."
+      ]
+    },
+    {
+      "id": "u4-perseverance",
+      "unit": 4,
+      "type": "star",
+      "en": "perseverance",
+      "ipa": "/ˌpɜːsɪˈvɪərəns/",
+      "pos": "n.",
+      "zh": "不屈不挠；坚持不懈",
+      "examples": [
+        "They reached the North Pole thanks to good planning and perseverance."
+      ]
+    },
+    {
+      "id": "u4-faith",
+      "unit": 4,
+      "type": "star",
+      "en": "faith",
+      "ipa": "/feɪθ/",
+      "pos": "n.",
+      "zh": "相信；信任",
+      "examples": [
+        "The public had faith in the government's ability to control the pandemic."
+      ]
+    },
+    {
+      "id": "u4-eloquently",
+      "unit": 4,
+      "type": "plain",
+      "en": "eloquently",
+      "ipa": "/ˈeləkwəntli/",
+      "pos": "ad.",
+      "zh": "雄辩地；有说服力地",
+      "examples": [
+        "In the TV interview, she spoke eloquently about the importance of protecting wild animals."
+      ]
+    },
+    {
+      "id": "u4-flowery",
+      "unit": 4,
+      "type": "plain",
+      "en": "flowery",
+      "ipa": "/ˈflaʊəri/",
+      "pos": "a.",
+      "zh": "（语言或文字）辞藻华丽的",
+      "examples": [
+        "In technical writing, clarity is more important than flowery language."
+      ]
+    },
+    {
+      "id": "u4-rough",
+      "unit": 4,
+      "type": "star",
+      "en": "rough",
+      "ipa": "/rʌf/",
+      "pos": "a.",
+      "zh": "1. 艰难的；艰苦的；令人不快的 2. （表面）不平滑的，粗糙的",
+      "examples": [
+        "Leaving home was rough at the beginning but things soon got much better.",
+        "The rough mountain road is full of stones and huge holes."
+      ]
+    },
+    {
+      "id": "u4-doggedly",
+      "unit": 4,
+      "type": "plain",
+      "en": "doggedly",
+      "ipa": "/ˈdɒɡɪdli/",
+      "pos": "ad.",
+      "zh": "坚持不懈地；顽强地",
+      "examples": [
+        "She would fight doggedly for her rights as the children's mother."
+      ]
+    },
+    {
+      "id": "u4-catsup",
+      "unit": 4,
+      "type": "plain",
+      "en": "catsup",
+      "ipa": "/ˈkætsʌp/",
+      "pos": "n.",
+      "note": "BrE ketchup",
+      "zh": "番茄酱"
+    },
+    {
+      "id": "u4-palatable",
+      "unit": 4,
+      "type": "plain",
+      "en": "palatable",
+      "ipa": "/ˈpælətəbəl/",
+      "pos": "a.",
+      "zh": "好吃的；可口的",
+      "examples": [
+        "Mother provides palatable meals for our family every day."
+      ]
+    },
+    {
+      "id": "u4-glisten",
+      "unit": 4,
+      "type": "plain",
+      "en": "glisten",
+      "ipa": "/ˈɡlɪsən/",
+      "pos": "vi.",
+      "zh": "（潮湿或油亮之物）闪光，闪耀",
+      "examples": [
+        "His forehead was glistening with sweat."
+      ]
+    },
+    {
+      "id": "u4-cuddle",
+      "unit": 4,
+      "type": "plain",
+      "en": "cuddle",
+      "ipa": "/ˈkʌdl/",
+      "pos": "v.",
+      "zh": "搂抱；拥抱",
+      "examples": [
+        "He took her in his arms and cuddled her."
+      ]
+    },
+    {
+      "id": "u4-whimper",
+      "unit": 4,
+      "type": "plain",
+      "en": "whimper",
+      "ipa": "/ˈwɪmpə/",
+      "pos": "vi.",
+      "zh": "呜咽；啜泣；抽噎地说",
+      "examples": [
+        "The dog whimpered pitifully next to the front door."
+      ]
+    },
+    {
+      "id": "u4-diaper",
+      "unit": 4,
+      "type": "plain",
+      "en": "diaper",
+      "ipa": "/ˈdaɪəpə/",
+      "pos": "vt. / n.",
+      "note": "n.: BrE nappy",
+      "zh": "vt. 给婴儿换尿布；n. 婴儿尿布"
+    },
+    {
+      "id": "u4-mist",
+      "unit": 4,
+      "type": "star",
+      "en": "mist",
+      "ipa": "/mɪst/",
+      "pos": "n.",
+      "note": "1: [sing.] (literary)",
+      "zh": "1. 使视线模糊的东西 2. 薄雾；雾气",
+      "examples": [
+        "He gazed at the scene through a mist of tears.",
+        "Nothing could be seen in the distance but dense white mist."
+      ]
+    },
+    {
+      "id": "u4-amazement",
+      "unit": 4,
+      "type": "star",
+      "en": "amazement",
+      "ipa": "/əˈmeɪzmənt/",
+      "pos": "n.",
+      "zh": "吃惊；惊奇",
+      "examples": [
+        "To everyone's amazement, he passed the test with a high score."
+      ]
+    },
+    {
+      "id": "u4-fistful",
+      "unit": 4,
+      "type": "star",
+      "en": "fistful",
+      "ipa": "/ˈfɪstfʊl/",
+      "pos": "n.",
+      "zh": "一把",
+      "examples": [
+        "He took out a fistful of coins and gave them to the clerk."
+      ]
+    },
+    {
+      "id": "u4-gamut",
+      "unit": 4,
+      "type": "plain",
+      "en": "gamut",
+      "ipa": "/ˈɡæmət/",
+      "pos": "n.",
+      "note": "[sing.]",
+      "zh": "全部可能性；整个范围",
+      "examples": [
+        "Sarah can play guitar in the entire gamut of styles."
+      ]
+    },
+    {
+      "id": "u4-choke",
+      "unit": 4,
+      "type": "star",
+      "en": "choke",
+      "ipa": "/tʃəʊk/",
+      "pos": "v. / vi.",
+      "zh": "v. （因情绪激动而）说不出话；（使）哽咽；vi. 窒息；呼吸困难",
+      "examples": [
+        "I was choked with excitement as I heard the news.",
+        "A man choked on food in the restaurant, and a waiter saved his life."
+      ]
+    },
+    {
+      "id": "u4-each-and-every",
+      "unit": 4,
+      "type": "phrase",
+      "en": "each and every",
+      "pos": "phr.",
+      "zh": "每一个，无例外（用于加强语气）",
+      "examples": [
+        "Firefighters face dangerous situations each and every day."
+      ]
+    },
+    {
+      "id": "u4-keep-sb-sth-out-of-sth",
+      "unit": 4,
+      "type": "phrase",
+      "en": "keep sb. / sth. out of sth.",
+      "pos": "phr.",
+      "zh": "（使）不参加；（使）不卷入；（使）置身于……之外",
+      "examples": [
+        "Saving money for emergencies can keep you out of financial trouble."
+      ]
+    },
+    {
+      "id": "u4-hold-sb-sth-back",
+      "unit": 4,
+      "type": "phrase",
+      "en": "hold sb. / sth. back",
+      "pos": "phr.",
+      "zh": "阻碍某人或某事发展",
+      "examples": [
+        "Nothing can hold you back if you believe in yourself."
+      ]
+    },
+    {
+      "id": "u4-rattle-around",
+      "unit": 4,
+      "type": "phrase",
+      "en": "rattle around",
+      "pos": "phr.",
+      "zh": "在（空荡的空间内常发出声响地）活动",
+      "examples": [
+        "The box is filled with small stones that rattle around inside."
+      ]
+    },
+    {
+      "id": "u4-get-there",
+      "unit": 4,
+      "type": "phrase",
+      "en": "get there",
+      "pos": "phr.",
+      "note": "infml.",
+      "zh": "将要获得成功",
+      "examples": [
+        "I'm sure he will get there sooner or later."
+      ]
+    },
+    {
+      "id": "u4-see-to-sb-sth",
+      "unit": 4,
+      "type": "phrase",
+      "en": "see to sb. / sth.",
+      "pos": "phr.",
+      "zh": "照料；处理",
+      "examples": [
+        "The nurse saw to her patients' needs with care and warmth."
+      ]
+    },
+    {
+      "id": "u4-be-gone",
+      "unit": 4,
+      "type": "phrase",
+      "en": "be gone",
+      "pos": "phr.",
+      "zh": "不在了；不见了",
+      "examples": [
+        "I found my notebook was gone after coming back to my seat."
+      ]
+    },
+    {
+      "id": "u4-a-lump-in-to-sb-s-throat",
+      "unit": 4,
+      "type": "phrase",
+      "en": "a lump in / to sb.'s throat",
+      "pos": "phr.",
+      "zh": "某人喉咙哽住；某人哽咽欲泣",
+      "examples": [
+        "There was a lump in my throat as I saw my grandmother packing her bags."
+      ]
+    },
+    {
+      "id": "u4-lay-sb-off",
+      "unit": 4,
+      "type": "phrase",
+      "en": "lay sb. off",
+      "pos": "phr.",
+      "zh": "（因工作不多而）解雇",
+      "examples": [
+        "The car factory laid many employees off due to falling orders."
+      ]
+    },
+    {
+      "id": "u4-to-the-contrary",
+      "unit": 4,
+      "type": "phrase",
+      "en": "to the contrary",
+      "pos": "phr.",
+      "zh": "相反",
+      "examples": [
+        "He had no bad intentions; to the contrary, he wanted to help you."
+      ]
+    },
+    {
+      "id": "u4-way-out",
+      "unit": 4,
+      "type": "phrase",
+      "en": "way out",
+      "pos": "phr.",
+      "zh": "出路；摆脱困境的办法",
+      "examples": [
+        "She had many problems and couldn't see a way out."
+      ]
+    },
+    {
+      "id": "u4-cell",
+      "unit": 4,
+      "type": "star",
+      "en": "cell",
+      "ipa": "/sel/",
+      "pos": "n.",
+      "zh": "细胞",
+      "examples": [
+        "I saw the structure of the cells under the microscope."
+      ]
+    },
+    {
+      "id": "u4-embody",
+      "unit": 4,
+      "type": "plain",
+      "en": "embody",
+      "ipa": "/ɪmˈbɒdi/",
+      "pos": "vt.",
+      "zh": "体现（思想或品质）",
+      "examples": [
+        "The story of Hua Mulan embodies Chinese people's love for their family and country."
+      ]
+    },
+    {
+      "id": "u4-moral",
+      "unit": 4,
+      "type": "star",
+      "en": "moral",
+      "ipa": "/ˈmɒrəl/",
+      "pos": "a.",
+      "note": "only before noun",
+      "zh": "道德（上）的",
+      "examples": [
+        "Honesty is one of the key moral principles in Chinese culture."
+      ]
+    },
+    {
+      "id": "u4-uphold",
+      "unit": 4,
+      "type": "plain",
+      "en": "uphold",
+      "ipa": "/ʌpˈhəʊld/",
+      "pos": "vt.",
+      "forms": "(upheld, upheld)",
+      "zh": "支持，维护（法规、制度或原则）",
+      "examples": [
+        "As an athlete, she upholds the Olympic values of excellence, friendship, and respect."
+      ]
+    },
+    {
+      "id": "u4-filial",
+      "unit": 4,
+      "type": "plain",
+      "en": "filial",
+      "ipa": "/ˈfɪliəl/",
+      "pos": "a.",
+      "note": "fml.",
+      "zh": "子女的；孝顺的",
+      "examples": [
+        "Understanding of filial duty can vary across cultures."
+      ]
+    },
+    {
+      "id": "u4-piety",
+      "unit": 4,
+      "type": "plain",
+      "en": "piety",
+      "ipa": "/ˈpaɪəti/",
+      "pos": "n.",
+      "zh": "虔诚；虔敬",
+      "examples": [
+        "People may express their piety for their parents in different ways."
+      ]
+    },
+    {
+      "id": "u4-romantic",
+      "unit": 4,
+      "type": "star",
+      "en": "romantic",
+      "ipa": "/rəʊˈmæntɪk/",
+      "pos": "a.",
+      "zh": "关于爱情的",
+      "examples": [
+        "Liang Shanbo and Zhu Yingtai is a famous Chinese romantic story."
+      ]
+    },
+    {
+      "id": "u4-compile",
+      "unit": 4,
+      "type": "plain",
+      "en": "compile",
+      "ipa": "/kəmˈpaɪl/",
+      "pos": "vt.",
+      "zh": "编写；编纂；编制",
+      "examples": [
+        "They are compiling a dictionary of Chinese words borrowed from other languages."
+      ]
+    },
+    {
+      "id": "u4-handbook",
+      "unit": 4,
+      "type": "star",
+      "en": "handbook",
+      "ipa": "/ˈhændbʊk/",
+      "pos": "n.",
+      "zh": "手册；指南",
+      "examples": [
+        "This handbook helps freshmen use the library's resources."
+      ]
+    },
+    {
+      "id": "u4-descendant",
+      "unit": 4,
+      "type": "star",
+      "en": "descendant",
+      "ipa": "/dɪˈsendənt/",
+      "pos": "n.",
+      "zh": "后代；后裔",
+      "examples": [
+        "Ann is proud that she is a descendant of a royal family."
+      ]
+    },
+    {
+      "id": "u4-accumulate",
+      "unit": 4,
+      "type": "star",
+      "en": "accumulate",
+      "ipa": "/əˈkjuːmjuleɪt/",
+      "pos": "vt.",
+      "zh": "积累；积聚",
+      "examples": [
+        "They worked hard and accumulated a great fortune in a short period of time."
+      ]
+    },
+    {
+      "id": "u4-classic",
+      "unit": 4,
+      "type": "star",
+      "en": "classic",
+      "ipa": "/ˈklæsɪk/",
+      "pos": "n.",
+      "zh": "名著；经典作品；杰作",
+      "examples": [
+        "Romance of the Three Kingdoms is one of the classics of Chinese literature."
+      ]
+    },
+    {
+      "id": "u4-instill",
+      "unit": 4,
+      "type": "plain",
+      "en": "instill",
+      "ipa": "/ɪnˈstɪl/",
+      "pos": "vt.",
+      "note": "BrE instil",
+      "zh": "逐渐灌输，培养（思想、行为方式或感受）",
+      "examples": [
+        "The teacher instilled a passion for learning into all her students."
+      ]
+    },
+    {
+      "id": "u4-opium",
+      "unit": 4,
+      "type": "plain",
+      "en": "opium",
+      "ipa": "/ˈəʊpiəm/",
+      "pos": "n.",
+      "zh": "鸦片"
+    },
+    {
+      "id": "u4-forbid",
+      "unit": 4,
+      "type": "star",
+      "en": "forbid",
+      "ipa": "/fəˈbɪd/",
+      "pos": "vt.",
+      "forms": "(forbade, forbidden)",
+      "zh": "禁止；不许",
+      "examples": [
+        "The law strictly forbids the trade in wild animals."
+      ]
+    },
+    {
+      "id": "u4-advocate",
+      "unit": 4,
+      "type": "star",
+      "en": "advocate",
+      "ipa": "/ˈædvəkeɪt/",
+      "pos": "v.",
+      "zh": "主张；拥护；鼓吹",
+      "examples": [
+        "The manager strongly advocates investing in renewable energy next year."
+      ]
+    },
+    {
+      "id": "u4-interpreter",
+      "unit": 4,
+      "type": "star",
+      "en": "interpreter",
+      "ipa": "/ɪnˈtɜːprɪtə/",
+      "pos": "n.",
+      "zh": "口译者",
+      "examples": [
+        "The only way we could figure out what they were saying was through an interpreter."
+      ]
+    },
+    {
+      "id": "u4-diplomat",
+      "unit": 4,
+      "type": "star",
+      "en": "diplomat",
+      "ipa": "/ˈdɪpləmæt/",
+      "pos": "n.",
+      "zh": "外交官；外交家",
+      "examples": [
+        "The diplomat played a key part in building the ties between different countries."
+      ]
+    },
+    {
+      "id": "u4-core-values",
+      "unit": 4,
+      "type": "phrase",
+      "en": "core values",
+      "pos": "phr.",
+      "zh": "核心价值观",
+      "examples": [
+        "College students should always bear the core values of Chinese culture in mind."
+      ]
+    },
+    {
+      "id": "u4-care-for-sb-sth",
+      "unit": 4,
+      "type": "phrase",
+      "en": "care for sb. / sth.",
+      "pos": "phr.",
+      "zh": "照看，照料（不能自理的人）",
+      "examples": [
+        "He is willing to help and care for other people."
+      ]
+    },
+    {
+      "id": "u4-code-of-conduct",
+      "unit": 4,
+      "type": "phrase",
+      "en": "code of conduct",
+      "pos": "phr.",
+      "zh": "行为准则；行为规范",
+      "examples": [
+        "The company violated its own code of conduct on privacy."
+      ]
+    },
+    {
+      "id": "u4-carry-sth-forward",
+      "unit": 4,
+      "type": "phrase",
+      "en": "carry sth. forward",
+      "pos": "phr.",
+      "zh": "成功地进行某事",
+      "examples": [
+        "The new leader promised to carry forward the good work done so far."
+      ]
+    },
+    {
+      "id": "u4-scientific",
+      "unit": 4,
+      "type": "star",
+      "en": "scientific",
+      "ipa": "/ˌsaɪənˈtɪfɪk/",
+      "pos": "a.",
+      "note": "no comparative",
+      "zh": "科学（上）的",
+      "examples": [
+        "A great number of scientific studies have proved the importance of early childhood experiences."
+      ]
+    },
+    {
+      "id": "u4-conclude",
+      "unit": 4,
+      "type": "star",
+      "en": "conclude",
+      "ipa": "/kənˈkluːd/",
+      "pos": "vt.",
+      "zh": "1. 作出……结论；推断出 2. 完成；结束",
+      "examples": [
+        "The study concluded that education by parents plays a key role in children's growth.",
+        "They hope to conclude their work within three months."
+      ]
+    },
+    {
+      "id": "u4-narrative",
+      "unit": 4,
+      "type": "star",
+      "en": "narrative",
+      "ipa": "/ˈnærətɪv/",
+      "pos": "n.",
+      "zh": "故事；叙述",
+      "examples": [
+        "This narrative describes events in a family over two centuries."
+      ]
+    },
+    {
+      "id": "u4-self-esteem",
+      "unit": 4,
+      "type": "plain",
+      "en": "self-esteem",
+      "ipa": "/ˌself ɪˈstiːm/",
+      "pos": "n.",
+      "zh": "自尊（心）",
+      "examples": [
+        "Parents should praise their children often to build their self-esteem."
+      ]
+    },
+    {
+      "id": "u4-predictor",
+      "unit": 4,
+      "type": "star",
+      "en": "predictor",
+      "ipa": "/prɪˈdɪktə/",
+      "pos": "n.",
+      "note": "fml.",
+      "zh": "预测器；预示物；预报性的事物",
+      "examples": [
+        "Recent studies show that personality is not the best predictor of job performance."
+      ]
+    },
+    {
+      "id": "u4-refine",
+      "unit": 4,
+      "type": "star",
+      "en": "refine",
+      "ipa": "/rɪˈfaɪn/",
+      "pos": "vt.",
+      "zh": "（逐步）改进，完善",
+      "examples": [
+        "The teacher has been constantly refining her teaching methods."
+      ]
+    },
+    {
+      "id": "u4-odds",
+      "unit": 4,
+      "type": "star",
+      "en": "odds",
+      "ipa": "/ɒdz/",
+      "pos": "n.",
+      "note": "[pl.]",
+      "zh": "（事情发生的）可能性",
+      "examples": [
+        "The odds of getting high grades without studying hard are very low."
+      ]
+    },
+    {
+      "id": "u4-embarrassed",
+      "unit": 4,
+      "type": "star",
+      "en": "embarrassed",
+      "ipa": "/ɪmˈbærəst/",
+      "pos": "a.",
+      "zh": "难堪的；尴尬的",
+      "examples": [
+        "After a lot of practice, I no longer get embarrassed while speaking in public."
+      ]
+    },
+    {
+      "id": "u4-turn-out",
+      "unit": 4,
+      "type": "phrase",
+      "en": "turn out",
+      "pos": "phr.",
+      "zh": "最后结果是；最终成为",
+      "examples": [
+        "I was a bit doubtful at first, but it turned out to be a really good idea."
+      ]
+    },
+    {
+      "id": "u4-the-bottom-line",
+      "unit": 4,
+      "type": "phrase",
+      "en": "the bottom line",
+      "pos": "phr.",
+      "zh": "要旨；最重要的事",
+      "examples": [
+        "The bottom line is that people want to work in a place where they feel valued."
+      ]
+    },
+    {
+      "id": "u4-bounce-back",
+      "unit": 4,
+      "type": "phrase",
+      "en": "bounce back",
+      "pos": "phr.",
+      "zh": "恢复健康；恢复元气；重整旗鼓",
+      "examples": [
+        "There are always ways to bounce back from failure."
+      ]
+    },
+    {
+      "id": "u4-origin",
+      "unit": 4,
+      "type": "star",
+      "en": "origin",
+      "ipa": "/ˈɒrɪdʒɪn/",
+      "pos": "n.",
+      "zh": "1. 出身；血统；族裔 2. 起源；起因",
+      "examples": [
+        "After moving abroad, they never forgot the customs of their country of origin.",
+        "He is interested in theories about the origins of the universe."
+      ]
+    },
+    {
+      "id": "u4-impact",
+      "unit": 4,
+      "type": "star",
+      "en": "impact",
+      "ipa": "/ˈɪmpækt/",
+      "pos": "n.",
+      "zh": "作用；影响",
+      "examples": [
+        "This conversation with my grandfather had a big impact on my life."
+      ]
+    },
+    {
+      "id": "u4-sibling",
+      "unit": 4,
+      "type": "plain",
+      "en": "sibling",
+      "ipa": "/ˈsɪblɪŋ/",
+      "pos": "n.",
+      "note": "fml.",
+      "zh": "兄弟；姊妹",
+      "examples": [
+        "Our personalities can be greatly influenced by our relationships with our siblings."
+      ]
+    },
+    {
+      "id": "u4-world-view",
+      "unit": 4,
+      "type": "plain",
+      "en": "world view",
+      "pos": "n.",
+      "note": "[usu. sing.]",
+      "zh": "世界观",
+      "examples": [
+        "Childhood has an important impact on a person's world view."
+      ]
+    },
+    {
+      "id": "u4-disturb",
+      "unit": 4,
+      "type": "star",
+      "en": "disturb",
+      "ipa": "/dɪˈstɜːb/",
+      "pos": "vt.",
+      "zh": "1. 干扰，扰乱（常态） 2. 打断；使中断",
+      "examples": [
+        "Cutting down rainforests disturbs the Earth's balance.",
+        "It is not polite to disturb others in the middle of a meeting."
+      ]
+    },
+    {
+      "id": "u4-anxiety",
+      "unit": 4,
+      "type": "star",
+      "en": "anxiety",
+      "ipa": "/æŋˈzaɪəti/",
+      "pos": "n.",
+      "zh": "焦虑；不安；担心",
+      "examples": [
+        "There is growing anxiety among the public over the city's air quality."
+      ]
+    },
+    {
+      "id": "u4-depression",
+      "unit": 4,
+      "type": "star",
+      "en": "depression",
+      "ipa": "/dɪˈpreʃən/",
+      "pos": "n.",
+      "zh": "忧郁；沮丧；消沉",
+      "examples": [
+        "After losing his job, my brother spent some time getting over his depression."
+      ]
+    },
+    {
+      "id": "u4-mood",
+      "unit": 4,
+      "type": "star",
+      "en": "mood",
+      "ipa": "/muːd/",
+      "pos": "n.",
+      "zh": "心情；心境；情绪",
+      "examples": [
+        "Winning the football match put him in a confident mood."
+      ]
+    },
+    {
+      "id": "u4-disorder",
+      "unit": 4,
+      "type": "star",
+      "en": "disorder",
+      "ipa": "/dɪsˈɔːdə/",
+      "pos": "n.",
+      "note": "medical",
+      "zh": "失调；紊乱；疾病",
+      "examples": [
+        "This club provides help for students with mental disorders."
+      ]
+    },
+    {
+      "id": "u4-personality",
+      "unit": 4,
+      "type": "star",
+      "en": "personality",
+      "ipa": "/ˌpɜːsəˈnæləti/",
+      "pos": "n.",
+      "zh": "个性；性格",
+      "examples": [
+        "The environment that children grow up in can influence their personalities."
+      ]
+    },
+    {
+      "id": "u4-conflict",
+      "unit": 4,
+      "type": "star",
+      "en": "conflict",
+      "ipa": "/ˈkɒnflɪkt/",
+      "pos": "n.",
+      "zh": "（意见等的）抵触，冲突，矛盾",
+      "examples": [
+        "There was conflict between John and his parents over his career choice."
+      ]
+    },
+    {
+      "id": "u4-consistently",
+      "unit": 4,
+      "type": "star",
+      "en": "consistently",
+      "ipa": "/kənˈsɪstəntli/",
+      "pos": "ad.",
+      "zh": "一贯地；始终",
+      "examples": [
+        "Children whose parents consistently support them are more confident."
+      ]
+    },
+    {
+      "id": "u4-dispute",
+      "unit": 4,
+      "type": "star",
+      "en": "dispute",
+      "ipa": "/dɪˈspjuːt/",
+      "pos": "n.",
+      "zh": "争议；争论；纠纷",
+      "examples": [
+        "The company got into a dispute over the use of their logo."
+      ]
+    },
+    {
+      "id": "u4-unstable",
+      "unit": 4,
+      "type": "star",
+      "en": "unstable",
+      "ipa": "/ʌnˈsteɪbəl/",
+      "pos": "a.",
+      "zh": "不稳定的；易变的；动荡不定的",
+      "examples": [
+        "It's often difficult for people in unstable situations to trust others."
+      ]
+    },
+    {
+      "id": "u4-untrustworthy",
+      "unit": 4,
+      "type": "plain",
+      "en": "untrustworthy",
+      "ipa": "/ʌnˈtrʌstˌwɜːði/",
+      "pos": "a.",
+      "zh": "不能信赖的；不值得信任的",
+      "examples": [
+        "This is the most biased and untrustworthy online review I've ever read."
+      ]
+    },
+    {
+      "id": "u4-damage",
+      "unit": 4,
+      "type": "star",
+      "en": "damage",
+      "ipa": "/ˈdæmɪdʒ/",
+      "pos": "n.",
+      "zh": "1. 损害；伤害 2. （有形的）损坏，破坏，损失",
+      "examples": [
+        "The quarrel caused some damage to their friendship.",
+        "The car accident caused permanent damage to his left leg."
+      ]
+    },
+    {
+      "id": "u4-perpetuate",
+      "unit": 4,
+      "type": "plain",
+      "en": "perpetuate",
+      "ipa": "/pəˈpetʃueɪt/",
+      "pos": "vt.",
+      "zh": "使持续，使长久（尤指不好的事物）",
+      "examples": [
+        "Rising prices will perpetuate the problems faced by the poor."
+      ]
+    },
+    {
+      "id": "u4-cultivate",
+      "unit": 4,
+      "type": "star",
+      "en": "cultivate",
+      "ipa": "/ˈkʌltɪveɪt/",
+      "pos": "vt.",
+      "zh": "（为了利益）与……交往；结交（朋友）",
+      "examples": [
+        "She tried to cultivate good relationships with her neighbors."
+      ]
+    },
+    {
+      "id": "u4-suspicion",
+      "unit": 4,
+      "type": "star",
+      "en": "suspicion",
+      "ipa": "/səˈspɪʃən/",
+      "pos": "n.",
+      "zh": "怀疑；嫌疑",
+      "examples": [
+        "Don't judge others out of suspicion or emotion."
+      ]
+    },
+    {
+      "id": "u4-hesitant",
+      "unit": 4,
+      "type": "star",
+      "en": "hesitant",
+      "ipa": "/ˈhezɪtənt/",
+      "pos": "a.",
+      "zh": "犹豫的；迟疑的；有疑虑的",
+      "examples": [
+        "He was hesitant to make the choice until his parents came back."
+      ]
+    },
+    {
+      "id": "u4-perceive",
+      "unit": 4,
+      "type": "star",
+      "en": "perceive",
+      "ipa": "/pəˈsiːv/",
+      "pos": "vt.",
+      "note": "written",
+      "zh": "（以某种方式）看待，理解",
+      "examples": [
+        "She was perceived as the most promising child in the family."
+      ]
+    },
+    {
+      "id": "u4-supportive",
+      "unit": 4,
+      "type": "star",
+      "en": "supportive",
+      "ipa": "/səˈpɔːtɪv/",
+      "pos": "a.",
+      "zh": "支持的；给予帮助（鼓励）的",
+      "examples": [
+        "A supportive relationship makes people stronger in the face of difficulties."
+      ]
+    },
+    {
+      "id": "u4-talent",
+      "unit": 4,
+      "type": "star",
+      "en": "talent",
+      "ipa": "/ˈtælənt/",
+      "pos": "n.",
+      "zh": "天资；天赋；才能",
+      "examples": [
+        "She has inherited her mother's talent for art and literature."
+      ]
+    },
+    {
+      "id": "u4-grounded",
+      "unit": 4,
+      "type": "star",
+      "en": "grounded",
+      "ipa": "/ˈɡraʊndɪd/",
+      "pos": "a.",
+      "zh": "（对生活）持有理智和现实态度的",
+      "examples": [
+        "His family keeps him grounded whenever he becomes too excited."
+      ]
+    },
+    {
+      "id": "u4-criticism",
+      "unit": 4,
+      "type": "star",
+      "en": "criticism",
+      "ipa": "/ˈkrɪtɪsɪzəm/",
+      "pos": "n.",
+      "zh": "批评；批判；指责",
+      "examples": [
+        "The actor's behavior resulted in a storm of criticism."
+      ]
+    },
+    {
+      "id": "u4-flaw",
+      "unit": 4,
+      "type": "star",
+      "en": "flaw",
+      "ipa": "/flɔː/",
+      "pos": "n.",
+      "zh": "瑕疵；缺点",
+      "examples": [
+        "The engineer soon found all the flaws in the software."
+      ]
+    },
+    {
+      "id": "u4-consequence",
+      "unit": 4,
+      "type": "star",
+      "en": "consequence",
+      "ipa": "/ˈkɒnsɪkwəns/",
+      "pos": "n.",
+      "zh": "后果",
+      "examples": [
+        "Quarrels between parents may have negative consequences for a child's happiness."
+      ]
+    },
+    {
+      "id": "u4-reverse",
+      "unit": 4,
+      "type": "star",
+      "en": "reverse",
+      "ipa": "/rɪˈvɜːs/",
+      "pos": "vt.",
+      "zh": "推翻，彻底改变（决定、判决、过程等）",
+      "examples": [
+        "Great efforts are needed to reverse the decline in sales."
+      ]
+    },
+    {
+      "id": "u4-heal",
+      "unit": 4,
+      "type": "star",
+      "en": "heal",
+      "ipa": "/hiːl/",
+      "pos": "v.",
+      "note": "also ~ up",
+      "zh": "（使）（伤口或断骨）长好，愈合",
+      "examples": [
+        "It may take two months for my leg to heal properly."
+      ]
+    },
+    {
+      "id": "u4-make-ones-way",
+      "unit": 4,
+      "type": "phrase",
+      "en": "make one's way",
+      "pos": "phr.",
+      "zh": "（在工作、活动、职业等中）逐步取得成功",
+      "examples": [
+        "She is beginning to make her way as a lawyer."
+      ]
+    },
+    {
+      "id": "u4-relate-to",
+      "unit": 4,
+      "type": "phrase",
+      "en": "relate to",
+      "pos": "phr.",
+      "zh": "（对别人的问题、处境等）认同，理解",
+      "examples": [
+        "I can relate to Jim's anxiety about the future."
+      ]
+    },
+    {
+      "id": "u4-engage-with-sb-sth",
+      "unit": 4,
+      "type": "phrase",
+      "en": "engage with sb. / sth.",
+      "pos": "phr.",
+      "zh": "与某人或某事物建立密切关系",
+      "examples": [
+        "It's important for parents to engage with their kids."
+      ]
+    },
+    {
+      "id": "u4-keep-sb-at-a-distance",
+      "unit": 4,
+      "type": "phrase",
+      "en": "keep sb. at a distance",
+      "pos": "phr.",
+      "zh": "和某人保持距离",
+      "examples": [
+        "You'd better keep them at a distance because they're very selfish."
+      ]
+    }
+  ],
+  "sentences": []
+}

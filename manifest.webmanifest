@@ -1,13 +1,13 @@
 {
-  "name": "英语期中背单词",
+  "name": "大学英语背单词",
   "short_name": "背单词",
-  "description": "英语期中复习背单词、拼写听写与中译英自测工具（支持离线使用）",
+  "description": "极简大学英语背单词、闪卡刷词、拼写听写、模拟考与例句点读工具（支持离线使用）",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#F7F8FA",
-  "theme_color": "#FFFFFF",
+  "background_color": "#F5F5F7",
+  "theme_color": "#F5F5F7",
   "lang": "zh-CN",
   "icons": [
     {

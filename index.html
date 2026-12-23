@@ -4,14 +4,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#FFFFFF">
+  <meta name="theme-color" content="#F5F5F7">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="背单词">
-  <title>英语期中背单词</title>
+  <title>大学英语背单词</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
   <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="preload" href="./assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
@@ -20,19 +22,21 @@
       <div class="header-inner">
         <div class="brand">
           <span class="brand-dot" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="4" y="3.5" width="16" height="17" rx="3.5" />
-              <path d="M8.4 16L11.6 8.6L14.8 16" />
-              <path d="M9.5 13.7H13.7" />
-              <circle cx="16.4" cy="8.2" r="1.15" fill="currentColor" stroke="none" />
-            </svg>
+            <img src="./icons/icon.svg" alt="" width="24" height="24" class="brand-icon-img">
           </span>
-          <h1 class="brand-title">英语期中背单词</h1>
+          <h1 class="brand-title">大学英语背单词</h1>
         </div>
         <div class="header-right">
-          <span id="offline-badge" class="offline-badge hidden">离线模式</span>
-          <button type="button" id="audio-settings-btn" class="icon-btn" aria-label="语音设置" aria-expanded="false" aria-controls="audio-popover" title="语音设置">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <span id="offline-badge" class="offline-badge hidden">离线</span>
+          <button type="button" id="sound-toggle-btn" class="icon-btn" aria-label="音效开关" aria-pressed="true" title="微音效开关">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+            </svg>
+          </button>
+          <button type="button" id="audio-settings-btn" class="icon-btn" aria-label="语音与体验设置" aria-expanded="false" aria-controls="audio-popover" title="语音与体验设置">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M4 7H14" />
               <path d="M18 7H20" />
               <circle cx="16" cy="7" r="2" />
@@ -42,12 +46,12 @@
             </svg>
           </button>
           <button type="button" id="theme-toggle-btn" class="icon-btn" aria-label="切换主题" title="切换主题">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M20.2 14.4A8.5 8.5 0 1 1 9.6 3.8a6.8 6.8 0 0 0 10.6 10.6Z" />
             </svg>
           </button>
           <span id="header-progress-pill" class="progress-pill">
-            <svg class="bars-spinner" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <svg class="bars-spinner" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
               <line x1="12" y1="2.5" x2="12" y2="6.5" transform="rotate(0 12 12)" />
               <line x1="12" y1="2.5" x2="12" y2="6.5" transform="rotate(30 12 12)" />
               <line x1="12" y1="2.5" x2="12" y2="6.5" transform="rotate(60 12 12)" />
@@ -64,7 +68,7 @@
             <span>加载中</span>
           </span>
         </div>
-        <div id="audio-popover" class="audio-popover hidden" role="dialog" aria-label="语音设置"></div>
+        <div id="audio-popover" class="audio-popover hidden" role="dialog" aria-label="语音与体验设置"></div>
       </div>
     </header>
 
@@ -73,19 +77,19 @@
         <div class="sk-panel">
           <div class="sk-row">
             <span class="sk-block sk-pill" style="width:74px;"></span>
-            <span class="sk-block sk-pill" style="width:68px;"></span>
-            <span class="sk-block sk-pill" style="width:68px;"></span>
-            <span class="sk-block sk-pill" style="width:68px;"></span>
+            <span class="sk-block sk-pill" style="width:88px;"></span>
+            <span class="sk-block sk-pill" style="width:64px;"></span>
+            <span class="sk-block sk-pill" style="width:64px;"></span>
           </div>
           <div class="sk-row">
-            <span class="sk-block sk-select" style="width:108px;"></span>
-            <span class="sk-block sk-select" style="width:96px;"></span>
-            <span class="sk-block sk-pill" style="width:92px;"></span>
+            <span class="sk-block sk-select" style="width:112px;"></span>
+            <span class="sk-block sk-pill" style="width:84px;"></span>
+            <span class="sk-block sk-pill" style="width:68px;"></span>
           </div>
         </div>
         <div class="sk-meta">
-          <span class="sk-block sk-line" style="width:88px;"></span>
-          <span class="sk-block sk-line" style="width:116px;"></span>
+          <span class="sk-block sk-line" style="width:92px;"></span>
+          <span class="sk-block sk-line" style="width:126px;"></span>
         </div>
         <div class="sk-card">
           <div class="sk-card-top">
@@ -115,10 +119,10 @@
       <button type="button" class="nav-btn active" data-tab="flashcard">
         <span class="nav-icon" aria-hidden="true">
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-            <rect class="icon-duotone" x="5" y="4" width="14" height="16" rx="2.75" />
-            <rect x="5" y="4" width="14" height="16" rx="2.75" />
+            <rect class="icon-duotone" x="4.5" y="4" width="15" height="16" rx="3" />
+            <rect x="4.5" y="4" width="15" height="16" rx="3" />
             <path d="M8.5 9.5H15.5" />
-            <path d="M8.5 13.25H13" />
+            <path d="M8.5 13.5H12.75" />
           </svg>
         </span>
         <span class="nav-label">闪卡</span>

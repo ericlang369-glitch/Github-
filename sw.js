@@ -1,5 +1,5 @@
-const STATIC_CACHE = 'vocab-static-v15';
-const DATA_CACHE = 'vocab-data-v15';
+const STATIC_CACHE = 'vocab-static-v16';
+const DATA_CACHE = 'vocab-data-v16';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -12,7 +12,11 @@ const CORE_ASSETS = [
   './data/units.json',
   './icons/icon.svg',
   './icons/icon-192.png',
-  './icons/icon-512.png'
+  './icons/icon-512.png',
+  './assets/fonts/inter-latin-wght-normal.woff2',
+  './assets/fonts/inter-latin-ext-wght-normal.woff2',
+  './assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2',
+  './assets/fonts/jetbrains-mono-latin-400-normal.woff2'
 ];
 
 self.addEventListener('install', (event) => {

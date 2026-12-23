@@ -1,6 +1,6 @@
 /* =========================================================
-   Vocab App v4 — Hub Views (Sentence Practice, Browse, Progress & Sync Modal)
-   Classic static script attaching Section 3 exports to window.VocabApp
+   Vocab App v5 — Hub Views (Sentence Practice, Browse, Progress & Sync Modal)
+   In-place mastery update, expandable examples, clickable unit progress jump
    ========================================================= */
 (function () {
   'use strict';
@@ -57,25 +57,34 @@
     const userDraft = s ? sp.drafts[s.id] || '' : '';
     const isEditing = Boolean(s && sp.editingId === s.id);
 
+    const sentenceUnitsText = Array.from(new Set(state.data.sentences.map((x) => `Unit ${x.unit}`))).join(' & ');
+
     return `
-      <section class="filter-panel">
-        <div class="filter-row">
-          <div class="unit-pills">${renderUnitChips(sp.unit, 'sp-unit')}</div>
+      <section class="filter-panel is-compact">
+        <div class="filter-row filter-row-units">
+          <div class="unit-pills">${renderUnitChips(sp.unit, 'sp-unit', { onlyWithSentences: true })}</div>
         </div>
-        <div class="filter-row">
+        <div class="filter-row filter-row-tools">
           <select id="sp-mastery-select" class="select-sm" aria-label="按掌握状态筛选">
             <option value="all" ${sp.mastery === 'all' ? 'selected' : ''}>全部状态</option>
             <option value="unlearned" ${sp.mastery === 'unlearned' ? 'selected' : ''}>未练</option>
             <option value="fuzzy" ${sp.mastery === 'fuzzy' ? 'selected' : ''}>需加强</option>
             <option value="known" ${sp.mastery === 'known' ? 'selected' : ''}>已掌握</option>
           </select>
-          <button type="button" id="sp-shuffle-btn" class="btn-ghost">${ICONS.shuffle} 打乱</button>
+          <button type="button" id="sp-shuffle-btn" class="tool-pill tool-pill-icon" aria-label="打乱句子顺序" title="打乱">${ICONS.shuffle}</button>
         </div>
       </section>
 
       ${
         !s
-          ? `<div class="empty-box">当前筛选条件下没有句子，请切换筛选条件。</div>`
+          ? `<div class="empty-box">
+              <div>当前筛选条件下没有中译英句子。${sentenceUnitsText ? `（目前句译题位于 ${escapeHtml(sentenceUnitsText)}）` : ''}</div>
+              ${
+                sp.unit !== 'all' || sp.mastery !== 'all'
+                  ? `<button type="button" id="sp-show-all-btn" class="btn-ghost" style="margin-top:12px;">切到全部句译</button>`
+                  : ''
+              }
+            </div>`
           : `
         <div class="fc-meta-bar">
           <span>第 <strong>${sp.index + 1}</strong> / ${total} 句</span>
@@ -85,7 +94,7 @@
         <article class="sp-card">
           <div class="fc-top">
             <div class="fc-badges">
-              <span class="badge badge-unit">Unit ${escapeHtml(s.unit)}</span>
+              <span class="badge badge-unit">U${escapeHtml(s.unit)}</span>
               <span class="badge badge-sentence">中译英</span>
               ${edited ? `<span class="badge badge-edited">已自定义</span>` : ''}
               ${mastery === 'known' ? `<span class="badge badge-known">已掌握</span>` : ''}
@@ -113,7 +122,7 @@
             <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border);">
               <div class="sp-answer-head">
                 <span style="font-size:13px;color:var(--text-muted);font-weight:600;">参考答案（已高亮提示词）：</span>
-                <button type="button" class="btn-inline-edit" data-sp-edit="${escapeHtml(s.id)}">${isEditing ? '收起编辑' : `${ICONS.edit || ''} 编辑标准答案`}</button>
+                <button type="button" class="btn-inline-edit" data-sp-edit="${escapeHtml(s.id)}">${isEditing ? '收起编辑' : `${ICONS.edit || ''} 编辑`}</button>
               </div>
 
               ${
@@ -129,7 +138,7 @@
                 </div>
               `
                   : `
-                <div style="padding:10px 12px;border-radius:10px;background:var(--success-soft);font-size:15px;line-height:1.55;">
+                <div style="padding:10px 12px;border-radius:12px;background:var(--success-soft);font-size:15px;line-height:1.55;">
                   ${highlightHints(effectiveAnswer, s.hint)}
                 </div>
               `
@@ -154,7 +163,7 @@
           }
         </article>
 
-        <div class="fc-sub-actions" style="margin-top:12px;">
+        <div class="fc-sub-actions" style="margin-top:14px;">
           <button type="button" id="sp-prev-btn" class="btn-ghost">${ICONS.arrowLeft} 上一句</button>
           <button type="button" id="sp-next-btn" class="btn-ghost">下一句 ${ICONS.arrowRight}</button>
         </div>
@@ -163,16 +172,16 @@
     `;
   }
 
-  // ---------- Browse & Search View (IME-safe + Paginated + 3-Band Item One) ----------
+  // ---------- Browse & Search View (Debounced, IME-safe, In-place Rating, Examples) ----------
   function getBrowseFilteredItems() {
-    const { state, getWordMastery, getSentenceAnswer } = App;
+    const { state, getWordMastery, getSentenceAnswer, matchesUnitFilter, matchesMasteryFilter } = App;
     const b = state.browse;
     const kw = (b.search || '').trim().toLowerCase();
 
     const items = [];
     if (b.type === 'all' || b.type === 'sentence') {
       for (const s of state.data.sentences) {
-        if (b.unit !== 'all' && String(s.unit) !== b.unit) continue;
+        if (typeof matchesUnitFilter === 'function' ? !matchesUnitFilter(s.unit, b.unit) : b.unit !== 'all' && String(s.unit) !== b.unit) continue;
         if (b.mastery !== 'all') continue;
         if (kw) {
           const hay = `${s.zh} ${s.hint} ${getSentenceAnswer(s)}`.toLowerCase();
@@ -184,18 +193,54 @@
 
     if (b.type !== 'sentence') {
       for (const w of state.data.words) {
-        if (b.unit !== 'all' && String(w.unit) !== b.unit) continue;
+        if (typeof matchesUnitFilter === 'function' ? !matchesUnitFilter(w.unit, b.unit) : b.unit !== 'all' && String(w.unit) !== b.unit) continue;
         if (b.type !== 'all' && w.type !== b.type) continue;
         const st = getWordMastery(w.id);
-        if (b.mastery !== 'all' && st !== b.mastery) continue;
+        if (typeof matchesMasteryFilter === 'function' ? !matchesMasteryFilter(st, b.mastery) : b.mastery !== 'all' && st !== b.mastery) continue;
         if (kw) {
-          const hay = `${w.en} ${w.zh} ${w.pos || ''}`.toLowerCase();
+          const exText = Array.isArray(w.examples) ? w.examples.join(' ') : '';
+          const hay = `${w.en} ${w.zh} ${w.pos || ''} ${w.forms || ''} ${w.note || ''} ${exText}`.toLowerCase();
           if (!hay.includes(kw)) continue;
         }
         items.push({ kind: 'word', data: w, mastery: st });
       }
     }
     return items;
+  }
+
+  function renderBrowseExamplesSection(w) {
+    const { ICONS, escapeHtml, renderSpeakButton, state } = App;
+    const list = Array.isArray(w.examples)
+      ? w.examples.filter((x) => typeof x === 'string' && x.trim())
+      : [];
+    if (list.length === 0) return '';
+    const expanded = state.browse.expandedExamplesIds && state.browse.expandedExamplesIds.has(w.id);
+
+    return `
+      <div class="browse-examples-wrap">
+        <button type="button" class="browse-ex-toggle" data-browse-ex-toggle="${escapeHtml(w.id)}" aria-expanded="${expanded ? 'true' : 'false'}">
+          ${ICONS.bookOpen || ''}
+          <span>${expanded ? '收起例句' : `原书例句 (${list.length})`}</span>
+          ${expanded ? (ICONS.chevronUp || '') : (ICONS.chevronDown || '')}
+        </button>
+        ${
+          expanded
+            ? `<div class="examples-box browse-examples-box">
+                ${list
+                  .map(
+                    (ex) => `
+                  <div class="example-item">
+                    <span class="example-text">${escapeHtml(ex)}</span>
+                    ${renderSpeakButton(ex, '', '朗读例句').replace('class="speak-btn"', 'class="speak-btn speak-btn-xs"')}
+                  </div>
+                `
+                  )
+                  .join('')}
+              </div>`
+            : ''
+        }
+      </div>
+    `;
   }
 
   function renderBrowseResultsHtml(items) {
@@ -208,7 +253,8 @@
       renderSpeakButton,
       highlightHints,
       getSentenceAnswer,
-      isSentenceEdited
+      isSentenceEdited,
+      renderWordExtrasHtml
     } = App;
 
     const b = state.browse;
@@ -227,33 +273,36 @@
           const visible = b.showAnswers || (b.revealedIds && b.revealedIds.has(w.id));
           const masteryBadge =
             typeof renderMasteryBadge === 'function' ? renderMasteryBadge(item.mastery) : '';
+          const extrasHtml = typeof renderWordExtrasHtml === 'function' ? renderWordExtrasHtml(w) : '';
+
           return `
-            <article class="browse-item">
+            <article class="browse-item" data-word-id="${escapeHtml(w.id)}">
               <div class="browse-head">
                 <div class="fc-badges">
-                  <span class="badge badge-unit">Unit ${escapeHtml(w.unit)}</span>
+                  <span class="badge badge-unit">U${escapeHtml(w.unit)}</span>
                   ${renderTypeBadge(w.type)}
-                  ${masteryBadge}
+                  <span class="browse-mastery-slot">${masteryBadge}</span>
                 </div>
                 ${renderSpeakButton(w.en)}
               </div>
-              <div class="browse-body" style="margin-top:8px;">
+              <div class="browse-body">
                 <div class="browse-word-line">
                   <span class="browse-en">${escapeHtml(w.en)}</span>
                   ${w.ipa ? `<span class="ipa-text browse-ipa">${escapeHtml(w.ipa)}</span>` : ''}
                   ${w.pos ? `<span class="browse-pos">${escapeHtml(w.pos)}</span>` : ''}
                 </div>
+                ${extrasHtml}
                 ${
                   visible
-                    ? `<div class="browse-zh">${escapeHtml(w.zh)}</div>`
-                    : `<div class="browse-zh masked" data-reveal-id="${escapeHtml(w.id)}">点击查看释义</div>`
+                    ? `<div class="browse-zh">${escapeHtml(w.zh)}</div>${renderBrowseExamplesSection(w)}`
+                    : `<div class="browse-zh masked" data-reveal-id="${escapeHtml(w.id)}">点击查看释义与例句</div>`
                 }
               </div>
               <div class="browse-footer">
-                <span class="browse-meta-hint" style="font-size:12px;color:var(--text-muted);">${
+                <span class="browse-meta-hint">${
                   item.mastery && item.mastery !== 'unlearned'
                     ? `当前：${escapeHtml(MASTERY_LABELS[item.mastery] || item.mastery)}`
-                    : '点右侧快速标记'
+                    : '快速标记'
                 }</span>
                 <div class="mastery-pills">
                   ${['known', 'fuzzy', 'unknown']
@@ -277,17 +326,17 @@
           <article class="browse-item">
             <div class="browse-head">
               <div class="fc-badges">
-                <span class="badge badge-unit">Unit ${escapeHtml(s.unit)}</span>
+                <span class="badge badge-unit">U${escapeHtml(s.unit)}</span>
                 <span class="badge badge-sentence">中译英</span>
                 ${edited ? `<span class="badge badge-edited">已自定义</span>` : ''}
               </div>
               <div style="display:flex;align-items:center;gap:6px;">
-                <button type="button" class="btn-inline-edit" data-browse-edit="${escapeHtml(s.id)}">${isEditing ? '收起' : '编辑答案'}</button>
+                <button type="button" class="btn-inline-edit" data-browse-edit="${escapeHtml(s.id)}">${isEditing ? '收起' : '编辑'}</button>
                 ${renderSpeakButton(ansText, '', '朗读参考答案')}
               </div>
             </div>
             <div class="browse-body">
-              <div class="browse-sentence-zh" style="margin-top:8px;font-size:15px;font-weight:700;line-height:1.5;">${escapeHtml(s.zh)}</div>
+              <div class="browse-sentence-zh">${escapeHtml(s.zh)}</div>
               <div class="hint-box">提示词：${escapeHtml(s.hint)}</div>
               ${
                 isEditing
@@ -303,7 +352,7 @@
                   `
                   : visible
                   ? `
-                    <div class="browse-zh" style="margin-top:10px;padding:8px 10px;background:var(--success-soft);border-radius:8px;">
+                    <div class="browse-zh" style="margin-top:10px;padding:10px 12px;background:var(--success-soft);border-radius:10px;">
                       ${highlightHints(ansText, s.hint)}
                     </div>
                     ${
@@ -333,6 +382,51 @@
     return `<div class="browse-list">${listHtml}</div>${loadMoreHtml}`;
   }
 
+  // Zero-flicker in-place card update for mastery toggle
+  function patchBrowseWordCard(wordId, newStatus) {
+    const { state, MASTERY_LABELS, renderMasteryBadge, matchesMasteryFilter } = App;
+    const card = document.querySelector(`.browse-item[data-word-id="${CSS.escape ? CSS.escape(wordId) : wordId}"]`);
+    if (!card) {
+      updateBrowseResultsOnly();
+      return;
+    }
+
+    const stillMatches =
+      typeof matchesMasteryFilter === 'function'
+        ? matchesMasteryFilter(newStatus, state.browse.mastery)
+        : state.browse.mastery === 'all' || newStatus === state.browse.mastery;
+
+    if (!stillMatches) {
+      card.classList.add('is-fading-out');
+      setTimeout(() => {
+        card.remove();
+        const countEl = document.getElementById('browse-count');
+        const items = getBrowseFilteredItems();
+        if (countEl) countEl.textContent = `共 ${items.length} 条`;
+        if (items.length === 0) updateBrowseResultsOnly();
+      }, 190);
+      return;
+    }
+
+    const badgeSlot = card.querySelector('.browse-mastery-slot');
+    if (badgeSlot && typeof renderMasteryBadge === 'function') {
+      badgeSlot.innerHTML = renderMasteryBadge(newStatus);
+    }
+
+    const hintEl = card.querySelector('.browse-meta-hint');
+    if (hintEl) {
+      hintEl.textContent =
+        newStatus && newStatus !== 'unlearned'
+          ? `当前：${MASTERY_LABELS[newStatus] || newStatus}`
+          : '快速标记';
+    }
+
+    card.querySelectorAll('[data-browse-rate]').forEach((btn) => {
+      const st = btn.dataset.status;
+      btn.classList.toggle(`active-${st}`, st === newStatus);
+    });
+  }
+
   function updateBrowseResultsOnly() {
     const items = getBrowseFilteredItems();
     const resultsEl = document.getElementById('browse-results');
@@ -349,35 +443,36 @@
     const items = getBrowseFilteredItems();
 
     return `
-      <section class="filter-panel">
-        <div class="filter-row">
+      <section class="filter-panel is-compact">
+        <div class="filter-row filter-row-units">
           <div class="unit-pills">${renderUnitChips(b.unit, 'browse-unit')}</div>
         </div>
-        <div class="filter-row">
+        <div class="filter-row filter-row-tools">
           <select id="browse-type-select" class="select-sm" aria-label="按题型筛选">
             <option value="all" ${b.type === 'all' ? 'selected' : ''}>全部题型</option>
-            <option value="star" ${b.type === 'star' ? 'selected' : ''}>重点词</option>
+            <option value="star" ${b.type === 'star' ? 'selected' : ''}>★ 重点词</option>
             <option value="plain" ${b.type === 'plain' ? 'selected' : ''}>无星词</option>
             <option value="phrase" ${b.type === 'phrase' ? 'selected' : ''}>短语</option>
             <option value="sentence" ${b.type === 'sentence' ? 'selected' : ''}>句子（中译英）</option>
           </select>
           <select id="browse-mastery-select" class="select-sm" aria-label="按掌握状态筛选">
             <option value="all" ${b.mastery === 'all' ? 'selected' : ''}>全部状态</option>
+            <option value="unmastered" ${b.mastery === 'unmastered' ? 'selected' : ''}>未掌握</option>
             <option value="unlearned" ${b.mastery === 'unlearned' ? 'selected' : ''}>未学</option>
             <option value="unknown" ${b.mastery === 'unknown' ? 'selected' : ''}>不认识</option>
             <option value="fuzzy" ${b.mastery === 'fuzzy' ? 'selected' : ''}>模糊</option>
             <option value="known" ${b.mastery === 'known' ? 'selected' : ''}>认识</option>
           </select>
-          <button type="button" id="browse-toggle-ans" class="btn-ghost">
-            ${b.showAnswers ? `${ICONS.eyeOff} 隐藏答案` : `${ICONS.eye} 显示答案`}
+          <button type="button" id="browse-toggle-ans" class="tool-pill tool-pill-ghost">
+            ${b.showAnswers ? `${ICONS.eyeOff} 遮蔽` : `${ICONS.eye} 显答`}
           </button>
         </div>
         <div class="search-row">
           <div class="search-input-wrap">
-            <input id="browse-search-input" class="search-input" type="search" value="${escapeHtml(b.search)}" placeholder="搜索英文、中文或提示词..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
+            <input id="browse-search-input" class="search-input" type="search" value="${escapeHtml(b.search)}" placeholder="搜索英文、中文、例句或提示词..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
             <button type="button" id="browse-clear-search" class="clear-btn ${b.search ? '' : 'hidden'}" aria-label="清空搜索">${ICONS.x}</button>
           </div>
-          <span id="browse-count" style="font-size:13px;color:var(--text-muted);white-space:nowrap;">共 ${items.length} 条</span>
+          <span id="browse-count" class="browse-count-txt">共 ${items.length} 条</span>
         </div>
       </section>
 
@@ -388,42 +483,31 @@
   // ---------- Shared Preview Summary (Inline Preview Card + Sync Modal) ----------
   function renderImportPreviewBody(preview) {
     const c = (preview && preview.counts) || {};
-    const m = (preview && preview.mergeDiff) || {};
-    const o = (preview && preview.overwriteDiff) || {};
-
-    const known = Math.max(0, Number(c.known) || 0);
-    const fuzzy = Math.max(0, Number(c.fuzzy) || 0);
-    const unknown = Math.max(0, Number(c.unknown) || 0);
-    const sentenceEdits = Math.max(0, Number(c.sentenceEdits) || 0);
-    const days = Math.max(0, Number(c.days) || 0);
-
-    const currentKnown = Math.max(0, Number(m.currentKnown) || 0);
-    const afterMergeKnown = Math.max(0, Number(m.afterMergeKnown) || 0);
-    const addedKnown = Math.max(0, Number(m.addedKnown) || 0);
-    const upgradedWords = Math.max(0, Number(m.upgradedWords) || 0);
-    const addedEdits = Math.max(0, Number(m.addedEdits) || 0);
-    const afterOverwriteKnown = Math.max(0, Number(o.afterOverwriteKnown) || 0);
-
+    const { escapeHtml } = App;
+    const rows = [
+      { lbl: '认识 / 模糊 / 不认识', val: `${c.known || 0} / ${c.fuzzy || 0} / ${c.unknown || 0}` },
+      { lbl: '新增词条记录', val: `+${c.addedWords || 0} 词` },
+      { lbl: '更新词条状态', val: `${c.updatedWords || 0} 词` },
+      { lbl: '自定义句子答案', val: `${c.sentenceEdits || 0} 句` }
+    ];
     return `
-      <div class="import-preview-stats">
-        <span class="badge badge-known">认识 ${known}</span>
-        <span class="badge badge-fuzzy">模糊 ${fuzzy}</span>
-        <span class="badge badge-unknown">不认识 ${unknown}</span>
-        <span class="badge badge-edited">自定义句译 ${sentenceEdits}</span>
-        <span class="badge badge-plain">打卡 ${days} 天</span>
+      <div class="preview-stats-grid">
+        ${rows
+          .map(
+            (r) => `
+          <div class="preview-stat-row">
+            <span class="preview-stat-lbl">${escapeHtml(r.lbl)}</span>
+            <span class="preview-stat-val">${escapeHtml(r.val)}</span>
+          </div>
+        `
+          )
+          .join('')}
       </div>
-      <div class="diff-highlight">
-        <span>本机已认识 <strong>${currentKnown}</strong> → 合并后 <strong>${afterMergeKnown}</strong>${
-          addedKnown > 0 ? ` <strong>(+${addedKnown})</strong>` : ' (+0)'
-        }</span>
-        <span style="width:100%;font-size:12px;font-weight:500;opacity:0.88;">
-          ${
-            upgradedWords > 0 || addedEdits > 0
-              ? `合并将提升 ${upgradedWords} 个词条状态${addedEdits > 0 ? `、同步 ${addedEdits} 条句译` : ''}`
-              : '合并模式仅保留更高掌握度，不会回退本机已有进度'
-          } · 覆盖模式将为 ${afterOverwriteKnown} 词认识
-        </span>
-      </div>
+      ${
+        preview && preview.updatedAtLabel
+          ? `<div class="preview-time">备份时间：${escapeHtml(preview.updatedAtLabel)}</div>`
+          : ''
+      }
     `;
   }
 
@@ -452,13 +536,12 @@
     const todayCount = typeof getTodayCount === 'function' ? getTodayCount() : 0;
     const streakDays = typeof getStreakDays === 'function' ? getStreakDays() : 0;
 
-    // SVG donut ring geometry (.progress-ring already rotates -90deg in styles.css)
     const radius = 46;
     const circumference = 2 * Math.PI * radius;
-    const dashOffset = circumference * (1 - masteryPct / 100);
+    const visualPct = counts.known > 0 ? Math.max(2, masteryPct) : 0;
+    const dashOffset = circumference * (1 - visualPct / 100);
     const ringColor = masteryPct === 100 ? 'var(--success)' : 'var(--primary)';
 
-    // Per-unit breakdown (dynamically from state.units, fallback to word units)
     const unitList =
       Array.isArray(state.units) && state.units.length > 0
         ? state.units
@@ -477,17 +560,18 @@
         const unitPct = unitTotal > 0 ? Math.round((unitKnown / unitTotal) * 100) : 0;
         const unitTitle = u.title || `Unit ${u.id}`;
         return `
-          <div class="unit-bar-row">
+          <button type="button" class="unit-bar-row is-clickable" data-jump-unit="${escapeHtml(u.id)}" aria-label="前往 ${escapeHtml(unitTitle)} 刷闪卡">
             <div class="unit-bar-head">
               <span class="unit-bar-title">
-                ${escapeHtml(unitTitle)}${u.subtitle ? ` <span style="font-weight:400;font-size:12px;color:var(--text-muted);">${escapeHtml(u.subtitle)}</span>` : ''}
+                ${u.isNew ? '<span class="new-dot" aria-hidden="true"></span>' : ''}
+                ${escapeHtml(unitTitle)}${u.subtitle ? ` <span class="unit-bar-sub">${escapeHtml(u.subtitle)}</span>` : ''}
               </span>
-              <span class="unit-bar-meta">${unitKnown} / ${unitTotal} · ${unitPct}%</span>
+              <span class="unit-bar-meta">${unitKnown} / ${unitTotal} · ${unitPct}% ${ICONS.chevronRight || ''}</span>
             </div>
             <div class="unit-bar-track">
               <div class="unit-bar-fill" style="width:${unitPct}%;"></div>
             </div>
-          </div>
+          </button>
         `;
       })
       .join('');
@@ -530,7 +614,7 @@
 
         <div class="sync-secondary-row">
           <button type="button" id="copy-export-btn" class="btn-ghost">${ICONS.copy} 复制进度码</button>
-          <button type="button" id="download-json-btn" class="btn-ghost">${ICONS.fileDown || ICONS.download} 下载 .json 备份</button>
+          <button type="button" id="download-json-btn" class="btn-ghost">${ICONS.fileDown || ICONS.download} 下载 .json</button>
         </div>
 
         ${statusBannersHtml}
@@ -569,7 +653,7 @@
         <textarea id="import-textarea" class="data-textarea" placeholder="粘贴同步链接、VOCAB1 进度码或 JSON（微信转发带空格/换行也没关系）">${escapeHtml(state.importDraft || '')}</textarea>
 
         <div class="import-quick-row">
-          <button type="button" id="paste-clipboard-btn" class="btn-ghost">${ICONS.clipboard || ICONS.copy} 从剪贴板读取并识别</button>
+          <button type="button" id="paste-clipboard-btn" class="btn-ghost">${ICONS.clipboard || ICONS.copy} 从剪贴板读取</button>
           <button type="button" id="parse-import-btn" class="btn-ghost">${ICONS.shieldCheck || ICONS.eye} 解析预览</button>
         </div>
 
@@ -629,17 +713,13 @@
           <div class="hero-metrics">
             <div class="hero-metric-card">
               <div class="hero-metric-lbl">今日复习</div>
-              <div class="hero-metric-val" style="color:var(--primary);">${todayCount} <span style="font-size:12px;font-weight:500;">词</span></div>
+              <div class="hero-metric-val" style="color:var(--primary);">${todayCount} <span class="unit-sm">词</span></div>
             </div>
             <div class="hero-metric-card">
               <div class="hero-metric-lbl">${ICONS.flame || ''} 连续学习</div>
-              <div class="hero-metric-val" style="color:var(--warning);">${streakDays} <span style="font-size:12px;font-weight:500;">天</span></div>
+              <div class="hero-metric-val" style="color:var(--warning);">${streakDays} <span class="unit-sm">天</span></div>
             </div>
           </div>
-        </div>
-
-        <div style="font-size:12px;color:var(--text-muted);margin-top:10px;">
-          已掌握 <strong>${counts.known}</strong> / ${totalWords} 词 · 本地存储 <code>${escapeHtml(STORAGE_KEY)}</code>
         </div>
 
         <div class="stat-grid">
@@ -663,13 +743,16 @@
       </div>
 
       <div class="card-box">
-        <h2>各单元掌握进度</h2>
+        <div class="card-box-head">
+          <h2>各单元掌握进度</h2>
+          <span class="card-box-hint">点击跳转闪卡</span>
+        </div>
         <div class="unit-progress-list">
           ${unitRowsHtml || `<div style="font-size:13px;color:var(--text-muted);">暂无单元数据</div>`}
         </div>
-        <div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--border);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:12px;color:var(--text-muted);">
-          <span>已自定义句子答案 <strong>${editedSentences} / ${totalSentences}</strong> 句</span>
-          <span>中译英已掌握 <strong>${knownSentences} / ${totalSentences}</strong> 句</span>
+        <div class="unit-foot-meta">
+          <span>已自定义句译 <strong>${editedSentences} / ${totalSentences}</strong></span>
+          <span>句译已掌握 <strong>${knownSentences} / ${totalSentences}</strong></span>
         </div>
       </div>
 
@@ -683,8 +766,9 @@
 
         ${progressSub === 'sync' ? syncPaneHtml : manualPaneHtml}
 
-        <div style="margin-top:16px;padding-top:12px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;">
-          <button type="button" id="reset-progress-btn" class="btn-ghost" style="color:var(--danger);">${ICONS.trash} 清空本地进度</button>
+        <div class="storage-foot-row">
+          <span class="storage-key-hint">本地键名 <code>${escapeHtml(STORAGE_KEY)}</code></span>
+          <button type="button" id="reset-progress-btn" class="btn-ghost" style="color:var(--danger);">${ICONS.trash} 清空进度</button>
         </div>
       </div>
     `;
@@ -735,6 +819,7 @@
     renderSentenceView,
     getBrowseFilteredItems,
     renderBrowseResultsHtml,
+    patchBrowseWordCard,
     updateBrowseResultsOnly,
     renderBrowseView,
     renderProgressView,

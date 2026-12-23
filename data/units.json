@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "units": [
     {
       "id": 1,
@@ -12,6 +12,20 @@
       "title": "Unit 2",
       "subtitle": "Metaphors for language & Polyglots",
       "file": "./data/unit-2.json"
+    },
+    {
+      "id": 3,
+      "title": "Unit 3",
+      "subtitle": "My first oyster & Food culture",
+      "file": "./data/unit-3.json",
+      "isNew": true
+    },
+    {
+      "id": 4,
+      "title": "Unit 4",
+      "subtitle": "The pickle jar & Family stories",
+      "file": "./data/unit-4.json",
+      "isNew": true
     }
   ]
 }
