@@ -1,0 +1,1460 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Singularity is here.</title>
+  <style>
+    :root {
+      --bg-dark: #070708;
+      --surface-dark: #0b0b0a;
+      --border-dark: rgba(255, 255, 255, 0.12);
+      --text-dark: #fafafa;
+      --muted-dark: #8e8e93;
+      --crimson: #e11d48;
+
+      --bg-light: #f4f1ea;
+      --surface-light: #ffffff;
+      --border-light: rgba(20, 20, 19, 0.13);
+      --text-light: #141413;
+      --muted-light: #5c5852;
+      --vermilion: #c81e1e;
+      --spruce: #0f6b63;
+      --sienna: #9a3412;
+
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --font-serif: "Songti SC", "STSong", "Noto Serif CJK SC", Georgia, "Times New Roman", serif;
+      --font-mono: ui-monospace, SFMono-Regular, "Cascadia Code", Consolas, "Liberation Mono", monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background: var(--bg-dark);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    .deck {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* ---------- Slides ---------- */
+    .slide {
+      position: absolute;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: clamp(32px, 4.6vh, 52px) clamp(44px, 5.5vw, 88px) clamp(28px, 3.8vh, 42px);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity 0.44s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.44s cubic-bezier(0.22, 1, 0.36, 1),
+                  visibility 0.44s;
+      overflow: hidden;
+    }
+
+    .slide.is-active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0);
+      z-index: 2;
+    }
+
+    /* Act I: Deep Obsidian Cinema */
+    .theme-dark {
+      background:
+        radial-gradient(ellipse 72% 48% at 50% -6%, rgba(225, 29, 72, 0.085), transparent 70%),
+        var(--bg-dark);
+      color: var(--text-dark);
+    }
+
+    /* Act II: Warm Archival Swiss Paper */
+    .theme-light {
+      background:
+        radial-gradient(ellipse 85% 55% at 20% -5%, rgba(255, 255, 255, 0.55), transparent 65%),
+        var(--bg-light);
+      color: var(--text-light);
+    }
+
+    /* ---------- Editorial Masthead ---------- */
+    .masthead {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 28px;
+      padding-bottom: clamp(12px, 1.8vh, 18px);
+    }
+
+    .theme-dark .masthead {
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .theme-light .masthead {
+      border-top: 1.5px solid var(--text-light);
+      border-bottom: 1px solid var(--border-light);
+      padding-top: clamp(12px, 1.7vh, 18px);
+    }
+
+    .slide-title {
+      font-size: clamp(23px, 2.75vw, 39px);
+      line-height: 1.18;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+    }
+
+    .theme-light .slide-title {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      letter-spacing: -0.016em;
+    }
+
+    .head-aside {
+      flex: 0 0 auto;
+      font-size: clamp(12px, 1.12vw, 15px);
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+    }
+
+    .theme-dark .head-aside { color: var(--muted-dark); }
+    .theme-light .head-aside { color: var(--muted-light); }
+
+    .head-aside.mono {
+      font-family: var(--font-mono);
+      font-size: clamp(11px, 0.98vw, 13px);
+      letter-spacing: 0.05em;
+    }
+
+    .head-ratio {
+      flex: 0 0 auto;
+      font-family: var(--font-serif);
+      font-size: clamp(32px, 3.8vw, 54px);
+      font-weight: 700;
+      line-height: 0.9;
+      letter-spacing: 0.02em;
+      color: var(--crimson);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .whisper-foot {
+      flex: 0 0 auto;
+      padding-top: clamp(10px, 1.4vh, 14px);
+      font-size: clamp(14px, 1.25vw, 17px);
+      letter-spacing: 0.01em;
+      color: var(--muted-dark);
+    }
+
+    /* ---------- Scrollable Editorial Screenshot Frames ---------- */
+    .spread {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: grid;
+      gap: clamp(18px, 2vw, 30px);
+      margin-top: clamp(16px, 2.4vh, 26px);
+    }
+
+    .spread-p2 {
+      grid-template-columns: 1.18fr 1fr;
+    }
+
+    .spread-p3 {
+      grid-template-columns: 1.05fr 1fr;
+    }
+
+    .spread-p5 {
+      grid-template-columns: 1fr 1.06fr;
+    }
+
+    .spread-p6 {
+      grid-template-columns: 1.08fr 1fr;
+      grid-template-rows: 1fr 1fr;
+    }
+
+    .spread-p6 .pane-hero {
+      grid-row: 1 / span 2;
+    }
+
+    .spread-p8 {
+      grid-template-columns: 1.22fr 0.88fr;
+      align-items: stretch;
+    }
+
+    .shot-frame {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .theme-dark .shot-frame {
+      background: var(--surface-dark);
+      border: 1px solid var(--border-dark);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    .theme-light .shot-frame {
+      background: var(--surface-light);
+      border: 1px solid var(--border-light);
+      box-shadow: 0 12px 32px rgba(20, 20, 19, 0.055);
+    }
+
+    .shot-frame::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 6px;
+      bottom: 0;
+      height: 36px;
+      pointer-events: none;
+      z-index: 3;
+      transition: opacity 0.28s ease;
+    }
+
+    .theme-dark .shot-frame::after {
+      background: linear-gradient(to bottom, rgba(11, 11, 10, 0), rgba(11, 11, 10, 0.88));
+    }
+
+    .theme-light .shot-frame::after {
+      background: linear-gradient(to bottom, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.94));
+    }
+
+    .shot-frame.is-at-bottom::after {
+      opacity: 0;
+    }
+
+    .shot-frame.is-light-article::after {
+      background: linear-gradient(to bottom, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.94));
+    }
+
+    .source-bar {
+      flex: 0 0 28px;
+      height: 28px;
+      padding: 0 10px 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+    }
+
+    .source-bar:hover .expand-btn {
+      opacity: 1;
+      background: rgba(128, 128, 128, 0.16);
+    }
+
+    .theme-dark .source-bar {
+      background: #121215;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+      color: var(--muted-dark);
+    }
+
+    .theme-light .source-bar {
+      background: #faf9f6;
+      border-bottom: 1px solid rgba(20, 20, 19, 0.09);
+      color: var(--muted-light);
+    }
+
+    .source-domain {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      opacity: 0.88;
+    }
+
+    .expand-btn {
+      flex: 0 0 auto;
+      width: 26px;
+      height: 22px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      opacity: 0.62;
+      cursor: pointer;
+      border-radius: 2px;
+      transition: opacity 0.18s ease, background 0.18s ease;
+    }
+
+    .expand-btn:hover {
+      opacity: 1;
+      background: rgba(128, 128, 128, 0.16);
+    }
+
+    .shot-body {
+      position: relative;
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      overflow-x: hidden;
+      overscroll-behavior: contain;
+      background: #ffffff;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(20, 20, 19, 0.24) transparent;
+    }
+
+    .shot-body.is-obsidian {
+      background: #0b0b0a;
+      scrollbar-color: rgba(255, 255, 255, 0.24) transparent;
+    }
+
+    .shot-body::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .shot-body::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .shot-body::-webkit-scrollbar-thumb {
+      background: rgba(20, 20, 19, 0.22);
+      border-radius: 3px;
+    }
+
+    .shot-body::-webkit-scrollbar-thumb:hover {
+      background: rgba(20, 20, 19, 0.4);
+    }
+
+    .shot-body.is-obsidian::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .shot-body.is-obsidian::-webkit-scrollbar-thumb:hover {
+      background: rgba(255, 255, 255, 0.42);
+    }
+
+    .shot-body img {
+      width: 100%;
+      height: auto;
+      display: block;
+      cursor: zoom-in;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    /* ---------- P1: Cinema Fake Cover ---------- */
+    .cover-stage {
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: clamp(20px, 3vh, 32px);
+    }
+
+    .giant-hero {
+      font-size: clamp(56px, 8.2vw, 126px);
+      font-weight: 800;
+      line-height: 1.02;
+      letter-spacing: -0.045em;
+    }
+
+    .cover-sub {
+      font-size: clamp(19px, 2vw, 27px);
+      color: var(--muted-dark);
+      letter-spacing: 0.08em;
+      font-weight: 400;
+    }
+
+    .cover-date {
+      position: absolute;
+      left: clamp(44px, 5.5vw, 88px);
+      bottom: clamp(20px, 2.8vh, 30px);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      color: rgba(255, 255, 255, 0.34);
+    }
+
+    /* ---------- P4a & P4b: Two-Step Reveal ---------- */
+    #slide-4 {
+      padding: 0;
+      display: block;
+    }
+
+    .p4-layer {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 72px;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .p4-dark {
+      background:
+        radial-gradient(ellipse 68% 48% at 50% 48%, rgba(225, 29, 72, 0.08), transparent 72%),
+        var(--bg-dark);
+      color: var(--text-dark);
+      z-index: 1;
+    }
+
+    .p4-dark-word-wrap {
+      position: relative;
+      display: inline-block;
+    }
+
+    .p4-pre-strike {
+      position: absolute;
+      left: -4%;
+      right: -4%;
+      top: 52%;
+      height: clamp(6px, 0.85vw, 11px);
+      background: var(--crimson);
+      border-radius: 2px;
+      box-shadow: 0 0 24px rgba(225, 29, 72, 0.85);
+      transform: translateY(-50%) scaleX(0);
+      transform-origin: left center;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #slide-4.is-revealed .p4-pre-strike {
+      transform: translateY(-50%) scaleX(1);
+    }
+
+    .p4-light {
+      background:
+        radial-gradient(ellipse 85% 60% at 50% 0%, rgba(255, 255, 255, 0.65), transparent 65%),
+        var(--bg-light);
+      color: var(--text-light);
+      z-index: 3;
+      clip-path: polygon(118% 0%, 118% 0%, 100% 100%, 100% 100%);
+      transition: clip-path 0.88s cubic-bezier(0.22, 1, 0.36, 1) 0.18s;
+    }
+
+    #slide-4.is-revealed .p4-light {
+      clip-path: polygon(-18% 0%, 118% 0%, 100% 100%, -18% 100%);
+    }
+
+    .p4-ghost {
+      font-size: clamp(32px, 4.4vw, 62px);
+      font-weight: 700;
+      letter-spacing: -0.032em;
+      color: rgba(20, 20, 19, 0.32);
+      margin-bottom: clamp(12px, 2vh, 22px);
+      transform: translateY(34px);
+      opacity: 0;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.45s,
+                  opacity 0.6s ease 0.45s;
+    }
+
+    #slide-4.is-revealed .p4-ghost {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .strike-word {
+      position: relative;
+      display: inline-block;
+    }
+
+    .strike-word::after {
+      content: "";
+      position: absolute;
+      left: -3%;
+      right: -3%;
+      top: 53%;
+      height: clamp(4px, 0.55vw, 7px);
+      background: var(--vermilion);
+      border-radius: 1px;
+      transform: translateY(-50%) rotate(-1.5deg) scaleX(0);
+      transform-origin: left center;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.68s;
+    }
+
+    #slide-4.is-revealed .strike-word::after {
+      transform: translateY(-50%) rotate(-1.5deg) scaleX(1);
+    }
+
+    .p4-reveal-main {
+      font-size: clamp(50px, 7.8vw, 118px);
+      font-weight: 850;
+      line-height: 1.02;
+      letter-spacing: -0.042em;
+      opacity: 0;
+      transform: translateY(26px) scale(0.97);
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.58s,
+                  opacity 0.6s ease 0.58s;
+    }
+
+    #slide-4.is-revealed .p4-reveal-main {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .p4-reveal-main .vermilion {
+      color: var(--vermilion);
+    }
+
+    .p4-reveal-sub {
+      margin-top: clamp(24px, 3.8vh, 42px);
+      font-family: var(--font-serif);
+      font-size: clamp(20px, 2.25vw, 31px);
+      font-weight: 600;
+      color: #292524;
+      opacity: 0;
+      transform: translateY(16px);
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.85s,
+                  opacity 0.65s ease 0.85s;
+    }
+
+    #slide-4.is-revealed .p4-reveal-sub {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    #slide-4.is-revealed .p4-dark-word-wrap {
+      animation: microShake 0.24s ease 0.08s;
+    }
+
+    @keyframes microShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      60% { transform: translateX(5px); }
+    }
+
+    /* ---------- P7: Open Swiss Book Spread ---------- */
+    .book-spread {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      margin: clamp(20px, 3vh, 36px) 0;
+    }
+
+    .book-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      height: 100%;
+      max-height: 460px;
+      padding: clamp(20px, 3vh, 36px) clamp(28px, 4.4vw, 68px);
+    }
+
+    .book-col:first-child {
+      padding-left: 0;
+      border-right: 1px solid rgba(20, 20, 19, 0.16);
+    }
+
+    .book-col:last-child {
+      padding-right: 0;
+    }
+
+    .book-num {
+      font-family: var(--font-serif);
+      font-size: clamp(46px, 5.4vw, 76px);
+      font-weight: 400;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      margin-bottom: clamp(12px, 2vh, 20px);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .book-col.spruce .book-num { color: var(--spruce); }
+    .book-col.sienna .book-num { color: var(--sienna); }
+
+    .book-heading {
+      font-size: clamp(26px, 2.95vw, 42px);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin-bottom: clamp(22px, 3.4vh, 36px);
+    }
+
+    .book-items {
+      list-style: none;
+    }
+
+    .book-items li {
+      padding: clamp(16px, 2.4vh, 24px) 0;
+      border-top: 1px solid rgba(20, 20, 19, 0.12);
+      font-size: clamp(19px, 1.95vw, 27px);
+      font-weight: 500;
+      color: #292524;
+      letter-spacing: -0.01em;
+    }
+
+    .book-items li:last-child {
+      border-bottom: 1px solid rgba(20, 20, 19, 0.12);
+    }
+
+    .p7-footer {
+      flex: 0 0 auto;
+      padding-top: clamp(16px, 2.2vh, 24px);
+      border-top: 1px solid var(--border-light);
+      text-align: center;
+      font-family: var(--font-serif);
+      font-size: clamp(20px, 2.15vw, 29px);
+      font-weight: 600;
+      color: var(--text-light);
+    }
+
+    /* ---------- P8: Big Sleep Theory Editorial Notes ---------- */
+    .sleep-notes {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: clamp(6px, 1.4vh, 18px) 0 clamp(6px, 1.4vh, 18px) clamp(12px, 2vw, 30px);
+      border-left: 1px solid rgba(20, 20, 19, 0.14);
+      min-height: 0;
+    }
+
+    .sleep-points {
+      display: flex;
+      flex-direction: column;
+      gap: clamp(28px, 4.6vh, 48px);
+      margin: auto 0;
+    }
+
+    .sleep-point {
+      padding-top: clamp(14px, 2vh, 20px);
+      border-top: 1.5px solid rgba(20, 20, 19, 0.18);
+    }
+
+    .sleep-point.spruce { border-top-color: var(--spruce); }
+    .sleep-point.vermilion { border-top-color: var(--vermilion); }
+
+    .sleep-point h3 {
+      font-size: clamp(24px, 2.4vw, 34px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: clamp(10px, 1.6vh, 16px);
+    }
+
+    .sleep-point.spruce h3 { color: var(--spruce); }
+    .sleep-point.vermilion h3 { color: var(--vermilion); }
+
+    .sleep-point p {
+      font-size: clamp(16px, 1.42vw, 20px);
+      line-height: 1.6;
+      color: #292524;
+    }
+
+    .sleep-kicker {
+      padding-top: clamp(16px, 2.2vh, 22px);
+      border-top: 1px solid var(--border-light);
+      font-family: var(--font-serif);
+      font-size: clamp(18px, 1.75vw, 24px);
+      font-weight: 700;
+      color: var(--text-light);
+      white-space: nowrap;
+    }
+
+    /* ---------- P9: Three-Narrative Closer (Zero Tags) ---------- */
+    .closer-stage {
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: clamp(30px, 5vh, 54px);
+    }
+
+    .closer-title {
+      font-family: var(--font-serif);
+      font-size: clamp(38px, 5.2vw, 76px);
+      font-weight: 700;
+      letter-spacing: -0.028em;
+      line-height: 1.12;
+    }
+
+    .closer-tri {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      width: min(1080px, 94%);
+      border-top: 1px solid rgba(20, 20, 19, 0.15);
+      border-bottom: 1px solid rgba(20, 20, 19, 0.15);
+    }
+
+    .tri-col {
+      padding: clamp(22px, 3.2vh, 36px) clamp(20px, 2.6vw, 34px);
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .tri-col.panic { border-left: 2.5px solid var(--vermilion); }
+    .tri-col.hype { border-left: 2.5px solid var(--sienna); }
+    .tri-col.sleep { border-left: 2.5px solid var(--spruce); }
+
+    .tri-kicker {
+      font-size: clamp(13px, 1.12vw, 15px);
+      letter-spacing: 0.12em;
+    }
+
+    .tri-col.panic .tri-kicker { color: var(--vermilion); }
+    .tri-col.hype .tri-kicker { color: var(--sienna); }
+    .tri-col.sleep .tri-kicker { color: var(--spruce); }
+
+    .tri-main {
+      font-size: clamp(19px, 1.85vw, 26px);
+      font-weight: 750;
+      letter-spacing: -0.02em;
+      color: var(--text-light);
+      line-height: 1.3;
+    }
+
+    .closer-line {
+      font-family: var(--font-serif);
+      font-size: clamp(19px, 2.05vw, 28px);
+      font-weight: 600;
+      color: #292524;
+      max-width: 860px;
+      line-height: 1.6;
+    }
+
+    .closer-line strong {
+      font-family: var(--font-sans);
+      font-weight: 800;
+      color: var(--vermilion);
+    }
+
+    /* ---------- Minimal Progress Hairline & Page Counter ---------- */
+    .progress-track {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      z-index: 40;
+      pointer-events: none;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--crimson);
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1), background 0.5s ease;
+    }
+
+    body.is-light .progress-fill {
+      background: var(--vermilion);
+    }
+
+    .slide-counter {
+      position: fixed;
+      right: clamp(24px, 3vw, 40px);
+      bottom: 12px;
+      z-index: 40;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      color: rgba(255, 255, 255, 0.26);
+      pointer-events: none;
+      transition: color 0.5s ease;
+    }
+
+    body.is-light .slide-counter {
+      color: rgba(20, 20, 19, 0.34);
+    }
+
+    /* Discreet bottom presenter cue bar (toggle with N) */
+    .notes-bar {
+      position: fixed;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%) translateY(130%);
+      max-width: min(960px, 86vw);
+      padding: 10px 20px;
+      border-radius: 2px;
+      background: rgba(14, 14, 16, 0.92);
+      color: #f4f4f5;
+      font-size: 13px;
+      line-height: 1.45;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(10px);
+      z-index: 50;
+      opacity: 0;
+      transition: transform 0.26s ease, opacity 0.26s ease;
+      pointer-events: none;
+      text-align: center;
+    }
+
+    .notes-bar.is-open {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    /* ---------- Scrollable Editorial Lightbox ---------- */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(7, 7, 8, 0.88);
+      backdrop-filter: blur(10px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.22s ease, visibility 0.22s ease;
+    }
+
+    .lightbox.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .lightbox-shell {
+      width: min(1040px, 92vw);
+      height: 90vh;
+      max-height: 90vh;
+      background: #ffffff;
+      border-radius: 2px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 36px 100px rgba(0, 0, 0, 0.72);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transform: scale(0.975);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .lightbox.is-open .lightbox-shell {
+      transform: scale(1);
+    }
+
+    .lightbox-shell.is-obsidian {
+      background: #0b0b0a;
+    }
+
+    .lightbox-bar {
+      flex: 0 0 36px;
+      padding: 0 14px 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #141416;
+      color: #d4d4d8;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+
+    .lightbox-close {
+      border: 0;
+      background: transparent;
+      color: #a1a1aa;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      cursor: pointer;
+      padding: 4px 8px;
+      transition: color 0.18s ease;
+    }
+
+    .lightbox-close:hover {
+      color: #ffffff;
+    }
+
+    .lightbox-scroll {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      overflow-x: hidden;
+      overscroll-behavior: contain;
+      outline: none;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(128, 128, 128, 0.45) transparent;
+    }
+
+    .lightbox-scroll::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    .lightbox-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .lightbox-scroll::-webkit-scrollbar-thumb {
+      background: rgba(128, 128, 128, 0.45);
+      border-radius: 4px;
+    }
+
+    .lightbox-scroll::-webkit-scrollbar-thumb:hover {
+      background: rgba(128, 128, 128, 0.68);
+    }
+
+    .lightbox-scroll img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <main class="deck" id="deck">
+
+    <!-- P1: Deep Obsidian Fake Cover -->
+    <section class="slide theme-dark is-active" id="slide-1" data-theme="dark">
+      <div class="cover-stage">
+        <h1 class="giant-hero">Singularity is here.</h1>
+        <p class="cover-sub">就在这周。</p>
+      </div>
+      <div class="cover-date">2026.12</div>
+    </section>
+
+    <!-- P2: Opus 5.6 -->
+    <section class="slide theme-dark" id="slide-2" data-theme="dark">
+      <header class="masthead">
+        <h2 class="slide-title">Opus 5.6 发布，“软件奇点”刷屏</h2>
+        <span class="head-aside">一句话捏出 3D 城市 · 12.21</span>
+      </header>
+
+      <div class="spread spread-p2">
+        <div class="shot-frame is-light-article" data-domain="anthropic.com/claude-opus-5-6-and-sonnet-5-6" data-obsidian="1">
+          <div class="source-bar">
+            <span class="source-domain">anthropic.com/claude-opus-5-6-and-sonnet-5-6</span>
+            <button class="expand-btn" type="button" aria-label="全屏阅读截图">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M7 17L17 7M9 7h8v8"/></svg>
+            </button>
+          </div>
+          <div class="shot-body is-obsidian">
+            <img src="./assets/screenshots/01-anthropic-opus56.webp" alt="Anthropic Claude Opus 5.6 发布页完整截图" />
+          </div>
+        </div>
+
+        <div class="shot-frame is-light-article" data-domain="tech.ifeng.com/c/8z3tQIskIpm">
+          <div class="source-bar">
+            <span class="source-domain">tech.ifeng.com/c/8z3tQIskIpm</span>
+            <button class="expand-btn" type="button" aria-label="全屏阅读截图">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M7 17L17 7M9 7h8v8"/></svg>
+            </button>
+          </div>
+          <div class="shot-body">
+            <img src="./assets/screenshots/02-ifeng-singularity.webp" alt="凤凰网科技报道自我改进 AI 与 Claude Opus 5.6" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- P3: Chip Export Bill -->
+    <section class="slide theme-dark" id="slide-3" data-theme="dark">
+      <header class="masthead">
+        <h2 class="slide-title">众议院全票通过，芯片出口再收紧</h2>
+        <span class="head-ratio">331 : 0</span>
+      </header>
+
+      <div class="spread spread-p3">
+        <div class="shot-frame is-light-article" data-domain="voachinese.com · 国会两院通过芯片法案">
+          <div class="source-bar">
+            <span class="source-domain">voachinese.com</span>
+            <button class="expand-btn" type="button" aria-label="全屏阅读截图">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M7 17L17 7M9 7h8v8"/></svg>
+            </button>
+          </div>
+          <div class="shot-body">
+            <img src="./assets/screenshots/03-voa-chip-331.webp" alt="美国国会通过芯片出口管制法案新闻截图" />
+          </div>
+        </div>
+
+        <div class="shot-frame is-light-article" data-domain="en.wikipedia.org/wiki/Export_Controls_Modernization_Act_of_2026">
+          <div class="source-bar">
+            <span class="source-domain">en.wikipedia.org/wiki/Export_Controls_Modernization_Act_of_2026</span>
+            <button class="expand-btn" type="button" aria-label="全屏阅读截图">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M7 17L17 7M9 7h8v8"/></svg>
+            </button>
+          </div>
+          <div class="shot-body">
+            <img src="./assets/screenshots/04-wiki-chip-bill.webp" alt="维基百科 2026 出口管制现代化法案截图" />
+          </div>
+        </div>
+      </div>
+
+      <p class="whisper-foot">一边冲奇点，一边把门焊死？</p>
+    </section>
+
+    <!-- P4a & P4b: Two-Step Reveal -->
+    <section class="slide theme-dark" id="slide-4" data-theme="dark">
+      <div class="p4-layer p4-dark">
+        <div class="p4-dark-word-wrap">
+          <h2 class="giant-hero">
+            <span style="position:relative;display:inline-block;">Singularity<span class="p4-pre-strike"></span></span> is here.
+          </h2>
+        </div>
+      </div>
+
+      <div class="p4-layer p4-light">
+        <p class="p4-ghost"><span class="strike-word">Singularity</span> is here.</p>
+        <h2 class="p4-reveal-main"><span class="vermilion">Gatekeeping</span> is here.</h2>
+        <p class="p4-reveal-sub">没有一句假新闻，只有被筛选过的现实。</p>
+      </div>
+    </section>
+
+    <!-- P5: Balanced Chip Bill Reality -->
+    <section class="slide theme-light" id="slide-5" data-theme="light">
+      <header class="masthead">
+        <h2 class="slide-title">法案通过了，但博弈远未结束</h2>
+        <span class="head-aside">总统暂未签字、盟友反弹 · 但 331:0 已超推翻否决门槛</span>
+      </header>
+
+      <div class="spread spread-p5">
+        <div class="shot-frame" data-domain="sea.mashable.com · Trump hesitates to sign AI chip export bill">
+          <div class="source-bar">
+            <span class="source-domain">sea.mashable.com</span>
+            <button class="expand-btn" type="button" aria-label="全屏阅读截图">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M7 17L17 7M9 7h8v8"/></svg>
+            </button>
+          </div>
+          <div class="shot-body">
+            <img src="./assets/screenshots/05-mashable-trump.webp" alt="特朗普暂未签署 AI 芯片出口法案新闻截图" />
+          </div>
+        </div>
+
+        <div class="shot-frame" data-domain="thepaper.cn/newsDetail_forward_34766868">
+          <div class="source-bar">
+            <span class="source-domain">thepaper.cn/newsDetail_forward_34766868</span>
+            <button class="expand-btn" type="button" aria-label="全屏阅读截图">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M7 17L17 7M9 7h8v8"/></svg>
+            </button>
+          </div>
+          <div class="shot-body">
+            <img src="./assets/screenshots/06-thepaper-eu-pushback.webp" alt="澎湃新闻报道美国芯片法案签署悬置与盟友反对" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- P6: Same December, Dual Benchmarks (100% Dec 2026) -->
+    <section class="slide theme-light" id="slide-6" data-theme="light">
+      <header class="masthead">
+        <h2 class="slide-title">同一个十二月：能力上限拉开，真实调用反超</h2>
+        <span class="head-aside mono">Artificial Analysis · OpenRouter · 2026.12</span>
+      </header>
+
+      <div class="spread spread-p6">
+        <div class="shot-frame pane-hero" data-domain="artificialanalysis.ai/leaderboards/models" id="p6-left-frame">
+          <div class="source-bar">
+            <span class="source-domain" id="p6-left-domain">artificialanalysis.ai/leaderboards/models</span>
+            <button class="expand-btn" type="button" aria-label="全屏阅读截图">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M7 17L17 7M9 7h8v8"/></svg>
+            </button>
+          </div>
+          <div class="shot-body">
+            <img src="./assets/screenshots/07-frontier-benchmark-dec2026.webp" alt="2026年12月前沿大模型能力榜单截图" />
+          </div>
+        </div>
+
+        <div class="shot-frame" data-domain="oschina.net/news/504473" id="p6-top-frame">
+          <div class="source-bar">
+            <span class="source-domain" id="p6-top-domain">oschina.net/news/504473</span>
+            <button class="expand-btn" type="button" aria-label="全屏阅读截图">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M7 17L17 7M9 7h8v8"/></svg>
+            </button>
+          </div>
+          <div class="shot-body">
+            <img src="./assets/screenshots/08-openrouter-dec2026.webp" alt="2026年12月 OpenRouter 全球调用量榜单报道" />
+          </div>
+        </div>
+
+        <div class="shot-frame" data-domain="tomsguide.com · Claude boycott over AI restrictions">
+          <div class="source-bar">
+            <span class="source-domain">tomsguide.com</span>
+            <button class="expand-btn" type="button" aria-label="全屏阅读截图">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M7 17L17 7M9 7h8v8"/></svg>
+            </button>
+          </div>
+          <div class="shot-body">
+            <img src="./assets/screenshots/09-tomsguide-declaude.webp" alt="Tom's Guide 报道 Claude 用户发起抵制" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- P7: Objective Dual-Track Coordinate -->
+    <section class="slide theme-light" id="slide-7" data-theme="light">
+      <header class="masthead">
+        <h2 class="slide-title">差距真实且动态，两条赛道各有胜负</h2>
+      </header>
+
+      <div class="book-spread">
+        <div class="book-col spruce">
+          <div class="book-num">01</div>
+          <h3 class="book-heading">前沿上限 · 美方领跑</h3>
+          <ul class="book-items">
+            <li>复杂长周期 Agent 能力天花板</li>
+            <li>尖端算力芯片底座与闭源投入</li>
+          </ul>
+        </div>
+
+        <div class="book-col sienna">
+          <div class="book-num">02</div>
+          <h3 class="book-heading">普及生态 · 中方基本盘</h3>
+          <ul class="book-items">
+            <li>极致推理性价比与全球真实调用</li>
+            <li>开源权重生态与高频工程迭代</li>
+          </ul>
+        </div>
+      </div>
+
+      <footer class="p7-footer">离一夜被碾压很远，离全面追平也同样有距离。</footer>
+    </section>
+
+    <!-- P8: Cultural Bridge — Big Sleep Theory -->
+    <section class="slide theme-light" id="slide-8" data-theme="light">
+      <header class="masthead">
+        <h2 class="slide-title">面对焦灼的竞赛，中文互联网冒出了“大睡理论”</h2>
+        <span class="head-aside">“AI 负责卷，人类负责睡”</span>
+      </header>
+
+      <div class="spread spread-p8">
+        <div class="shot-frame" data-domain="36kr.com/p/4120443324682242" id="p8-left-frame">
+          <div class="source-bar">
+            <span class="source-domain" id="p8-left-domain">36kr.com/p/4120443324682242</span>
+            <button class="expand-btn" type="button" aria-label="全屏阅读截图">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M7 17L17 7M9 7h8v8"/></svg>
+            </button>
+          </div>
+          <div class="shot-body">
+            <img src="./assets/screenshots/10-big-sleep-dec2026.webp" alt="2026年12月大睡理论相关报道截图" />
+          </div>
+        </div>
+
+        <div class="sleep-notes">
+          <div class="sleep-points">
+            <div class="sleep-point spruce">
+              <h3>清醒的一面</h3>
+              <p>保重身体，拒绝背诵保质期只有几个月的技巧。</p>
+            </div>
+
+            <div class="sleep-point vermilion">
+              <h3>隐藏的陷阱</h3>
+              <p>模型会自己升级，<br />判断力不会睡一觉自动长出来。</p>
+            </div>
+          </div>
+
+          <p class="sleep-kicker">可以“大睡”缓焦虑，不能真“装睡”。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- P9: Upgraded Three-Narrative Closer -->
+    <section class="slide theme-light" id="slide-9" data-theme="light">
+      <div class="closer-stage">
+        <h2 class="closer-title">别只看别人挑给你的那一半</h2>
+
+        <div class="closer-tri">
+          <div class="tri-col panic">
+            <div class="tri-kicker">吓你的</div>
+            <div class="tri-main">奇点来了，彻底锁死</div>
+          </div>
+          <div class="tri-col hype">
+            <div class="tri-kicker">哄你的</div>
+            <div class="tri-main">封锁无用，早就反超</div>
+          </div>
+          <div class="tri-col sleep">
+            <div class="tri-kicker">劝你躺的</div>
+            <div class="tri-main">别卷了，睡大觉就行</div>
+          </div>
+        </div>
+
+        <p class="closer-line">
+          差距要正视，热搜别全信。<br />
+          下次再刷到 <strong>Singularity is here</strong>，先问问谁在把关。
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  <div class="slide-counter" id="slideCounter">01 / 09</div>
+  <div class="notes-bar" id="notesBar"></div>
+
+  <!-- Full-screen scrollable reader lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+    <div class="lightbox-shell" id="lightboxShell">
+      <div class="lightbox-bar">
+        <span id="lightboxCap"></span>
+        <button class="lightbox-close" id="lightboxClose" type="button">关闭 · Esc</button>
+      </div>
+      <div class="lightbox-scroll" id="lightboxScroll" tabindex="-1">
+        <img id="lightboxImg" src="" alt="" />
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const STEPS = [
+        { slide: 'slide-1', label: '01 / 09', theme: 'dark',  revealed: false, note: '[P1 0:00] 严肃开场：奇点来了。就在这周，AI 圈连出两件大事。' },
+        { slide: 'slide-2', label: '02 / 09', theme: 'dark',  revealed: false, note: '[P2 0:20] 12.21 Opus 5.6 发布，一句话捏 3D 城市，“软件奇点”刷屏。可下滑看全文。' },
+        { slide: 'slide-3', label: '03 / 09', theme: 'dark',  revealed: false, note: '[P3 0:50] 同天众议院 331:0 通过芯片出口管制法案：一边冲奇点，一边焊死门？' },
+        { slide: 'slide-4', label: '04 / 09', theme: 'dark',  revealed: false, note: '[P4a 1:20] 停顿 2 秒，切回松弛语气：其实你们都被我骗了，但我没编假话。' },
+        { slide: 'slide-4', label: '04 / 09', theme: 'light', revealed: true,  note: '[P4b 1:32] 划掉 Singularity，亮出 Gatekeeping：没有一句假新闻，只有被筛选过的现实。' },
+        { slide: 'slide-5', label: '05 / 09', theme: 'light', revealed: false, note: '[P5 1:45] 特朗普未签字、盟友反弹；但 331:0 已超推翻否决门槛，算力封锁绝非纸老虎。' },
+        { slide: 'slide-6', label: '06 / 09', theme: 'light', revealed: false, note: '[P6 2:15] 12 月双榜：Artificial Analysis 上限拉开，OpenRouter 周调用中国模型超美方 7 倍。' },
+        { slide: 'slide-7', label: '07 / 09', theme: 'light', revealed: false, note: '[P7 2:55] 双轨坐标：离一夜被碾压很远，离全面追平也同样有距离。' },
+        { slide: 'slide-8', label: '08 / 09', theme: 'light', revealed: false, note: '[P8 3:20] 大睡理论：清醒在于保重身体拒绝盲卷，陷阱在于判断力不会睡一觉自动长出来。' },
+        { slide: 'slide-9', label: '09 / 09', theme: 'light', revealed: false, note: '[P9 3:45] 差距要正视，热搜别全信。下次再刷到 Singularity is here，先问问谁在把关。' }
+      ];
+
+      let current = 0;
+      let notesOpen = false;
+      const slides = [...document.querySelectorAll('.slide')];
+      const slide4 = document.getElementById('slide-4');
+      const progressFill = document.getElementById('progressFill');
+      const slideCounter = document.getElementById('slideCounter');
+      const notesBar = document.getElementById('notesBar');
+      const lightbox = document.getElementById('lightbox');
+      const lightboxShell = document.getElementById('lightboxShell');
+      const lightboxScroll = document.getElementById('lightboxScroll');
+      const lightboxImg = document.getElementById('lightboxImg');
+      const lightboxCap = document.getElementById('lightboxCap');
+      const lightboxClose = document.getElementById('lightboxClose');
+
+      function updateFadeState(frame) {
+        const body = frame.querySelector('.shot-body');
+        if (!body) return;
+        const atBottom = body.scrollHeight <= body.clientHeight + 12 ||
+          body.scrollTop + body.clientHeight >= body.scrollHeight - 16;
+        frame.classList.toggle('is-at-bottom', atBottom);
+      }
+
+      let activeLightboxFrame = null;
+      let closeClearTimer = null;
+
+      function sizeLightboxForImage(img) {
+        const naturalCssW = Math.round((img.naturalWidth || 1600) / 2);
+        const targetW = Math.min(Math.max(naturalCssW + 48, 760), Math.round(window.innerWidth * 0.92));
+        lightboxShell.style.width = `${targetW}px`;
+      }
+
+      document.querySelectorAll('.shot-frame').forEach((frame) => {
+        const body = frame.querySelector('.shot-body');
+        const sourceBar = frame.querySelector('.source-bar');
+        const img = frame.querySelector('img');
+        const btn = frame.querySelector('.expand-btn');
+
+        if (sourceBar) {
+          sourceBar.addEventListener('click', (e) => {
+            if (e.target.closest('.expand-btn')) return;
+            openLightbox(frame);
+          });
+        }
+
+        if (body) {
+          body.addEventListener('scroll', () => updateFadeState(frame), { passive: true });
+          let downX = 0;
+          let downY = 0;
+          let downValid = false;
+          body.addEventListener('mousedown', (e) => {
+            if (e.button !== 0) { downValid = false; return; }
+            const rect = body.getBoundingClientRect();
+            if (e.clientX >= rect.right - 12) { downValid = false; return; }
+            downX = e.clientX;
+            downY = e.clientY;
+            downValid = true;
+          });
+          body.addEventListener('mouseup', (e) => {
+            if (!downValid || e.button !== 0) { downValid = false; return; }
+            downValid = false;
+            const moved = Math.hypot(e.clientX - downX, e.clientY - downY);
+            if (moved >= 5) return;
+            const rect = body.getBoundingClientRect();
+            if (e.clientX >= rect.right - 12) return;
+            if (e.target && e.target.closest('img')) {
+              openLightbox(frame);
+            }
+          });
+        }
+        if (img) {
+          img.addEventListener('load', () => updateFadeState(frame));
+        }
+        if (btn) {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            openLightbox(frame);
+          });
+        }
+      });
+
+      window.addEventListener('resize', () => {
+        document.querySelectorAll('.shot-frame').forEach(updateFadeState);
+        if (lightbox.classList.contains('is-open') && lightboxImg.getAttribute('src')) {
+          sizeLightboxForImage(lightboxImg);
+        }
+      });
+
+      function applyStep(idx) {
+        const clamped = Math.max(0, Math.min(STEPS.length - 1, idx));
+        const prevSlide = STEPS[current]?.slide;
+        current = clamped;
+        const meta = STEPS[clamped];
+        const slideChanged = prevSlide !== meta.slide;
+
+        slides.forEach((el) => {
+          const active = el.id === meta.slide;
+          el.classList.toggle('is-active', active);
+          if (active && slideChanged) {
+            el.querySelectorAll('.shot-body').forEach((b) => { b.scrollTop = 0; });
+            requestAnimationFrame(() => {
+              el.querySelectorAll('.shot-frame').forEach(updateFadeState);
+            });
+          }
+        });
+
+        slide4.classList.toggle('is-revealed', meta.revealed);
+        document.body.classList.toggle('is-light', meta.theme === 'light');
+        slideCounter.textContent = meta.label;
+        progressFill.style.width = `${((clamped + 1) / STEPS.length) * 100}%`;
+        notesBar.textContent = meta.note;
+      }
+
+      function next() { applyStep(current + 1); }
+      function prev() { applyStep(current - 1); }
+
+      function toggleFullscreen() {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen?.().catch(() => {});
+        } else {
+          document.exitFullscreen?.().catch(() => {});
+        }
+      }
+
+      function openLightbox(frame) {
+        const img = frame.querySelector('img');
+        const body = frame.querySelector('.shot-body');
+        if (!img) return;
+        if (closeClearTimer) {
+          clearTimeout(closeClearTimer);
+          closeClearTimer = null;
+        }
+        activeLightboxFrame = frame;
+        if (document.activeElement && typeof document.activeElement.blur === 'function') {
+          document.activeElement.blur();
+        }
+        const ratio = body && body.scrollHeight > body.clientHeight + 4
+          ? body.scrollTop / (body.scrollHeight - body.clientHeight)
+          : 0;
+
+        lightboxCap.textContent = frame.dataset.domain || '';
+        lightboxShell.classList.toggle('is-obsidian', frame.dataset.obsidian === '1');
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt || '';
+        sizeLightboxForImage(img);
+        lightbox.classList.add('is-open');
+
+        requestAnimationFrame(() => {
+          sizeLightboxForImage(lightboxImg.complete && lightboxImg.naturalWidth ? lightboxImg : img);
+          if (ratio > 0.01 && lightboxScroll.scrollHeight > lightboxScroll.clientHeight) {
+            lightboxScroll.scrollTop = Math.round(ratio * (lightboxScroll.scrollHeight - lightboxScroll.clientHeight));
+          } else {
+            lightboxScroll.scrollTop = 0;
+          }
+          lightboxScroll.focus({ preventScroll: true });
+        });
+      }
+
+      function closeLightbox() {
+        lightbox.classList.remove('is-open');
+        activeLightboxFrame = null;
+        if (closeClearTimer) clearTimeout(closeClearTimer);
+        closeClearTimer = setTimeout(() => {
+          if (!lightbox.classList.contains('is-open')) {
+            lightboxImg.removeAttribute('src');
+          }
+          closeClearTimer = null;
+        }, 240);
+      }
+
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) closeLightbox();
+      });
+      lightboxClose.addEventListener('click', closeLightbox);
+
+      document.addEventListener('keydown', (e) => {
+        if (lightbox.classList.contains('is-open')) {
+          if (e.key === 'Escape') {
+            e.preventDefault();
+            closeLightbox();
+          } else if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            lightboxScroll.scrollBy({ top: 150, behavior: 'smooth' });
+          } else if (e.key === 'ArrowUp') {
+            e.preventDefault();
+            lightboxScroll.scrollBy({ top: -150, behavior: 'smooth' });
+          } else if (e.key === 'PageDown' || e.key === ' ') {
+            e.preventDefault();
+            lightboxScroll.scrollBy({ top: Math.round(lightboxScroll.clientHeight * 0.8), behavior: 'smooth' });
+          } else if (e.key === 'PageUp') {
+            e.preventDefault();
+            lightboxScroll.scrollBy({ top: -Math.round(lightboxScroll.clientHeight * 0.8), behavior: 'smooth' });
+          } else if (e.key === 'Home') {
+            e.preventDefault();
+            lightboxScroll.scrollTo({ top: 0, behavior: 'smooth' });
+          } else if (e.key === 'End') {
+            e.preventDefault();
+            lightboxScroll.scrollTo({ top: lightboxScroll.scrollHeight, behavior: 'smooth' });
+          } else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+            e.preventDefault();
+          }
+          return;
+        }
+
+        if (e.key === 'Escape') return;
+
+        if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') {
+          e.preventDefault();
+          next();
+        } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+          e.preventDefault();
+          prev();
+        } else if (e.key === 'Home') {
+          e.preventDefault();
+          applyStep(0);
+        } else if (e.key === 'End') {
+          e.preventDefault();
+          applyStep(STEPS.length - 1);
+        } else if (e.key === 'f' || e.key === 'F') {
+          toggleFullscreen();
+        } else if (e.key === 'n' || e.key === 'N') {
+          notesOpen = !notesOpen;
+          notesBar.classList.toggle('is-open', notesOpen);
+        }
+      });
+
+      window.__DECK__ = {
+        totalSteps: STEPS.length,
+        get step() { return current; },
+        goTo: applyStep
+      };
+
+      applyStep(0);
+    })();
+  </script>
+</body>
+</html>
